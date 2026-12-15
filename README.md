@@ -32,6 +32,7 @@ VIT-AP M.Tech Integrated CSE (2022–2027), CGPA 8.5/10. Projects include cloth 
 
 ## Advanced systems
 - Vector Index, MLOps Drift Gate, Webhook Gateway, Quantum Noise Lab, Telemetry Anomaly Pipeline
+- [Circuit Breaker](projects/circuit-breaker) — thread-safe sliding-window failure-rate breaker, half-open probes, fallback, 9 tests
 - Architecture decisions: docs/adr/
 - Threat model: docs/THREAT_MODEL.md
 - Failure modes: docs/FAILURE_MODES.md
