@@ -52,12 +52,45 @@ HOME_PAGE = f"""<!doctype html>
     <a class="primary" href="{PORTFOLIO}">Open portfolio</a>
     <a class="secondary" href="{PORTFOLIO}/projects.html">View projects</a>
     <a class="secondary" href="{PORTFOLIO}/resume.pdf">Resume</a>
+    <a class="secondary" href="/docs">API docs</a>
     <a class="secondary" href="/health">Health check</a>
   </div>
   <footer>Service <code>{SERVICE}</code> · Status <code>ok</code></footer>
 </main>
 </body>
 </html>
+""".encode("utf-8")
+
+ENDPOINTS = [
+    ("GET", "/health", "Service health check"),
+    ("GET", "/api", "API index (this list as JSON)"),
+    ("GET", "/api/profile", "Name, role, focus areas and education"),
+    ("GET", "/api/projects", "Featured projects"),
+    ("GET", "/api/skills", "Core skills"),
+    ("GET", "/api/links", "Portfolio, projects, demo, resume, GitHub, LinkedIn"),
+    ("GET", "/api/status", "Service status"),
+]
+
+_rows = "".join(
+    f'<tr><td><code>{m}</code></td><td><a href="{path}"><code>{path}</code></a></td><td>{desc}</td></tr>'
+    for m, path, desc in ENDPOINTS
+)
+DOCS_PAGE = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanthi Kiran API — Docs</title>
+<style>
+ body{{margin:0;padding:32px 20px;font-family:Inter,system-ui,sans-serif;background:#070b16;color:#eef2ff}}
+ main{{max-width:820px;margin:auto}} h1{{letter-spacing:-.03em}} p{{color:#b9c4df;line-height:1.6}}
+ table{{width:100%;border-collapse:collapse;margin-top:24px;background:rgba(255,255,255,.05);border-radius:16px;overflow:hidden}}
+ td{{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.09);vertical-align:top}}
+ code{{color:#a5b4fc}} a{{color:#eef2ff}} .back{{display:inline-block;margin-top:24px}}
+</style></head><body><main>
+<h1>API Docs</h1>
+<p>Public read-only JSON endpoints for Kanthi Kiran's portfolio backend. Click any path to try it live. No key needed.</p>
+<table>{_rows}</table>
+<a class="back" href="/">← Back to backend home</a> &nbsp;·&nbsp; <a href="{PORTFOLIO}">Open portfolio</a>
+</main></body></html>
 """.encode("utf-8")
 
 
@@ -82,6 +115,12 @@ class Handler(BaseHTTPRequestHandler):
         elif path in ("/health", "/api/status"):
             body = json.dumps({"status": "ok", "service": SERVICE}).encode()
             self._send(200, body, "application/json", head_only)
+        elif path == "/api":
+            body = json.dumps({"service": SERVICE, "docs": "/docs",
+                "endpoints": [{"method": m, "path": pth, "description": d} for m, pth, d in ENDPOINTS]}).encode()
+            self._send(200, body, "application/json", head_only)
+        elif path in ("/docs", "/api/docs"):
+            self._send(200, DOCS_PAGE, "text/html; charset=utf-8", head_only)
         elif path == "/api/links":
             body = json.dumps({"portfolio": PORTFOLIO, "projects": PORTFOLIO + "/projects.html", "demo": PORTFOLIO + "/demo.html", "resume": PORTFOLIO + "/resume.pdf", "github": "https://github.com/rockingkanthi12345-cell", "linkedin": "https://www.linkedin.com/in/kanthi-kiran-04a02b25a"}).encode()
             self._send(200, body, "application/json", head_only)
