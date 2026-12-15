@@ -54,7 +54,6 @@
         <a class="nav-link" href="demo.html">Live Demos</a>
       </div>
       <div class="nav-actions">
-        <button id="themeToggle" class="theme-toggle btn btn-sm ghost" type="button" aria-label="Toggle color theme" aria-pressed="false">Light</button>
         <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open Command Palette">
           <span>Search</span>
           <span class="kbd-badge">Ctrl+K</span>
@@ -87,9 +86,8 @@
         <div class="btn-group">
           <a class="btn magnetic" href="#work">View Work</a>
           <a class="btn ghost magnetic" href="demo.html">8 Live Demos</a>
-          <a class="btn ghost" href="projects.html">21+ Systems</a>
-          <a class="btn ghost" href="resume.html">Web Resume</a>
-          <a class="btn ghost" href="resume.pdf">ATS PDF</a>
+          <a class="btn ghost" href="projects.html">25+ Systems</a>
+          <a class="btn ghost" href="resume.pdf">ATS Resume</a>
         </div>
         <div class="hero-links">
           <a href="https://github.com/rockingkanthi12345-cell" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -152,7 +150,7 @@
         </div>
         <div class="btn-group">
           <a class="btn btn-sm ghost" href="demo.html">Open 8 Live Demos →</a>
-          <a class="btn btn-sm" href="projects.html">Full Systems Catalog →</a>
+          <a class="btn btn-sm" href="projects.html">Full 18-System Catalog →</a>
         </div>
       </div>
       <div class="tabs" id="projectTabs" role="tablist" aria-label="Filter projects by category"></div>
@@ -175,7 +173,7 @@
           <span class="badge badge-emerald">Honeywell_ECO</span>
           <div class="bench-kpi">19% Saved</div>
           <h3>Eco-Loop MCP Building Agents</h3>
-          <p class="muted">EnergyPlus HVAC simulation paired with hardened FastAPI &amp; WebSocket MCP agents, verified with 47/47 passing automated tests.</p>
+          <p class="muted">EnergyPlus HVAC simulation paired with MCP agents, verified with 37/37 passing automated tests.</p>
         </div>
         <div class="bench-card">
           <span class="badge">vector-index</span>
@@ -404,10 +402,9 @@
 
   <footer>
     © 2026 Madicherla Kanthi Kiran · Strict CSP &amp; Security Headers Enabled ·
-    <a href="projects.html">Systems Catalog</a> ·
+    <a href="projects.html">25+ Systems Catalog</a> ·
     <a href="demo.html">8 Live Demos</a> ·
-    <a href="resume.html">Web Resume</a> ·
-    <a href="resume.pdf">PDF</a>
+    <a href="resume.pdf">Resume</a>
   </footer>
 
   <button id="topBtn" type="button" aria-label="Back to top">↑</button>
@@ -479,12 +476,30 @@
         <a href="#certificates">Certificates</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
-        <a href="projects.html">Systems Catalog (21+ Systems)</a>
+        <a href="projects.html">Systems Catalog (18+ Systems)</a>
         <a href="demo.html">Live Workbench (8 Labs)</a>
-        <a href="resume.html">Web Resume (Print-Ready)</a>
         <a href="resume.pdf">Download Resume (PDF)</a>
       </div>
     </div>
   </div>
-</body>
+<script>// Live backend status for the Vercel frontend.
+// Fetches the Render API health endpoint; fails silently so the
+// portfolio never looks broken during a Render cold start.
+(function () {
+  var el = document.querySelector('[data-backend-status]');
+  if (!el || !window.fetch) return;
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+  fetch('https://kanthi-kiran-api.onrender.com/health', ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
+    .then(function (d) {
+      if (d && d.status === 'ok') {
+        el.textContent = '● Live API online';
+        el.hidden = false;
+      }
+    })
+    .catch(function () { /* stay hidden; static site remains complete */ })
+    .finally(function () { if (timer) clearTimeout(timer); });
+})();
+</script></body>
 </html>
