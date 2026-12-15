@@ -1,9 +1,103 @@
+"""Kanthi Kiran portfolio API.
+
+The root path is for people opening the backend link in a browser.
+Machine-readable health checks live at /health and /api/status.
+"""
+
 from http.server import BaseHTTPRequestHandler, HTTPServer
-import json, os
-class H(BaseHTTPRequestHandler):
+import json
+import os
+from urllib.parse import urlparse
+
+SERVICE = "kanthi-kiran-api"
+PORTFOLIO = "https://kanthi-kiran.vercel.app"
+
+HOME_PAGE = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanthi Kiran API — Working</title>
+<meta name="description" content="Backend service for Kanthi Kiran's portfolio.">
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(900px 500px at 20% 0%, #1d2a52 0%, transparent 60%),
+                radial-gradient(800px 500px at 100% 100%, #12332e 0%, transparent 55%), #070b16;
+    color:#eef2ff; }}
+  main {{ width:min(640px,100%); padding:40px; border:1px solid rgba(255,255,255,.14);
+    border-radius:24px; background:rgba(255,255,255,.06); backdrop-filter: blur(14px);
+    box-shadow:0 24px 70px rgba(0,0,0,.45); }}
+  .badge {{ display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px;
+    background:rgba(52,211,153,.14); color:#6ee7b7; font-size:14px; font-weight:650; }}
+  .dot {{ width:9px; height:9px; border-radius:50%; background:#34d399; box-shadow:0 0 0 5px rgba(52,211,153,.18); }}
+  h1 {{ margin:22px 0 10px; font-size:clamp(32px,6vw,48px); line-height:1.05; letter-spacing:-.03em; }}
+  p {{ margin:0; color:#b9c4df; font-size:17px; line-height:1.65; }}
+  .links {{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }}
+  a {{ padding:12px 18px; border-radius:12px; text-decoration:none; font-weight:700; }}
+  a.primary {{ background:#eef2ff; color:#0a1020; }}
+  a.secondary {{ color:#eef2ff; border:1px solid rgba(255,255,255,.22); }}
+  code {{ color:#a5b4fc; }}
+  footer {{ margin-top:28px; color:#8492b3; font-size:14px; }}
+</style>
+</head>
+<body>
+<main>
+  <span class="badge"><span class="dot"></span> Backend working</span>
+  <h1>Kanthi Kiran API</h1>
+  <p>This is the backend service for my portfolio. It is online and responding normally.
+     The main website is on Vercel — open it below.</p>
+  <div class="links">
+    <a class="primary" href="{PORTFOLIO}">Open portfolio</a>
+    <a class="secondary" href="{PORTFOLIO}/projects.html">View projects</a>
+    <a class="secondary" href="{PORTFOLIO}/resume.pdf">Resume</a>
+    <a class="secondary" href="/health">Health check</a>
+  </div>
+  <footer>Service <code>{SERVICE}</code> · Status <code>ok</code></footer>
+</main>
+</body>
+</html>
+""".encode("utf-8")
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "KanthiKiranAPI/1.0"
+
+    def _send(self, status, body, content_type, head_only=False):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.end_headers()
+        if not head_only:
+            self.wfile.write(body)
+
+    def _handle(self, head_only=False):
+        path = urlparse(self.path).path.rstrip("/") or "/"
+        if path == "/":
+            self._send(200, HOME_PAGE, "text/html; charset=utf-8", head_only)
+        elif path in ("/health", "/api/status"):
+            body = json.dumps({"status": "ok", "service": SERVICE}).encode()
+            self._send(200, body, "application/json", head_only)
+        else:
+            body = json.dumps(
+                {"status": "not_found", "service": SERVICE, "health": "/health"}
+            ).encode()
+            self._send(404, body, "application/json", head_only)
+
     def do_GET(self):
-        body=json.dumps({"status":"ok","service":"kanthi-kiran-api"}).encode()
-        self.send_response(200); self.send_header("Content-Type","application/json"); self.send_header("Access-Control-Allow-Origin","*"); self.end_headers(); self.wfile.write(body)
-    def log_message(self,*args): pass
-if __name__=="__main__":
-    HTTPServer(("0.0.0.0",int(os.environ.get("PORT",8000))),H).serve_forever()
+        self._handle()
+
+    def do_HEAD(self):
+        self._handle(head_only=True)
+
+    def log_message(self, *args):
+        pass
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "8000"))
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
