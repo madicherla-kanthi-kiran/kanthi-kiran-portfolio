@@ -1,6 +1,6 @@
 """Neural network from scratch solving XOR with backpropagation."""
 import math, random
-random.seed(42)
+random.seed(7)
 def sigmoid(z): return 1/(1+math.exp(-z))
 # 2-2-1 network
 W1=[[random.uniform(-1,1) for _ in range(2)] for _ in range(2)]; b1=[0,0]
