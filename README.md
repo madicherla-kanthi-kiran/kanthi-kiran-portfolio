@@ -6,3 +6,16 @@ Live: https://kanthi-kiran.vercel.app
 Resume: https://kanthi-kiran.vercel.app/resume.pdf
 
 VIT-AP M.Tech Integrated CSE (2022–2027), CGPA 8.5/10. Projects include cloth defect detection, early lung cancer detection (>90% accuracy), fabric defect detection, Air Canvas, and full-stack applications. 9 verified certificates.
+
+## Projects in this repository
+- [Excel / CSV Data Cleaner](projects/excel-cleaner) — Python automation, cleaning report
+- [AI Resume Analyzer](projects/ai-resume-analyzer) — skill match score, missing skills, tests
+- [Job Application Tracker](projects/job-tracker) — CLI tracker with stats
+- [Password Strength Checker](projects/password-strength) — entropy and feedback
+- [Study Planner](projects/study-planner) — daily study schedule with revision
+- [Expense Tracker](projects/expense-tracker) — category summary reports
+- [Notes REST API](projects/notes-api) — Python REST API
+
+## More projects
+- [Eco-Loop Building Agents](https://github.com/rockingkanthi12345-cell/Honeywell_ECO) — EnergyPlus + MCP, 19% energy saving, 37/37 tests
+- [Ziptrrip Todo Application](https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application) — React + Node.js/Express
