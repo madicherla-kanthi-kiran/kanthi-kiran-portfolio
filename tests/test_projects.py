@@ -16,3 +16,12 @@ def test_rate_limiter():
     assert [limiter.allow() for _ in range(3)] == [True, True, False]
 def test_password():
     assert check("MyPass@12345")["level"] == "strong"
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "projects", "qubo-optimizer"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "projects", "quantum-circuit-simulator"))
+from optimizer import exact, anneal
+from simulator import bell_state, probabilities
+def test_qubo():
+    edges=[(0,1,1),(1,2,1),(2,0,1),(2,3,2)]
+    assert exact(edges,4)[1]==anneal(edges,4)[1]==4
+def test_bell():
+    assert probabilities(bell_state())=={'00':0.5,'01':0.0,'10':0.0,'11':0.5}
