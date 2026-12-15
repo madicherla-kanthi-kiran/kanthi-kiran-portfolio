@@ -1,0 +1,5 @@
+[project]
+name = "kanthi-kiran-portfolio"
+version = "1.0.0"
+description = "AI/ML, Quantum Computing and full-stack portfolio projects"
+requires-python = ">=3.10"
