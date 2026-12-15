@@ -1522,6 +1522,63 @@ footer {
   margin: 12px 0;
 }
 
+/* Light Theme Override */
+:root[data-theme="light"] {
+  --bg: #f4f7fc;
+  --bg-elev: #eaf0f9;
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --line: rgba(15, 23, 42, 0.12);
+  --line-bright: rgba(37, 99, 235, 0.45);
+  --ink: #0f172a;
+  --muted: #475569;
+  --blue: #2563eb;
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(920px 540px at 88% -8%, rgba(191, 219, 254, 0.55), transparent 70%),
+    radial-gradient(760px 460px at -8% 28%, rgba(221, 214, 254, 0.45), transparent 70%),
+    var(--bg);
+}
+
+:root[data-theme="light"] .site-header {
+  background: rgba(244, 247, 252, 0.86);
+}
+
+:root[data-theme="light"] .cmd-trigger,
+:root[data-theme="light"] .btn.ghost,
+:root[data-theme="light"] .tab,
+:root[data-theme="light"] .chip,
+:root[data-theme="light"] .code-note,
+:root[data-theme="light"] .pill,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .bench-card,
+:root[data-theme="light"] .lab-subcard,
+:root[data-theme="light"] .modal-panel {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select,
+:root[data-theme="light"] .catalog-search {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.theme-toggle {
+  white-space: nowrap;
+}
+
 /* Responsive */
 @media (max-width: 920px) {
   .nav-links {

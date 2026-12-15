@@ -33,26 +33,101 @@
 
     projects: [
       {
+        id: "nexus-ai-workspace",
+        title: "Nexus AI — Enterprise Hybrid RAG SaaS",
+        badge: "Flagship SaaS",
+        verifiedBadge: "8/8 Pytest · Vite TS Build",
+        categories: ["genai", "fullstack"],
+        featured: true,
+        summary: "Multi-tenant enterprise AI workspace uniting BM25 + 256-dim hashed vector search + RRF citations, 4-tier workspace RBAC, SHA-256 API keys, and React + TypeScript analytics.",
+        problem: "Organizations deploying RAG need strict tenant isolation, citation verification to prevent hallucinations, programmatic API keys, and zero external API lock-in.",
+        architecture: [
+          "PBKDF2 + PyJWT auth & 4-role RBAC",
+          "Sliding-window chunker + BM25 + NumPy vector RRF",
+          "0.22 confidence insufficient-evidence gate",
+          "SHA-256 scoped X-API-Key gateway & rate limiter",
+          "React 18 + TS Chat, Chunk Drawer & SVG Analytics"
+        ],
+        stack: ["FastAPI", "SQLAlchemy 2.x", "SQLite WAL", "React 18", "TypeScript", "NumPy"],
+        metrics: [
+          { label: "Backend Suite", value: "8 / 8 Passed" },
+          { label: "Frontend Build", value: "Vite + TS Clean" },
+          { label: "Retrieval", value: "BM25 + RRF (k=60)" }
+        ],
+        github: "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
+        playground: "demo.html#rag"
+      },
+      {
+        id: "visionforge-inspection",
+        title: "VisionForge — Industrial CV Inspection",
+        badge: "Flagship Vision",
+        verifiedBadge: "6/6 Pytest · ROC AUC Eval",
+        categories: ["cv", "fullstack"],
+        featured: true,
+        summary: "Automated optical inspection (AOI) platform with 3 pure-NumPy defect detectors (Sobel, Otsu Adaptive, Local Contrast MAD), canvas bounding-box overlays, ROC curves, and sanitized CSV export.",
+        problem: "Factory surface inspection requires comparing multiple deterministic detectors side-by-side with ground-truth IoU, confusion matrices, and threshold sensitivity tuning.",
+        architecture: [
+          "Synthetic PCB, metal & wafer defect generator",
+          "Sobel, Otsu Adaptive & Local Contrast MAD detectors",
+          "8-connected sparse BFS bounding boxes & heatmaps",
+          "Greedy IoU, F1, Confusion Matrix & ROC AUC",
+          "React Canvas BBox overlay & formula-safe CSV export"
+        ],
+        stack: ["FastAPI", "NumPy", "Pillow", "SQLAlchemy", "React 18", "TypeScript"],
+        metrics: [
+          { label: "Backend Suite", value: "6 / 6 Passed" },
+          { label: "Detectors", value: "3 Side-by-Side" },
+          { label: "Security", value: "CSV & Image Guard" }
+        ],
+        github: "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
+        playground: "demo.html#vision"
+      },
+      {
+        id: "devflow-platform",
+        title: "DevFlow — Real-Time Engineering Platform",
+        badge: "Flagship Realtime",
+        verifiedBadge: "4/4 Pytest · WS Sync",
+        categories: ["fullstack", "resilience"],
+        featured: true,
+        summary: "Organization-scoped engineering delivery suite featuring real-time WebSocket Kanban state synchronization, live presence, comments, notifications, activity audit logs, and sprint analytics.",
+        problem: "Distributed engineering squads require instant board synchronization across browser sessions alongside role isolation, audit trails, and deadline visibility.",
+        architecture: [
+          "JWT & 4-tier Org RBAC middleware",
+          "Starlette WebSocket org-room pub/sub hub",
+          "5-column Drag & Drop Kanban + modal threads",
+          "Assignee notifications & immutable activity log",
+          "Calendar deadlines & SVG sprint analytics"
+        ],
+        stack: ["FastAPI", "WebSockets", "SQLAlchemy WAL", "React 18", "TypeScript", "PyJWT"],
+        metrics: [
+          { label: "Backend + WS", value: "4 / 4 Passed" },
+          { label: "Sync Protocol", value: "WS Presence + Delta" },
+          { label: "Frontend Build", value: "Vite + TS Clean" }
+        ],
+        github: "https://github.com/rockingkanthi12345-cell/devflow-platform",
+        playground: null
+      },
+      {
         id: "honeywell-eco",
         title: "Eco-Loop Building Agents (Honeywell ECO)",
         badge: "MCP + Simulation",
-        verifiedBadge: "37/37 Tests · 19% Saved",
+        verifiedBadge: "47/47 Tests · 19% Saved",
         categories: ["genai", "resilience"],
         featured: true,
-        summary: "EnergyPlus thermal simulation paired with Model Context Protocol (MCP) agents to optimize HVAC scheduling and cut building energy demand by 19%.",
+        summary: "EnergyPlus thermal simulation paired with hardened FastAPI MCP telemetry APIs, WebSocket streaming, strict Pydantic v2 allowlists, and sliding-window rate limiting to cut HVAC energy demand by 19%.",
         problem: "Static HVAC setpoints waste substantial commercial building energy across shifting occupancy and thermal load windows.",
         architecture: [
           "EnergyPlus thermal simulation bridge",
-          "MCP tool & telemetry server",
-          "Multi-agent setpoint optimizer",
-          "Comfort constraint verifier",
-          "Automated pytest regression suite"
+          "Hardened FastAPI + WebSocket telemetry server",
+          "StrictBaseModel MCP tool allowlist & path guard",
+          "Sliding-window rate limiter & non-root Docker",
+          "Automated 47-test pytest regression suite"
         ],
-        stack: ["Python", "EnergyPlus", "MCP", "AI Agents", "Pytest"],
+        stack: ["Python", "FastAPI", "WebSockets", "EnergyPlus", "MCP", "Pytest"],
         metrics: [
           { label: "Energy Saving", value: "19%" },
-          { label: "Test Suite", value: "37 / 37 Passed" },
-          { label: "Protocol", value: "MCP + Simulation" }
+          { label: "Test Suite", value: "47 / 47 Passed" },
+          { label: "Security", value: "CSP + Path Guard" }
         ],
         github: "https://github.com/rockingkanthi12345-cell/Honeywell_ECO",
         playground: null
@@ -434,21 +509,21 @@
         id: "ziptrrip-todo",
         title: "Ziptrrip Full-Stack Todo Platform",
         badge: "Full-Stack Web",
-        verifiedBadge: "React + Express CRUD",
+        verifiedBadge: "SQLite WAL · 7 Tests",
         categories: ["fullstack"],
         featured: false,
-        summary: "React and Node.js/Express task management platform with structured REST APIs, client-side routing, and persistent CRUD workflows.",
-        problem: "Teams need responsive task tracking backed by clean REST endpoints, predictable state transitions, and modular UI components.",
+        summary: "Upgraded React and Node 24 Express platform with native SQLite WAL persistence, mass-assignment input allowlists, security headers, rate limiting, and search/priority analytics.",
+        problem: "Teams need responsive task tracking backed by durable persistence, strict validation against mass-assignment bugs, and predictable REST workflows.",
         architecture: [
-          "React component & state layer",
-          "Express REST router & validation",
-          "CRUD persistence workflow",
-          "Error & loading state feedback"
+          "Modular React helpers & state UI",
+          "Express REST router + allowlist validator",
+          "Node 24 node:sqlite WAL + JSON migration",
+          "Sliding-window rate limiter & node:test suite"
         ],
-        stack: ["React", "Node.js", "Express", "REST API", "JavaScript"],
+        stack: ["React", "Node.js 24", "Express", "SQLite WAL", "REST API"],
         metrics: [
-          { label: "Architecture", value: "React + Express" },
-          { label: "Operations", value: "Full CRUD" },
+          { label: "Backend Tests", value: "7 / 7 Passed" },
+          { label: "Persistence", value: "SQLite WAL Mode" },
           { label: "Repo", value: "Public GitHub" }
         ],
         github: "https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application",

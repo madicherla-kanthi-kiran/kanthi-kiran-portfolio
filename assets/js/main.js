@@ -209,6 +209,7 @@
       }
 
       for (var a = 0; a < nodes.length; a++) {
+        var isLightTheme = document.documentElement.dataset.theme === "light";
         var na = nodes[a];
         for (var b = a + 1; b < nodes.length; b++) {
           var nb = nodes[b];
@@ -216,8 +217,8 @@
           var dy = na.y - nb.y;
           var dist = Math.hypot(dx, dy);
           if (dist < maxDist) {
-            var alpha = (1 - dist / maxDist) * 0.24;
-            ctx.strokeStyle = "rgba(96, 165, 250, " + alpha.toFixed(3) + ")";
+            var alpha = (1 - dist / maxDist) * (isLightTheme ? 0.18 : 0.24);
+            ctx.strokeStyle = (isLightTheme ? "rgba(37, 99, 235, " : "rgba(96, 165, 250, ") + alpha.toFixed(3) + ")";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);
@@ -230,8 +231,8 @@
           var pdy = na.y - pointer.y;
           var pdist = Math.hypot(pdx, pdy);
           if (pdist < 175) {
-            var palpha = (1 - pdist / 175) * 0.36;
-            ctx.strokeStyle = "rgba(167, 139, 250, " + palpha.toFixed(3) + ")";
+            var palpha = (1 - pdist / 175) * (isLightTheme ? 0.28 : 0.36);
+            ctx.strokeStyle = (isLightTheme ? "rgba(124, 58, 237, " : "rgba(167, 139, 250, ") + palpha.toFixed(3) + ")";
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);
@@ -243,7 +244,8 @@
 
       for (var k = 0; k < nodes.length; k++) {
         var pt = nodes[k];
-        ctx.fillStyle = "rgba(147, 197, 253, 0.72)";
+        var dotLight = document.documentElement.dataset.theme === "light";
+        ctx.fillStyle = dotLight ? "rgba(37, 99, 235, 0.55)" : "rgba(147, 197, 253, 0.72)";
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
         ctx.fill();
@@ -1217,7 +1219,45 @@
     }
   }
 
+  function initThemeToggle() {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      var resolved = theme === "light" ? "light" : "dark";
+      root.dataset.theme = resolved;
+      try {
+        localStorage.setItem("kk_theme", resolved);
+      } catch (_err) {}
+      if (btn) {
+        btn.textContent = resolved === "light" ? "Dark" : "Light";
+        btn.setAttribute("aria-pressed", resolved === "light" ? "true" : "false");
+        btn.setAttribute("aria-label", resolved === "light" ? "Switch to dark theme" : "Switch to light theme");
+      }
+      if (metaTheme) {
+        metaTheme.setAttribute("content", resolved === "light" ? "#2563eb" : "#60a5fa");
+      }
+    }
+
+    var saved = "";
+    try {
+      saved = localStorage.getItem("kk_theme") || "";
+    } catch (_err) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      saved = "light";
+    }
+    applyTheme(saved || "dark");
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initThemeToggle();
     var heroImg = document.getElementById("heroPortrait");
     if (heroImg) {
       attachImageFallback(heroImg, buildPortraitFallbackSvg());

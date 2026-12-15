@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import html
+import json
 import os
 import re
 from dataclasses import dataclass
@@ -10,6 +12,13 @@ from typing import Sequence
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_OUTPUT = os.path.join(_REPO_ROOT, "resume.pdf")
+DEFAULT_HTML_OUTPUT = os.path.join(_REPO_ROOT, "resume.html")
+DEFAULT_DATA_PATH = os.path.join(os.path.dirname(__file__), "resume_data.json")
+
+
+def load_resume_data(data_path: str = DEFAULT_DATA_PATH) -> dict:
+    with open(data_path, "r", encoding="utf-8") as fh:
+        return json.load(fh)
 
 # Page geometry: US Letter (612 x 792 pt)
 PAGE_W = 612.0
@@ -311,170 +320,150 @@ def _draw_inline_links(
     canvas.y -= leading
 
 
-def build_resume_pdf(out_path: str = DEFAULT_OUTPUT) -> tuple[bytes, float, int]:
-    """Build the single-page ATS resume PDF and write it to out_path."""
+def build_resume_html(data: dict, out_path: str = DEFAULT_HTML_OUTPUT) -> str:
+    """Render an editable, print-ready HTML resume synced from resume_data.json (strict CSP safe)."""
+    esc = html.escape
+    contact_html = []
+    for row in data["contact_rows"]:
+        parts = []
+        for item in row:
+            lbl = esc(item["label"])
+            uri = item.get("url")
+            if uri:
+                parts.append(f'<a href="{esc(uri)}" target="_blank" rel="noopener noreferrer">{lbl}</a>')
+            else:
+                parts.append(f"<span>{lbl}</span>")
+        contact_html.append(f'<p class="contact-line">{"  |  ".join(parts)}</p>')
+
+    edu_html = []
+    for edu in data["education"]:
+        edu_html.append(
+            f'<div class="edu-row"><div><strong>{esc(edu["school"])}</strong> — {esc(edu["detail"])}</div>'
+            f'<div><strong>{esc(edu["period"])}</strong></div></div>'
+        )
+
+    proj_html = []
+    for p in data["projects"]:
+        link_html = (
+            f'<a class="proj-link" href="{esc(p["link_url"])}" target="_blank" rel="noopener noreferrer">{esc(p["link_label"])}</a>'
+            if p.get("link_url")
+            else ""
+        )
+        proj_html.append(
+            f'<div class="proj-item">'
+            f'<div class="proj-head"><div><span class="proj-title">{esc(p["title"])}</span> '
+            f'<span class="proj-stack">| {esc(p["stack"])}</span></div>{link_html}</div>'
+            f'<p class="proj-bullet">- {esc(p["bullet"])}</p>'
+            f"</div>"
+        )
+
+    skills_html = "\n".join(
+        f'<p class="kv-line"><strong>{esc(s["label"])}</strong> {esc(s["body"])}</p>'
+        for s in data["skills"]
+    )
+
+    doc = (
+        "<!doctype html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'  <title>{esc(data["name"])} — Resume</title>\n'
+        '  <link rel="stylesheet" href="assets/css/resume.css">\n'
+        '  <script defer src="assets/js/resume.js"></script>\n'
+        "</head>\n"
+        "<body>\n"
+        '  <div class="toolbar no-print">\n'
+        '    <strong>Single-Source Resume (Synced with resume_data.json)</strong>\n'
+        '    <div class="toolbar-actions">\n'
+        '      <button id="printResumeBtn" class="btn primary" type="button">Print / Save PDF</button>\n'
+        '      <a class="btn" href="resume.pdf">Download ATS PDF</a>\n'
+        '      <a class="btn" href="index.html">Back to Portfolio</a>\n'
+        "    </div>\n"
+        "  </div>\n"
+        '  <main class="sheet">\n'
+        f'    <h1>{esc(data["name"])}</h1>\n'
+        f'    <div class="headline">{esc(data["headline"])}</div>\n'
+        + "\n".join(f"    {line}" for line in contact_html)
+        + '\n    <hr class="top-rule">\n'
+        "    <h2>Summary</h2>\n"
+        f'    <p class="summary">{esc(data["summary"])}</p>\n'
+        "    <h2>Education</h2>\n"
+        + "\n".join(f"    {line}" for line in edu_html)
+        + "\n    <h2>Key Engineering Projects</h2>\n"
+        + "\n".join(f"    {line}" for line in proj_html)
+        + "\n    <h2>Technical Skills</h2>\n"
+        + f"    {skills_html}\n"
+        "    <h2>Verified Certificates, Achievements &amp; Languages</h2>\n"
+        f'    <p class="kv-line"><strong>Certificates (9):</strong> {esc(data["certificates_summary"])}</p>\n'
+        f'    <p class="kv-line"><strong>Achievements &amp; Languages:</strong> {esc(data["achievements_languages"])}</p>\n'
+        "  </main>\n"
+        "</body>\n"
+        "</html>\n"
+    )
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(doc)
+    return out_path
+
+
+def build_resume_pdf(out_path: str = DEFAULT_OUTPUT, data_path: str = DEFAULT_DATA_PATH) -> tuple[bytes, float, int]:
+    """Build the single-page ATS resume PDF from resume_data.json and write it to out_path."""
+    data = load_resume_data(data_path)
     c = SinglePageCanvas()
 
     # Header
-    c.draw_text(MARGIN_X, c.y, "MADICHERLA KANTHI KIRAN", 18.0, bold=True, color=NAVY)
+    c.draw_text(MARGIN_X, c.y, data["name"], 18.0, bold=True, color=NAVY)
     c.y -= 21.0
-    c.draw_text(
-        MARGIN_X,
-        c.y,
-        "AI/ML, Computer Vision, GenAI & Full-Stack Engineer",
-        10.2,
-        bold=True,
-        color=ACCENT,
-    )
+    c.draw_text(MARGIN_X, c.y, data["headline"], 10.2, bold=True, color=ACCENT)
     c.y -= 14.5
 
-    _draw_inline_links(
-        c,
-        [
-            ("kanthikiran.22mis7234@vitapstudent.ac.in", "mailto:kanthikiran.22mis7234@vitapstudent.ac.in"),
-            ("rockingkanthi12345@gmail.com", "mailto:rockingkanthi12345@gmail.com"),
-            ("+91 9347902449", None),
-        ],
-        size=7.9,
-        leading=12.0,
-    )
-    _draw_inline_links(
-        c,
-        [
-            ("kanthi-kiran.vercel.app", "https://kanthi-kiran.vercel.app"),
-            ("kanthi-kiran.vercel.app/demo.html", "https://kanthi-kiran.vercel.app/demo.html"),
-            ("github.com/rockingkanthi12345-cell", "https://github.com/rockingkanthi12345-cell"),
-            ("linkedin.com/in/kanthi-kiran-04a02b25a", "https://www.linkedin.com/in/kanthi-kiran-04a02b25a"),
-        ],
-        size=7.9,
-        leading=12.0,
-    )
-    _draw_inline_links(
-        c,
-        [
-            ("leetcode.com/u/kanthikiran1234", "https://leetcode.com/u/kanthikiran1234/"),
-            ("hackerrank.com/profile/kanthikiran_22m1", "https://www.hackerrank.com/profile/kanthikiran_22m1"),
-            ("Bhopal (Open to Hyderabad, Chennai, Bengaluru, Remote)", None),
-        ],
-        size=7.9,
-        leading=11.0,
-    )
+    for idx, row in enumerate(data["contact_rows"]):
+        lead = 11.0 if idx == len(data["contact_rows"]) - 1 else 12.0
+        _draw_inline_links(
+            c,
+            [(item["label"], item.get("url")) for item in row],
+            size=7.9,
+            leading=lead,
+        )
     c.draw_rule(c.y, thickness=1.1, color=NAVY)
     c.y -= 9.0
 
     # Summary
     c.section_header("Summary")
-    c.draw_wrapped(
-        "M.Tech Integrated CSE student at VIT-AP University (2022-2027, CGPA 8.5/10, 0 backlogs) with 250+ DSA "
-        "problems solved and hands-on engineering across Computer Vision, Hybrid RAG/MCP Agents, Resilient "
-        "Backends, AppSec, and Quantum Optimization. Available for a 1-year internship (Jul 2026 - Jul 2027, college NOC ready).",
-        size=8.6,
-        leading=12.2,
-    )
+    c.draw_wrapped(data["summary"], size=8.6, leading=12.0)
 
     # Education
     c.section_header("Education")
-    edu_rows = [
-        ("VIT-AP University", "M.Tech Integrated in Computer Science & Engineering  |  CGPA: 8.5 / 10 (0 backlogs)", "2022 - 2027"),
-        ("Tirumala Junior College", "Class XII (MPC)  |  91.6%", "2022"),
-        ("Narayana Olympiad School", "Class X  |  100%", "2020"),
-    ]
-    for school, detail, period in edu_rows:
-        w_school = c.draw_text(MARGIN_X, c.y, school, 8.7, bold=True, color=NAVY)
-        c.draw_text(MARGIN_X + w_school + 6.0, c.y, f"- {detail}", 8.5, bold=False, color=INK)
-        p_w = text_width(period, 8.4, bold=True)
-        c.draw_text(PAGE_W - MARGIN_X - p_w, c.y, period, 8.4, bold=True, color=MUTED)
-        c.y -= 13.0
+    for edu in data["education"]:
+        w_school = c.draw_text(MARGIN_X, c.y, edu["school"], 8.7, bold=True, color=NAVY)
+        c.draw_text(MARGIN_X + w_school + 6.0, c.y, f"- {edu['detail']}", 8.5, bold=False, color=INK)
+        p_w = text_width(edu["period"], 8.4, bold=True)
+        c.draw_text(PAGE_W - MARGIN_X - p_w, c.y, edu["period"], 8.4, bold=True, color=MUTED)
+        c.y -= 12.6
 
     # Key Engineering Projects
     c.section_header("Key Engineering Projects")
-
-    projects = [
-        (
-            "Eco-Loop Building Agents (Honeywell_ECO)",
-            "Python, EnergyPlus, MCP, Pytest",
-            ("GitHub: Honeywell_ECO", "https://github.com/rockingkanthi12345-cell/Honeywell_ECO"),
-            "Paired EnergyPlus thermal simulation with Model Context Protocol (MCP) agents to optimize HVAC scheduling "
-            "under occupant comfort constraints, achieving 19% energy savings with 37/37 automated pytest checks passing.",
-        ),
-        (
-            "Early Lung Cancer Detection",
-            "TensorFlow, Inception V3, Random Forest, SMOTE",
-            None,
-            "Built a histopathology imaging classifier combining Inception V3 deep embeddings, SMOTE minority-class balancing, "
-            "and a Random Forest ensemble, reaching >90% accuracy validated across Precision, Recall, F1, and ROC-AUC.",
-        ),
-        (
-            "Cloth Defect Detection & Textile Marketplace + VisionGuard",
-            "PyTorch, TensorFlow, CNN, OpenCV, YOLO",
-            ("Live Vision Demo", "https://kanthi-kiran.vercel.app/demo.html#vision"),
-            "Delivered a CNN defect & fiber classifier (cotton/silk/wool) for marketplace listings alongside VisionGuard "
-            "(3x3 Sobel edge gradients, Otsu thresholding, iterative BFS region boxes, and automated A/B/Reject grading).",
-        ),
-        (
-            "Hybrid RAG Search, Async Agent DAG & AppSec Policy Gate",
-            "Python, BM25, TF-IDF, RRF, Asyncio, AST SAST, SARIF",
-            ("Live RAG Demo", "https://kanthi-kiran.vercel.app/demo.html#rag"),
-            "Implemented zero-API hybrid retrieval (Okapi BM25 + TF-IDF cosine + RRF with P@K/MRR/NDCG), Kahn topological "
-            "DAG execution (bounded concurrency, retries, timeouts), and an AST SAST + secret-entropy gate emitting SARIF v2.1.0.",
-        ),
-        (
-            "Quantum QUBO/QAOA Lab & Circuit Simulator",
-            "Python, QUBO, QAOA, Simulated Annealing, Statevector Gates",
-            ("Live QUBO Demo", "https://kanthi-kiran.vercel.app/demo.html#qubo"),
-            "Built exact 2^n Max-Cut & task-allocation solvers, Simulated Annealing, and 1-layer QAOA statevector grid search, "
-            "plus an H/X/Z/CNOT Bell-state simulator modeling depolarizing and bit-flip quantum noise channels.",
-        ),
-        (
-            "Ziptrrip Full-Stack Todo App & Air Canvas",
-            "React, Node.js, Express, REST API, OpenCV, MediaPipe",
-            None,
-            "Built Ziptrrip, a responsive React + Node.js/Express REST task application, and Air Canvas, a touchless real-time "
-            "gesture drawing tool powered by OpenCV and MediaPipe hand-landmark tracking.",
-        ),
-    ]
-
-    for title, stack, link_info, bullet in projects:
-        w1 = c.draw_text(MARGIN_X, c.y, title, 8.8, bold=True, color=NAVY)
-        c.draw_text(MARGIN_X + w1 + 5.0, c.y, f"|  {stack}", 7.9, bold=False, color=MUTED)
-        if link_info is not None:
-            lbl, uri = link_info
-            lw = text_width(lbl, 7.9, bold=False)
-            c.draw_link(PAGE_W - MARGIN_X - lw, c.y, lbl, uri, 7.9, bold=False, color=ACCENT)
-        c.y -= 12.5
-        c.draw_bullet(bullet, size=8.45, leading=11.8)
-        c.y -= 2.5
+    for proj in data["projects"]:
+        w1 = c.draw_text(MARGIN_X, c.y, proj["title"], 8.65, bold=True, color=NAVY)
+        c.draw_text(MARGIN_X + w1 + 5.0, c.y, f"|  {proj['stack']}", 7.65, bold=False, color=MUTED)
+        if proj.get("link_url") and proj.get("link_label"):
+            lbl = proj["link_label"]
+            lw = text_width(lbl, 7.65, bold=False)
+            c.draw_link(PAGE_W - MARGIN_X - lw, c.y, lbl, proj["link_url"], 7.65, bold=False, color=ACCENT)
+        c.y -= 12.0
+        c.draw_bullet(proj["bullet"], size=8.35, leading=11.4)
+        c.y -= 2.0
 
     # Technical Skills
     c.section_header("Technical Skills")
-    skill_lines = [
-        ("Languages & Core:", "Python, Java, C++, TypeScript, JavaScript, SQL, Data Structures & Algorithms (250+ problems)"),
-        ("AI / ML & Vision:", "PyTorch, TensorFlow, OpenCV, YOLO, Inception V3, MediaPipe, Scikit-learn, SMOTE, Sobel, Otsu, BFS"),
-        ("GenAI & Agents:", "Hybrid RAG (Okapi BM25, TF-IDF Cosine, RRF), MCP Protocol, Transformer Attention, Int8 Vector Index, Agent DAGs"),
-        ("Full-Stack & Systems:", "React, Next.js, Node.js, Express, MongoDB, REST APIs, Circuit Breakers, Token/Leaky Bucket Rate Limiters"),
-        ("Security, MLOps & Quantum:", "Python AST SAST, SARIF v2.1.0, Strict CSP/HSTS, HMAC-SHA256, PSI/KS/ECE Drift, QUBO, QAOA, Bell States"),
-        ("Tools & Verification:", "Git, GitHub Actions CI, Pytest, Pandas, Docker Basics, Vercel"),
-    ]
-    for label, body in skill_lines:
-        c.draw_labeled_line(label, body, size=8.4, leading=12.0)
+    for skill in data["skills"]:
+        c.draw_labeled_line(skill["label"], skill["body"], size=8.3, leading=11.6)
 
     # Certificates & Achievements
     c.section_header("Verified Certificates, Achievements & Languages")
-    c.draw_labeled_line(
-        "Certificates (9):",
-        "Quantum Fundamentals 2025-2026 (Amaravati Quantum Valley / Qubitech / WISER); WISER Insider - BQPhy (2026); "
-        "Oracle OCI AI Foundations (2026); Hashgraph Developer Course (2026); Wix Academy Optimization (Classical + AI + Quantum); "
-        "CSI VIT-AP Web Development (2022-2023); Entrepreneurship Development (5-Day); Email Advantage - Next Nexus (VIT-AP, 2024); IGL Participation.",
-        size=8.25,
-        leading=11.8,
-    )
-    c.draw_labeled_line(
-        "Achievements & Languages:",
-        "250+ DSA problems solved across LeetCode & HackerRank | 100% Class X, 91.6% Class XII, 8.5/10 CGPA (0 backlogs) | "
-        "Languages: English, Telugu | Internship Availability: July 2026 - July 2027 (VIT-AP NOC ready).",
-        size=8.25,
-        leading=11.8,
-    )
+    c.draw_labeled_line("Certificates (9):", data["certificates_summary"], size=8.15, leading=11.4)
+    c.draw_labeled_line("Achievements & Languages:", data["achievements_languages"], size=8.15, leading=11.4)
 
     pdf_bytes = c.render_pdf()
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
@@ -543,7 +532,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     pdf_bytes, bottom_y, link_count = build_resume_pdf(args.out)
+    html_path = build_resume_html(load_resume_data())
     report = check_resume_pdf(args.out)
+    report["html_path"] = html_path
     report["bottom_y_pt"] = round(bottom_y, 2)
     report["generated_links"] = link_count
     report["bytes_written"] = len(pdf_bytes)

@@ -1,0 +1,112 @@
+{
+  "name": "MADICHERLA KANTHI KIRAN",
+  "headline": "AI/ML, Computer Vision, GenAI & Full-Stack Engineer",
+  "contact_rows": [
+    [
+      { "label": "kanthikiran.22mis7234@vitapstudent.ac.in", "url": "mailto:kanthikiran.22mis7234@vitapstudent.ac.in" },
+      { "label": "rockingkanthi12345@gmail.com", "url": "mailto:rockingkanthi12345@gmail.com" },
+      { "label": "+91 9347902449", "url": null }
+    ],
+    [
+      { "label": "kanthi-kiran.vercel.app", "url": "https://kanthi-kiran.vercel.app" },
+      { "label": "kanthi-kiran.vercel.app/demo.html", "url": "https://kanthi-kiran.vercel.app/demo.html" },
+      { "label": "github.com/rockingkanthi12345-cell", "url": "https://github.com/rockingkanthi12345-cell" },
+      { "label": "linkedin.com/in/kanthi-kiran-04a02b25a", "url": "https://www.linkedin.com/in/kanthi-kiran-04a02b25a" }
+    ],
+    [
+      { "label": "leetcode.com/u/kanthikiran1234", "url": "https://leetcode.com/u/kanthikiran1234/" },
+      { "label": "hackerrank.com/profile/kanthikiran_22m1", "url": "https://www.hackerrank.com/profile/kanthikiran_22m1" },
+      { "label": "Bhopal (Open to Hyderabad, Chennai, Bengaluru, Remote)", "url": null }
+    ]
+  ],
+  "summary": "M.Tech Integrated CSE student at VIT-AP University (2022-2027, CGPA 8.5/10, 0 backlogs) with 250+ DSA problems solved and end-to-end engineering across Full-Stack AI SaaS, Computer Vision, Hybrid RAG/MCP Agents, AppSec, and Quantum Optimization. Available for a 1-year internship (Jul 2026 - Jul 2027, college NOC ready).",
+  "education": [
+    {
+      "school": "VIT-AP University",
+      "detail": "M.Tech Integrated in Computer Science & Engineering  |  CGPA: 8.5 / 10 (0 backlogs)",
+      "period": "2022 - 2027"
+    },
+    {
+      "school": "Tirumala Junior College",
+      "detail": "Class XII (MPC)  |  91.6%",
+      "period": "2022"
+    },
+    {
+      "school": "Narayana Olympiad School",
+      "detail": "Class X  |  100%",
+      "period": "2020"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Nexus AI Workspace — Multi-Tenant Hybrid RAG SaaS",
+      "stack": "FastAPI, SQLAlchemy WAL, PyJWT, BM25+RRF, React 18, TypeScript",
+      "link_label": "GitHub: nexus-ai-workspace",
+      "link_url": "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
+      "bullet": "Built multi-tenant RAG workspace uniting BM25, 256-d NumPy vectors, RRF (k=60), 0.22 citation gate, PBKDF2/JWT RBAC, SHA-256 X-API-Key gateway, rate limiter, and React/TS dashboard (8/8 pytest & Vite build verified)."
+    },
+    {
+      "title": "VisionForge CV Platform & Early Lung Cancer Detection",
+      "stack": "FastAPI, NumPy, Pillow, TensorFlow, Inception V3, SMOTE, React TS",
+      "link_label": "GitHub: visionforge-inspection",
+      "link_url": "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
+      "bullet": "Built VisionForge AOI with 3 pure-NumPy detectors (Sobel, Otsu, MAD), canvas bounding boxes, IoU/ROC-AUC eval, and CSV-safe export (6/6 pytest); paired with Inception V3 + SMOTE + RF lung imaging (>90% accuracy)."
+    },
+    {
+      "title": "DevFlow Real-Time Collaboration & Ziptrrip Platform",
+      "stack": "FastAPI, WebSockets, Node 24 SQLite WAL, Express, React 18, TS",
+      "link_label": "GitHub: devflow-platform",
+      "link_url": "https://github.com/rockingkanthi12345-cell/devflow-platform",
+      "bullet": "Engineered DevFlow org-scoped WebSocket Kanban board with live presence, comments, notifications, and analytics (4/4 pytest); upgraded Ziptrrip with Node SQLite WAL & mass-assignment guards (7/7 node:test)."
+    },
+    {
+      "title": "Eco-Loop Building Agents (Honeywell_ECO)",
+      "stack": "Python, FastAPI, WebSockets, EnergyPlus, MCP, Pytest",
+      "link_label": "GitHub: Honeywell_ECO",
+      "link_url": "https://github.com/rockingkanthi12345-cell/Honeywell_ECO",
+      "bullet": "Paired EnergyPlus thermal simulation with MCP agents, strict Pydantic v2 tool allowlists, WS telemetry, and path-traversal guards to cut HVAC energy demand by 19% with 47/47 passing pytest checks."
+    },
+    {
+      "title": "Async Agent DAG Runner, AppSec Gate & Portfolio Suite",
+      "stack": "Python, Asyncio, AST SAST, SARIF v2.1.0, Int8 Vectors, Strict CSP",
+      "link_label": "8 Live Browser Labs",
+      "link_url": "https://kanthi-kiran.vercel.app/demo.html",
+      "bullet": "Shipped topological Kahn DAG execution (bounded concurrency & retries), AST SAST + secret-entropy SARIF scanner, Int8 vector index (6.4x RAM cut, 1.00 Recall@10), and CI-verified portfolio (74/74 pytest)."
+    },
+    {
+      "title": "Quantum QUBO/QAOA Lab & Circuit Noise Simulator",
+      "stack": "Python, QUBO, QAOA, Simulated Annealing, Statevector Gates",
+      "link_label": "Live QUBO Demo",
+      "link_url": "https://kanthi-kiran.vercel.app/demo.html#qubo",
+      "bullet": "Implemented exact 2^n Max-Cut solvers, Simulated Annealing, 1-layer QAOA grid search, and H/X/Z/CNOT Bell-state simulation modeling depolarizing and bit-flip quantum noise channels."
+    }
+  ],
+  "skills": [
+    {
+      "label": "Languages & Core:",
+      "body": "Python, TypeScript, JavaScript, Java, C++, SQL, Data Structures & Algorithms (250+ problems)"
+    },
+    {
+      "label": "AI / ML & Vision:",
+      "body": "PyTorch, TensorFlow, OpenCV, YOLO, Inception V3, MediaPipe, Scikit-learn, SMOTE, Sobel, Otsu, MAD, IoU & ROC-AUC"
+    },
+    {
+      "label": "GenAI & Agents:",
+      "body": "Hybrid RAG (Okapi BM25, TF-IDF, RRF), MCP Protocol, Transformer Attention, Int8 Vector Index, Async Agent DAGs"
+    },
+    {
+      "label": "Full-Stack & APIs:",
+      "body": "FastAPI, SQLAlchemy 2.x, React 18, Vite, Next.js, Node.js, Express, WebSockets, SQLite WAL, PostgreSQL, Circuit Breakers"
+    },
+    {
+      "label": "Security & Quantum:",
+      "body": "PyJWT, PBKDF2-SHA256, RBAC, AST SAST, SARIF v2.1.0, Strict CSP/HSTS, Rate Limiters, QUBO, QAOA, Bell States"
+    },
+    {
+      "label": "Tools & Testing:",
+      "body": "Git, GitHub Actions CI, Pytest, node:test, Docker (non-root), Pandas, Vercel"
+    }
+  ],
+  "certificates_summary": "Quantum Fundamentals 2025-2026 (Amaravati Quantum Valley / Qubitech / WISER); WISER Insider - BQPhy (2026); Oracle OCI AI Foundations (2026); Hashgraph Developer Course (2026); Wix Academy Optimization (Classical + AI + Quantum); CSI VIT-AP Web Development (2022-2023); Entrepreneurship Development (5-Day); Email Advantage - Next Nexus (VIT-AP, 2024); IGL Participation.",
+  "achievements_languages": "250+ DSA problems solved across LeetCode & HackerRank | 100% Class X, 91.6% Class XII, 8.5/10 CGPA (0 backlogs) | Languages: English, Telugu | Internship Availability: July 2026 - July 2027 (VIT-AP NOC ready)."
+}

@@ -94,6 +94,7 @@ jobs:
               "https://kanthi-kiran.vercel.app/",
               "https://kanthi-kiran.vercel.app/projects.html",
               "https://kanthi-kiran.vercel.app/demo.html",
+              "https://kanthi-kiran.vercel.app/resume.html",
           }
           if not expected_urls.issubset(locs):
               raise SystemExit(f"Missing sitemap URLs: {sorted(expected_urls - locs)}")
@@ -163,7 +164,7 @@ jobs:
                           self.errors.append(f"{self.filename}: invalid JSON-LD block: {exc}")
 
           html_errors: list[str] = []
-          for html_file in ("index.html", "projects.html", "demo.html"):
+          for html_file in ("index.html", "projects.html", "demo.html", "resume.html"):
               parser = StrictCSPParser(html_file)
               parser.feed(pathlib.Path(html_file).read_text(encoding="utf-8"))
               parser.close()

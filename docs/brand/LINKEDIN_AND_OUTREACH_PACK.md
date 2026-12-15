@@ -32,9 +32,9 @@ Choose the headline aligned with your active application wave and switch anytime
   SDE & AI Systems Builder | 25 Pure-Python Systems (74/74 Tests) & Strict-CSP 8-Lab Workbench | 250+ DSA | VIT-AP M.Tech CSE ’27 (8.5 CGPA) | Open to 1-Yr Intern (Jul 2026–Jul 2027, NOC Ready)
   ```
 
-- **Option B — AI/ML & Computer Vision Engineer (`200 chars`):**
+- **Option B — AI/ML & Computer Vision Engineer (`204 chars`):**
   ```text
-  AI/ML & Computer Vision Engineer | Lung Cancer >90% (Inception V3+SMOTE) | Eco-Loop MCP Agents (-19% Energy, 37/37 Tests) | PyTorch, OpenCV, RAG | VIT-AP M.Tech CSE ’27 | 1-Yr Intern Jul 2026–Jul 2027
+  AI/ML & Computer Vision Engineer | VisionForge CV & Nexus RAG SaaS | Eco-Loop MCP (-19% Energy, 47/47 Tests) | FastAPI, PyTorch, React TS | VIT-AP M.Tech CSE ’27 | 1-Yr Intern Jul 2026–Jul 2027
   ```
 
 - **Option C — Quantum + GenAI Systems (`191 chars`):**
@@ -51,8 +51,8 @@ Design in Canva or Figma using a dark slate/navy background (`#0F2942` to `#1E29
 - **Top Eyebrow Tag:** `M.TECH INTEGRATED CSE (VIT-AP ’27)  ·  8.5 CGPA  ·  0 BACKLOGS  ·  250+ DSA`
 - **Main Headline:** `I build AI/ML, Computer Vision, Quantum & AppSec systems — verified by tests, not just slides.`
 - **4 Proof Pills (Horizontal Row):**
-  - `19% HVAC Energy Saved (37/37 Tests)`
-  - `>90% Lung Cancer Detection`
+  - `19% HVAC Energy Saved (47/47 Tests)`
+  - `3 Full-Stack Systems (Nexus RAG · VisionForge CV · DevFlow WS)`
   - `74/74 Portfolio Pytest Passing`
   - `8 Live Browser Labs (Strict CSP)`
 - **Bottom Footer Strip:** `kanthi-kiran.vercel.app  |  kanthi-kiran.vercel.app/demo.html  |  1-Yr Internship: Jul 2026 – Jul 2027 (NOC Ready)`
@@ -67,9 +67,10 @@ Most student portfolios stop at screenshots. I ship measured engineering systems
 I am Madicherla Kanthi Kiran, an M.Tech Integrated CSE student at VIT-AP University (2022–2027 | 8.5 CGPA | 0 backlogs) with 250+ DSA problems solved across LeetCode and HackerRank.
 
 VERIFIED PROOF:
-• Eco-Loop Building Agents (Honeywell_ECO): EnergyPlus + MCP multi-agent HVAC optimization cutting energy demand by 19% (37/37 pytest checks passing).
+• Nexus AI Workspace, VisionForge CV & DevFlow Platform: 3 full-stack FastAPI + SQLAlchemy WAL + React 18 TypeScript applications (Hybrid BM25+RRF RAG with RBAC & API keys, 3-detector Optical Defect Inspection with ROC-AUC, and WebSocket Kanban collaboration) verified with pytest & Vite TS builds.
+• Eco-Loop Building Agents (Honeywell_ECO): EnergyPlus + hardened FastAPI/WebSocket MCP HVAC optimization cutting energy demand by 19% (47/47 pytest checks passing).
 • Early Lung Cancer Detection: Inception V3 embeddings + SMOTE + Random Forest achieving >90% accuracy (Precision, Recall, F1, ROC-AUC).
-• 25 Pure-Python Systems & 8-Lab Workbench: 74/74 pytest passing (`-W error`), 8 micro-benchmarks (~102–116 ms total), and strict-CSP client labs (script-src 'self', connect-src 'self').
+• 25 Pure-Python Systems & 8-Lab Workbench: 74/74 pytest passing (`-W error`), 8 micro-benchmarks (~95 ms total), and strict-CSP client labs (script-src 'self', connect-src 'self').
 
 4 TECHNICAL PILLARS:
 1. AI/ML & Computer Vision: PyTorch, TensorFlow, OpenCV, YOLO, Inception V3, MediaPipe, SMOTE, and pure-Python 3×3 Sobel + Otsu + BFS localization (VisionGuard).
