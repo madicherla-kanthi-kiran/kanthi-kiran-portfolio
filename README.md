@@ -19,3 +19,6 @@ VIT-AP M.Tech Integrated CSE (2022–2027), CGPA 8.5/10. Projects include cloth 
 ## More projects
 - [Eco-Loop Building Agents](https://github.com/rockingkanthi12345-cell/Honeywell_ECO) — EnergyPlus + MCP, 19% energy saving, 37/37 tests
 - [Ziptrrip Todo Application](https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application) — React + Node.js/Express
+- [Mini RAG Search](projects/mini-rag-search) — TF-IDF document ranking
+- [Fabric Defect Detector](projects/defect-detector) — OpenCV quality grading
+- [API Rate Limiter](projects/rate-limiter) — token bucket algorithm
