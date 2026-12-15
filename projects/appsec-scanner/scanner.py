@@ -9,8 +9,9 @@ def scan(path):
     for root,_,files in os.walk(path):
         for f in files:
             if f.endswith(".py"):
-                text=open(os.path.join(root,f),errors="ignore").read()
-                for name,pattern,sev in RULES:
+                with open(os.path.join(root, f), errors="ignore") as fh:
+                    text = fh.read()
+                for name, pattern, sev in RULES:
                     if re.search(pattern,text): findings.append({"file":f,"rule":name,"severity":sev})
     return findings
 if __name__=="__main__":

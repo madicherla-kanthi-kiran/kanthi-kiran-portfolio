@@ -1,0 +1,194 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test-and-hygiene:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run portfolio and AI Resume Analyzer tests
+        run: python -W error -m pytest tests projects/ai-resume-analyzer/test_analyze.py -v
+
+      - name: Run deterministic module benchmarks
+        run: python scripts/run_benchmarks.py
+
+      - name: Verify single-page ATS resume PDF
+        run: python scripts/build_resume.py --check
+
+      - name: Run AppSec policy gate scanner
+        run: python projects/appsec-policy-gate/scanner.py projects/ --fail-on high
+
+      - name: Run static validation, strict HTML/CSP, asset, and hygiene checks
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+          import subprocess
+          import tomllib
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+
+          for json_path in ("manifest.json", "vercel.json"):
+              raw = pathlib.Path(json_path).read_text(encoding="utf-8")
+              if "\u00e2\u20ac\u201d" in raw:
+                  raise SystemExit(f"UTF-8 mojibake detected in {json_path}")
+              json.loads(raw)
+              print(f"OK JSON: {json_path}")
+
+          manifest = json.loads(pathlib.Path("manifest.json").read_text(encoding="utf-8"))
+          for icon in manifest.get("icons", []):
+              icon_path = pathlib.Path(icon["src"].lstrip("/"))
+              if not icon_path.is_file():
+                  raise SystemExit(f"Missing manifest icon: {icon_path}")
+          for shortcut in manifest.get("shortcuts", []):
+              target = pathlib.Path(shortcut["url"].lstrip("/"))
+              if not target.is_file():
+                  raise SystemExit(f"Missing manifest shortcut target: {target}")
+          print("OK manifest.json icons & shortcuts")
+
+          vercel = json.loads(pathlib.Path("vercel.json").read_text(encoding="utf-8"))
+          headers_by_source = {
+              entry["source"]: {h["key"]: h["value"] for h in entry["headers"]}
+              for entry in vercel.get("headers", [])
+          }
+          global_headers = headers_by_source.get("/(.*)", {})
+          csp = global_headers.get("Content-Security-Policy", "")
+          if not csp or "'unsafe-inline'" in csp or "'unsafe-eval'" in csp:
+              raise SystemExit("Invalid or permissive Content-Security-Policy in vercel.json")
+          if "/resume.pdf" not in headers_by_source:
+              raise SystemExit("Missing /resume.pdf header rules in vercel.json")
+          print("OK vercel.json security & resume headers")
+
+          with open("pyproject.toml", "rb") as fh:
+              tomllib.load(fh)
+          print("OK TOML: pyproject.toml")
+
+          tree = ET.parse("sitemap.xml")
+          locs = {
+              el.text.strip()
+              for el in tree.getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+              if el.text
+          }
+          expected_urls = {
+              "https://kanthi-kiran.vercel.app/",
+              "https://kanthi-kiran.vercel.app/projects.html",
+              "https://kanthi-kiran.vercel.app/demo.html",
+          }
+          if not expected_urls.issubset(locs):
+              raise SystemExit(f"Missing sitemap URLs: {sorted(expected_urls - locs)}")
+          print("OK XML: sitemap.xml")
+
+          class StrictCSPParser(HTMLParser):
+              def __init__(self, filename: str) -> None:
+                  super().__init__()
+                  self.filename = filename
+                  self.errors: list[str] = []
+                  self.in_jsonld = False
+                  self.jsonld_buf: list[str] = []
+
+              def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                  tag_l = tag.lower()
+                  attr_map = {k.lower(): (v or "") for k, v in attrs}
+                  if tag_l == "style":
+                      self.errors.append(
+                          f"{self.filename}: inline <style> tag forbidden by strict CSP"
+                      )
+                  for key, val in attrs:
+                      key_l = key.lower()
+                      if key_l == "style":
+                          self.errors.append(
+                              f"{self.filename}: inline style= attribute on <{tag_l}> forbidden by strict CSP"
+                          )
+                      if key_l.startswith("on"):
+                          self.errors.append(
+                              f"{self.filename}: inline event handler {key_l}= on <{tag_l}> forbidden by strict CSP"
+                          )
+                      if key_l in ("src", "href"):
+                          ref = (val or "").strip()
+                          if ref.lower().startswith("javascript:"):
+                              self.errors.append(
+                                  f"{self.filename}: javascript: URI in {key_l} on <{tag_l}>"
+                              )
+                          elif ref and not ref.startswith(
+                              ("#", "http://", "https://", "mailto:", "tel:", "data:")
+                          ):
+                              target = ref.split("#", 1)[0].split("?", 1)[0].lstrip("/")
+                              if target and not pathlib.Path(target).exists():
+                                  self.errors.append(
+                                      f"{self.filename}: missing local asset referenced by {key_l}={ref!r}"
+                                  )
+                  if tag_l == "script":
+                      has_src = "src" in attr_map and bool(attr_map["src"].strip())
+                      script_type = attr_map.get("type", "").strip().lower()
+                      if not has_src:
+                          if script_type == "application/ld+json":
+                              self.in_jsonld = True
+                              self.jsonld_buf = []
+                          else:
+                              self.errors.append(
+                                  f"{self.filename}: executable inline <script> forbidden by strict CSP (type={script_type!r})"
+                              )
+
+              def handle_data(self, data: str) -> None:
+                  if self.in_jsonld:
+                      self.jsonld_buf.append(data)
+
+              def handle_endtag(self, tag: str) -> None:
+                  if tag.lower() == "script" and self.in_jsonld:
+                      self.in_jsonld = False
+                      try:
+                          json.loads("".join(self.jsonld_buf))
+                      except json.JSONDecodeError as exc:
+                          self.errors.append(f"{self.filename}: invalid JSON-LD block: {exc}")
+
+          html_errors: list[str] = []
+          for html_file in ("index.html", "projects.html", "demo.html"):
+              parser = StrictCSPParser(html_file)
+              parser.feed(pathlib.Path(html_file).read_text(encoding="utf-8"))
+              parser.close()
+              html_errors.extend(parser.errors)
+
+          if html_errors:
+              raise SystemExit("\n".join(html_errors))
+          print("OK HTML/CSP & local assets: index.html, projects.html, demo.html")
+
+          forbidden = ("ap" + "ms").lower()
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\x00")
+          violations = []
+          for raw_path in tracked:
+              if not raw_path:
+                  continue
+              path = pathlib.Path(raw_path.decode("utf-8", errors="replace"))
+              if not path.is_file():
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              if forbidden in text.lower():
+                  violations.append(str(path))
+
+          if violations:
+              raise SystemExit(
+                  f"Forbidden reference detected in tracked files: {', '.join(violations)}"
+              )
+          print("OK hygiene: zero forbidden term occurrences in tracked files")
+          PY

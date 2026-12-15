@@ -1,12 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projects — Madicherla Kanthi Kiran</title>
-<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:32px}h1{font-size:32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#141b33;border:1px solid #26315c;border-radius:14px;padding:18px}a{color:#8ab4ff}</style></head>
-<body><h1>Projects</h1><p>AI/ML, Computer Vision, GenAI and full-stack work by Madicherla Kanthi Kiran.</p>
-<div class="grid">
-<div class="card"><h3>Mini RAG Search</h3><p>TF-IDF document ranking, no API key.</p></div>
-<div class="card"><h3>Fabric Defect Detector</h3><p>OpenCV defect detection and quality grading.</p></div>
-<div class="card"><h3>AI Resume Analyzer</h3><p>Skill match score and missing skills.</p></div>
-<div class="card"><h3>Excel Data Cleaner</h3><p>Python automation with cleaning report.</p></div>
-<div class="card"><h3>Eco-Loop Building Agents</h3><p>EnergyPlus + MCP, 19% energy saving, 37/37 tests.</p></div>
-<div class="card"><h3>Ziptrrip Todo</h3><p>React + Node.js/Express task manager.</p></div>
-</div><p><a href="/">Back to portfolio</a> · <a href="https://github.com/rockingkanthi12345-cell">GitHub</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Systems Catalog — Madicherla Kanthi Kiran</title>
+  <meta name="description" content="Complete catalog of AI/ML, Computer Vision, GenAI, Quantum Optimization, Resilience, MLOps, AppSec, and Full-Stack systems engineered by Madicherla Kanthi Kiran.">
+  <link rel="canonical" href="https://kanthi-kiran.vercel.app/projects.html">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#60a5fa">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div id="spot" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Catalog Navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MKK</span>
+        <span>Kanthi Kiran</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link" href="index.html#work">Work</a>
+        <a class="nav-link" href="index.html#skills">Skills</a>
+        <a class="nav-link" href="index.html#certificates">Certificates</a>
+        <a class="nav-link" href="index.html#education">Education</a>
+        <a class="nav-link active" href="projects.html">Projects</a>
+        <a class="nav-link" href="demo.html">Live Demos</a>
+      </div>
+      <div class="nav-actions">
+        <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open Command Palette">
+          <span>Search</span>
+          <span class="kbd-badge">Ctrl+K</span>
+        </button>
+        <a class="btn btn-sm hide-xs" href="resume.pdf">Resume</a>
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="catalogWorkspace">
+    <section class="labs-hero">
+      <span class="pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>25+ Repo Modules · Verified Benchmarks &amp; Unit Tests</span>
+      </span>
+      <p class="eyebrow">Engineering Systems Catalog</p>
+      <h1>Architecture.<br>Built &amp; Verified.</h1>
+      <p class="lead">
+        Explore all flagship AI/ML, Computer Vision, GenAI, Quantum Simulation, Distributed Resilience, AppSec, and Full-Stack
+        systems—complete with architecture pipelines, verified benchmarks, GitHub sources, and live browser labs.
+      </p>
+      <div class="btn-group">
+        <a class="btn magnetic" href="demo.html">Launch 8-Lab Live Workbench →</a>
+        <a class="btn ghost" href="index.html#work">← Back to Portfolio</a>
+        <a class="btn ghost" href="https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio" target="_blank" rel="noopener noreferrer">Monorepo Source →</a>
+      </div>
+    </section>
+
+    <section aria-label="Filterable Engineering Systems Catalog">
+      <div id="legacyLabBanner" class="status-banner is-success legacy-banner is-hidden" role="status"></div>
+
+      <div class="catalog-toolbar">
+        <input id="projectSearch" class="catalog-search" type="search" placeholder="Filter systems by title, tech stack (PyTorch, MCP, QUBO, HMAC, React), or benchmark..." aria-label="Search engineering systems">
+        <div id="projectCount" class="catalog-count" aria-live="polite"></div>
+      </div>
+
+      <div class="tabs" id="projectTabs" role="tablist" aria-label="Filter systems by category"></div>
+
+      <div class="grid" id="projects"></div>
+
+      <div id="projectsEmpty" class="status-banner is-empty is-hidden" role="status">
+        <p>No engineering systems match your current search or category filter.</p>
+        <button id="resetCatalogFilters" class="btn btn-sm ghost" type="button">Reset Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Madicherla Kanthi Kiran · Engineering Systems Catalog ·
+    <a href="demo.html">8 Live Demos</a> ·
+    <a href="index.html">Portfolio Home</a> ·
+    <a href="resume.pdf">Resume</a>
+  </footer>
+
+  <button id="topBtn" type="button" aria-label="Back to top">↑</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Case-Study & Architecture Modal -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="badge">Architecture</span>
+          <h2 id="modalTitle">Project Title</h2>
+        </div>
+        <button class="close-btn" type="button" data-close-dialog aria-label="Close project modal">✕</button>
+      </div>
+      <p id="modalSummary" class="lead"></p>
+      <h3>Problem Statement</h3>
+      <p id="modalProblem" class="muted"></p>
+      <h3>Architecture Pipeline</h3>
+      <div id="modalArch" class="arch-flow"></div>
+      <h3>Tech Stack</h3>
+      <div id="modalStack" class="chip-row"></div>
+      <h3>Verified Metrics</h3>
+      <div id="modalMetrics" class="metrics-grid"></div>
+      <div id="modalActions" class="btn-group"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div id="cmdPalette" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmdLabel">
+    <div class="modal-panel cmd-panel">
+      <div class="cmd-search-row">
+        <span id="cmdLabel" class="sr-only">Command Palette</span>
+        <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to project, live demo lab, or action...">
+        <button class="close-btn" type="button" data-close-dialog aria-label="Close command palette">✕</button>
+      </div>
+      <ul id="cmdList" class="cmd-list" aria-label="Command results"></ul>
+      <div id="cmdEmpty" class="status-banner is-empty is-hidden">No matching systems, labs, or actions found.</div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="modal-panel drawer-panel">
+      <div class="modal-header">
+        <h3 id="drawerTitle">Navigation</h3>
+        <button class="close-btn" type="button" data-close-dialog aria-label="Close navigation menu">✕</button>
+      </div>
+      <div class="drawer-links">
+        <a href="index.html#home">Portfolio Home</a>
+        <a href="index.html#work">Selected Work</a>
+        <a href="index.html#skills">Skills Matrix</a>
+        <a href="projects.html">Engineering Catalog (18+ Systems)</a>
+        <a href="demo.html">Live Workbench (8 Labs)</a>
+        <a href="index.html#contact">Contact &amp; Availability</a>
+        <a href="resume.pdf">Download Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -6,6 +6,8 @@ captured request cannot be resent.
 """
 import hashlib
 import hmac
+import math
+import threading
 import time
 
 
@@ -15,6 +17,8 @@ def sign(secret, body, timestamp):
 
 def verify(secret, body, timestamp, signature, window=300, now=None):
     now = time.time() if now is None else now
+    if not (isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool) and math.isfinite(timestamp)):
+        return False
     if abs(now - timestamp) > window:
         return False
     return hmac.compare_digest(sign(secret, body, timestamp), signature)
@@ -27,21 +31,25 @@ class ReplayCache:
         self.window = window
         self.max_entries = max_entries
         self.seen = {}
+        self._lock = threading.Lock()
 
     def check_and_add(self, delivery_id, now=None):
         now = time.time() if now is None else now
-        self.seen = {k: t for k, t in self.seen.items() if now - t <= self.window}
-        if delivery_id in self.seen:
-            return False
-        if len(self.seen) >= self.max_entries:
-            del self.seen[min(self.seen, key=self.seen.get)]
-        self.seen[delivery_id] = now
-        return True
+        with self._lock:
+            self.seen = {k: t for k, t in self.seen.items() if now - t <= self.window}
+            if delivery_id in self.seen:
+                return False
+            if len(self.seen) >= self.max_entries:
+                del self.seen[min(self.seen, key=self.seen.get)]
+            self.seen[delivery_id] = now
+            return True
 
 
 def verify_delivery(secret, body, timestamp, signature, delivery_id, cache, window=300, now=None):
     """Returns (ok, reason). Reason is safe to log; it never echoes secrets."""
     now = time.time() if now is None else now
+    if not (isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool) and math.isfinite(timestamp)):
+        return False, "stale_timestamp"
     if abs(now - timestamp) > window:
         return False, "stale_timestamp"
     if not hmac.compare_digest(sign(secret, body, timestamp), signature):

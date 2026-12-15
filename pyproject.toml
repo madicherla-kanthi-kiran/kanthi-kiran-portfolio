@@ -1,5 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "kanthi-kiran-portfolio"
 version = "1.0.0"
-description = "AI/ML, Quantum Computing and full-stack portfolio projects"
-requires-python = ">=3.10"
+description = "Static security-hardened portfolio and standalone Python engineering projects by Madicherla Kanthi Kiran."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Madicherla Kanthi Kiran", email = "kanthikiran.22mis7234@vitapstudent.ac.in" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+cv = ["opencv-python-headless"]
+data = ["pandas", "openpyxl"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [".git", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

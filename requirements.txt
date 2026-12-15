@@ -1,4 +1,6 @@
-pandas
-openpyxl
-opencv-python
-pytest
+# Minimal CI-safe test dependency
+pytest>=8.0
+
+# Optional project-specific dependencies (install as needed):
+#   pip install opencv-python-headless   # for projects/defect-detector
+#   pip install pandas openpyxl          # for projects/excel-cleaner
