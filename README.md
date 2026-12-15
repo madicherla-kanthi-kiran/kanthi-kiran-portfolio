@@ -22,3 +22,10 @@ VIT-AP M.Tech Integrated CSE (2022–2027), CGPA 8.5/10. Projects include cloth 
 - [Mini RAG Search](projects/mini-rag-search) — TF-IDF document ranking
 - [Fabric Defect Detector](projects/defect-detector) — OpenCV quality grading
 - [API Rate Limiter](projects/rate-limiter) — token bucket algorithm
+- [Quantum Circuit Simulator](projects/quantum-circuit-simulator) — qubits, gates, Bell state
+- [QUBO Optimizer](projects/qubo-optimizer) — Max-Cut exact vs annealing
+- [AppSec Scanner](projects/appsec-scanner) — secrets and dangerous-call checks
+- [Agent DAG Runner](projects/agent-dag-runner) — async dependency execution
+- [ML From Scratch](projects/ml-from-scratch) — logistic regression
+- [Neural Network From Scratch](projects/neural-network-scratch) — backpropagation XOR
+- [Attention From Scratch](projects/attention-from-scratch) — Transformer core
