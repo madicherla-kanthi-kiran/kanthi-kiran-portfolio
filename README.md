@@ -29,3 +29,9 @@ VIT-AP M.Tech Integrated CSE (2022–2027), CGPA 8.5/10. Projects include cloth 
 - [ML From Scratch](projects/ml-from-scratch) — logistic regression
 - [Neural Network From Scratch](projects/neural-network-scratch) — backpropagation XOR
 - [Attention From Scratch](projects/attention-from-scratch) — Transformer core
+
+## Advanced systems
+- Vector Index, MLOps Drift Gate, Webhook Gateway, Quantum Noise Lab, Telemetry Anomaly Pipeline
+- Architecture decisions: docs/adr/
+- Threat model: docs/THREAT_MODEL.md
+- Failure modes: docs/FAILURE_MODES.md
