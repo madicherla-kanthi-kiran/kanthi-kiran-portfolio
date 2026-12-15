@@ -5,8 +5,8 @@ def sigmoid(z): return 1/(1+math.exp(-z))
 # 2-2-1 network
 W1=[[random.uniform(-1,1) for _ in range(2)] for _ in range(2)]; b1=[0,0]
 W2=[random.uniform(-1,1) for _ in range(2)]; b2=0
-X=[[0,0],[0,1],[1,0],[1,1]]; Y=[0,1,1,0]; lr=0.5
-for epoch in range(5000):
+X=[[0,0],[0,1],[1,0],[1,1]]; Y=[0,1,1,0]; lr=1.0
+for epoch in range(20000):
     for x,y in zip(X,Y):
         h=[sigmoid(W1[i][0]*x[0]+W1[i][1]*x[1]+b1[i]) for i in range(2)]
         out=sigmoid(W2[0]*h[0]+W2[1]*h[1]+b2)
