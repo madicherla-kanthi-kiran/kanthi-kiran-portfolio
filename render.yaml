@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: kanthi-kiran-api
+    env: python
+    plan: free
+    buildCommand: ""
+    startCommand: python backend/app.py
