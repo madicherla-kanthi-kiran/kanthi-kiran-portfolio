@@ -82,6 +82,12 @@ class Handler(BaseHTTPRequestHandler):
         elif path in ("/health", "/api/status"):
             body = json.dumps({"status": "ok", "service": SERVICE}).encode()
             self._send(200, body, "application/json", head_only)
+        elif path == "/api/projects":
+            body = json.dumps({"projects": ["Vector Index", "MLOps Drift Gate", "Webhook Gateway", "Quantum Noise Lab", "Telemetry Anomaly", "Circuit Breaker"]}).encode()
+            self._send(200, body, "application/json", head_only)
+        elif path == "/api/skills":
+            body = json.dumps({"skills": ["Python", "Machine Learning", "Quantum Computing", "Computer Vision", "GenAI", "React", "Node.js"]}).encode()
+            self._send(200, body, "application/json", head_only)
         else:
             body = json.dumps(
                 {"status": "not_found", "service": SERVICE, "health": "/health"}
