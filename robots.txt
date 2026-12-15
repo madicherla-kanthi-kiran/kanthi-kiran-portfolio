@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kanthi-kiran.vercel.app/sitemap.xml
