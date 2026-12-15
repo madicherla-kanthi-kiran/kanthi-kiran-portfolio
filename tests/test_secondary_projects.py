@@ -202,7 +202,10 @@ def test_notes_api_real_http_lifecycle():
 
         with pytest.raises(urllib.error.HTTPError) as exc_404:
             urllib.request.urlopen(f"{base}/notes/999")
-        assert exc_404.value.code == 404
+        try:
+            assert exc_404.value.code == 404
+        finally:
+            exc_404.value.close()
 
         bad_req = urllib.request.Request(
             f"{base}/notes",
@@ -212,7 +215,10 @@ def test_notes_api_real_http_lifecycle():
         )
         with pytest.raises(urllib.error.HTTPError) as exc_400:
             urllib.request.urlopen(bad_req)
-        assert exc_400.value.code == 400
+        try:
+            assert exc_400.value.code == 400
+        finally:
+            exc_400.value.close()
 
         del_req = urllib.request.Request(f"{base}/notes/1", method="DELETE")
         with urllib.request.urlopen(del_req) as resp:
