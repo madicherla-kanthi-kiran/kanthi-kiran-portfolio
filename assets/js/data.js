@@ -36,23 +36,23 @@
         id: "nexus-ai-workspace",
         title: "Nexus AI — Enterprise Hybrid RAG SaaS",
         badge: "Flagship SaaS",
-        verifiedBadge: "8/8 Pytest · Vite TS Build",
+        verifiedBadge: "9/9 Pytest · SSE + MRR 1.0",
         categories: ["genai", "fullstack"],
         featured: true,
-        summary: "Multi-tenant enterprise AI workspace uniting BM25 + 256-dim hashed vector search + RRF citations, 4-tier workspace RBAC, SHA-256 API keys, and React + TypeScript analytics.",
-        problem: "Organizations deploying RAG need strict tenant isolation, citation verification to prevent hallucinations, programmatic API keys, and zero external API lock-in.",
+        summary: "Multi-tenant enterprise AI workspace uniting BM25 + 256-dim hashed vector search + RRF citations, SSE streaming chat, 4-tier workspace RBAC, SHA-256 API keys, and React + TypeScript analytics.",
+        problem: "Organizations deploying RAG need strict tenant isolation, citation verification to prevent hallucinations, real-time SSE streaming, programmatic API keys, and zero external API lock-in.",
         architecture: [
           "PBKDF2 + PyJWT auth & 4-role RBAC",
           "Sliding-window chunker + BM25 + NumPy vector RRF",
-          "0.22 confidence insufficient-evidence gate",
+          "0.22 confidence gate & SSE token streaming",
           "SHA-256 scoped X-API-Key gateway & rate limiter",
           "React 18 + TS Chat, Chunk Drawer & SVG Analytics"
         ],
-        stack: ["FastAPI", "SQLAlchemy 2.x", "SQLite WAL", "React 18", "TypeScript", "NumPy"],
+        stack: ["FastAPI", "SSE Streaming", "SQLAlchemy 2.x", "React 18", "TypeScript", "NumPy"],
         metrics: [
-          { label: "Backend Suite", value: "8 / 8 Passed" },
-          { label: "Frontend Build", value: "Vite + TS Clean" },
-          { label: "Retrieval", value: "BM25 + RRF (k=60)" }
+          { label: "Backend Suite", value: "9 / 9 Passed" },
+          { label: "Retrieval Eval", value: "1.0 MRR / 1.0 NDCG@3" },
+          { label: "Latency", value: "0.30 ms Avg Search" }
         ],
         github: "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
         playground: "demo.html#rag"
@@ -61,23 +61,23 @@
         id: "visionforge-inspection",
         title: "VisionForge — Industrial CV Inspection",
         badge: "Flagship Vision",
-        verifiedBadge: "6/6 Pytest · ROC AUC Eval",
+        verifiedBadge: "7/7 Pytest · ROC AUC 1.0",
         categories: ["cv", "fullstack"],
         featured: true,
-        summary: "Automated optical inspection (AOI) platform with 3 pure-NumPy defect detectors (Sobel, Otsu Adaptive, Local Contrast MAD), canvas bounding-box overlays, ROC curves, and sanitized CSV export.",
-        problem: "Factory surface inspection requires comparing multiple deterministic detectors side-by-side with ground-truth IoU, confusion matrices, and threshold sensitivity tuning.",
+        summary: "Automated optical inspection (AOI) platform with 4 pure-NumPy modes (Sobel, Otsu Adaptive, Local Contrast MAD, and 3-way NMS Ensemble), Batch QC, canvas bounding-box overlays, ROC curves, and sanitized CSV export.",
+        problem: "Factory surface inspection requires comparing multiple deterministic detectors and multi-detector consensus side-by-side with ground-truth IoU, confusion matrices, and threshold sensitivity tuning.",
         architecture: [
           "Synthetic PCB, metal & wafer defect generator",
-          "Sobel, Otsu Adaptive & Local Contrast MAD detectors",
+          "Sobel, Otsu, MAD & 3-way NMS Ensemble fusion",
           "8-connected sparse BFS bounding boxes & heatmaps",
-          "Greedy IoU, F1, Confusion Matrix & ROC AUC",
+          "Batch QC + Greedy IoU, F1 & ROC AUC evaluator",
           "React Canvas BBox overlay & formula-safe CSV export"
         ],
         stack: ["FastAPI", "NumPy", "Pillow", "SQLAlchemy", "React 18", "TypeScript"],
         metrics: [
-          { label: "Backend Suite", value: "6 / 6 Passed" },
-          { label: "Detectors", value: "3 Side-by-Side" },
-          { label: "Security", value: "CSV & Image Guard" }
+          { label: "Backend Suite", value: "7 / 7 Passed" },
+          { label: "ROC AUC / F1", value: "1.00 / 1.00 Bench" },
+          { label: "Inference", value: "8.6–48.7 ms / frame" }
         ],
         github: "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
         playground: "demo.html#vision"
@@ -86,22 +86,22 @@
         id: "devflow-platform",
         title: "DevFlow — Real-Time Engineering Platform",
         badge: "Flagship Realtime",
-        verifiedBadge: "4/4 Pytest · WS Sync",
+        verifiedBadge: "5/5 Pytest · 6.4 ms WS Sync",
         categories: ["fullstack", "resilience"],
         featured: true,
-        summary: "Organization-scoped engineering delivery suite featuring real-time WebSocket Kanban state synchronization, live presence, comments, notifications, activity audit logs, and sprint analytics.",
-        problem: "Distributed engineering squads require instant board synchronization across browser sessions alongside role isolation, audit trails, and deadline visibility.",
+        summary: "Organization-scoped engineering delivery suite featuring real-time WebSocket Kanban state synchronization, live presence, subtask checklists, comments, Ctrl+K switcher, notifications, and sprint velocity analytics.",
+        problem: "Distributed engineering squads require instant board synchronization across browser sessions alongside role isolation, subtask tracking, audit trails, and deadline visibility.",
         architecture: [
           "JWT & 4-tier Org RBAC middleware",
           "Starlette WebSocket org-room pub/sub hub",
-          "5-column Drag & Drop Kanban + modal threads",
+          "5-column Drag & Drop Kanban + subtask checklists",
           "Assignee notifications & immutable activity log",
-          "Calendar deadlines & SVG sprint analytics"
+          "Sprint Velocity API & Ctrl+K quick switcher"
         ],
         stack: ["FastAPI", "WebSockets", "SQLAlchemy WAL", "React 18", "TypeScript", "PyJWT"],
         metrics: [
-          { label: "Backend + WS", value: "4 / 4 Passed" },
-          { label: "Sync Protocol", value: "WS Presence + Delta" },
+          { label: "Backend + WS", value: "5 / 5 Passed" },
+          { label: "WS Fan-Out", value: "6.42 ms Avg Latency" },
           { label: "Frontend Build", value: "Vite + TS Clean" }
         ],
         github: "https://github.com/rockingkanthi12345-cell/devflow-platform",
@@ -528,6 +528,54 @@
         ],
         github: "https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application",
         playground: null
+      },
+      {
+        id: "rag-search-engine",
+        title: "RAG Search Engine (Standalone Package)",
+        badge: "GenAI & IR",
+        verifiedBadge: "23/23 Pytest · 678 q/s",
+        categories: ["genai"],
+        featured: false,
+        summary: "Standalone Python + NumPy hybrid retrieval library pairing TF-IDF cosine, hashed dense embeddings, RRF fusion, LRU+TTL QueryCache, HTTP REST API, and Docker deployment.",
+        problem: "Search pipelines need reproducible retrieval evaluation (MRR & recall@K), bounded query caching, and zero-key hybrid scoring.",
+        architecture: [
+          "Sentence/word boundary overlap chunker",
+          "Sublinear TF-IDF sparse cosine retriever",
+          "512-dim signed dense vector scanner",
+          "LRU + TTL QueryCache & HTTP REST server"
+        ],
+        stack: ["Python", "NumPy", "RRF Fusion", "LRU Cache", "Docker", "Pytest"],
+        metrics: [
+          { label: "Test Suite", value: "23 / 23 Passed" },
+          { label: "Throughput", value: "678 queries / sec" },
+          { label: "MRR Score", value: "1.00 (Labelled)" }
+        ],
+        github: "https://github.com/rockingkanthi12345-cell/rag-search-engine",
+        playground: "demo.html#rag"
+      },
+      {
+        id: "ai-agent-orchestrator",
+        title: "AI Agent Orchestrator & Safety Gate",
+        badge: "Agents & Resilience",
+        verifiedBadge: "14/14 Pytest · 82k goals/s",
+        categories: ["genai", "resilience"],
+        featured: false,
+        summary: "Planner -> Decider -> SafetyGate -> Executor orchestrator with ProviderRouter exponential cooldown fallback, max_steps budget guard, retries, dry-run preview, and audit telemetry.",
+        problem: "Autonomous agents require pre-execution safety checks, step budgets, transient retries, and resilient provider failover before running side-effecting tools.",
+        architecture: [
+          "Planner & local safe/risky/blocked Decider",
+          "SafetyGate confirmation & dry-run harness",
+          "ProviderRouter exponential cooldown fallback",
+          "Execution budget cap & JSON audit telemetry"
+        ],
+        stack: ["Python", "Safety Gate", "Provider Fallback", "Docker", "Pytest"],
+        metrics: [
+          { label: "Test Suite", value: "14 / 14 Passed" },
+          { label: "Throughput", value: "82k+ goals / sec" },
+          { label: "Guards", value: "Budget + Retries" }
+        ],
+        github: "https://github.com/rockingkanthi12345-cell/ai-agent-orchestrator",
+        playground: "demo.html#ats-dag"
       },
       {
         id: "notes-excel-suite",

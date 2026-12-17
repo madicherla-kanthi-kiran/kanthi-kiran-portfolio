@@ -1579,6 +1579,20 @@ footer {
   white-space: nowrap;
 }
 
+/* Smooth Card Accent Glow & Elevation */
+.card,
+.bench-card,
+.stat-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.bench-card:hover,
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-bright);
+  box-shadow: var(--shadow-card);
+}
+
 /* Responsive */
 @media (max-width: 920px) {
   .nav-links {

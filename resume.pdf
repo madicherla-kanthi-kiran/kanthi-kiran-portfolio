@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 11285 >>
+<< /Length 11246 >>
 stream
 BT /F2 18.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 760.00 Tm (MADICHERLA KANTHI KIRAN) Tj ET
 BT /F2 10.20 Tf 0.114 0.306 0.847 rg 1 0 0 1 36.00 739.00 Tm (AI/ML, Computer Vision, GenAI & Full-Stack Engineer) Tj ET
@@ -60,20 +60,20 @@ BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 533.20 Tm (Nexus AI Workspace 
 BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 262.59 533.20 Tm (|  FastAPI, SQLAlchemy WAL, PyJWT, BM25+RRF, React 18, TypeScript) Tj ET
 BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 479.92 533.20 Tm (GitHub: nexus-ai-workspace) Tj ET
 BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 521.20 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 521.20 Tm (Built multi-tenant RAG workspace uniting BM25, 256-d NumPy vectors, RRF \(k=60\), 0.22 citation gate, PBKDF2/JWT RBAC, SHA-256) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 509.80 Tm (X-API-Key gateway, rate limiter, and React/TS dashboard \(8/8 pytest & Vite build verified\).) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 521.20 Tm (Built multi-tenant RAG workspace uniting BM25, 256-d vectors, RRF \(k=60\), 0.22 gate, SSE streaming chat, PBKDF2/JWT RBAC, X-API-Key) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 509.80 Tm (gateway, and React/TS UI \(9/9 pytest, MRR 1.0, Vite build clean\).) Tj ET
 BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 496.40 Tm (VisionForge CV Platform & Early Lung Cancer Detection) Tj ET
 BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 272.20 496.40 Tm (|  FastAPI, NumPy, Pillow, TensorFlow, Inception V3, SMOTE, React TS) Tj ET
 BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 473.96 496.40 Tm (GitHub: visionforge-inspection) Tj ET
 BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 484.40 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 484.40 Tm (Built VisionForge AOI with 3 pure-NumPy detectors \(Sobel, Otsu, MAD\), canvas bounding boxes, IoU/ROC-AUC eval, and CSV-safe export) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 473.00 Tm (\(6/6 pytest\); paired with Inception V3 + SMOTE + RF lung imaging \(>90% accuracy\).) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 484.40 Tm (Built VisionForge AOI with Sobel/Otsu/MAD + 3-way NMS ensemble, Batch QC, canvas bounding boxes, ROC-AUC \(1.0 bench\), CSV-safe) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 473.00 Tm (export \(7/7 pytest\); paired with Inception V3+SMOTE+RF lung CV \(>90%\).) Tj ET
 BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 459.60 Tm (DevFlow Real-Time Collaboration & Ziptrrip Platform) Tj ET
 BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 257.28 459.60 Tm (|  FastAPI, WebSockets, Node 24 SQLite WAL, Express, React 18, TS) Tj ET
 BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 491.83 459.60 Tm (GitHub: devflow-platform) Tj ET
 BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 447.60 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 447.60 Tm (Engineered DevFlow org-scoped WebSocket Kanban board with live presence, comments, notifications, and analytics \(4/4 pytest\); upgraded) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 436.20 Tm (Ziptrrip with Node SQLite WAL & mass-assignment guards \(7/7 node:test\).) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 447.60 Tm (Engineered DevFlow org WebSocket Kanban \(6.42 ms WS fan-out\) with subtasks, comments, velocity API & Ctrl+K UI \(5/5 pytest\); upgraded) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 436.20 Tm (Ziptrrip with Node SQLite WAL & allowlist guards \(7/7 node:test\).) Tj ET
 BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 422.80 Tm (Eco-Loop Building Agents \(Honeywell_ECO\)) Tj ET
 BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 224.11 422.80 Tm (|  Python, FastAPI, WebSockets, EnergyPlus, MCP, Pytest) Tj ET
 BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 491.83 422.80 Tm (GitHub: Honeywell_ECO) Tj ET
@@ -172,23 +172,23 @@ xref
 0000000363 00000 n 
 0000000460 00000 n 
 0000000562 00000 n 
-0000011899 00000 n 
-0000012101 00000 n 
-0000012273 00000 n 
-0000012434 00000 n 
-0000012591 00000 n 
-0000012759 00000 n 
-0000012928 00000 n 
-0000013105 00000 n 
-0000013270 00000 n 
-0000013448 00000 n 
-0000013636 00000 n 
-0000013828 00000 n 
-0000014014 00000 n 
-0000014197 00000 n 
-0000014365 00000 n 
+0000011860 00000 n 
+0000012062 00000 n 
+0000012234 00000 n 
+0000012395 00000 n 
+0000012552 00000 n 
+0000012720 00000 n 
+0000012889 00000 n 
+0000013066 00000 n 
+0000013231 00000 n 
+0000013409 00000 n 
+0000013597 00000 n 
+0000013789 00000 n 
+0000013975 00000 n 
+0000014158 00000 n 
+0000014326 00000 n 
 trailer
 << /Size 22 /Root 1 0 R /Info 7 0 R >>
 startxref
-14538
+14499
 %%EOF

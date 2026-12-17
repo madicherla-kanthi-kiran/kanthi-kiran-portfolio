@@ -43,21 +43,21 @@
       "stack": "FastAPI, SQLAlchemy WAL, PyJWT, BM25+RRF, React 18, TypeScript",
       "link_label": "GitHub: nexus-ai-workspace",
       "link_url": "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
-      "bullet": "Built multi-tenant RAG workspace uniting BM25, 256-d NumPy vectors, RRF (k=60), 0.22 citation gate, PBKDF2/JWT RBAC, SHA-256 X-API-Key gateway, rate limiter, and React/TS dashboard (8/8 pytest & Vite build verified)."
+      "bullet": "Built multi-tenant RAG workspace uniting BM25, 256-d vectors, RRF (k=60), 0.22 gate, SSE streaming chat, PBKDF2/JWT RBAC, X-API-Key gateway, and React/TS UI (9/9 pytest, MRR 1.0, Vite build clean)."
     },
     {
       "title": "VisionForge CV Platform & Early Lung Cancer Detection",
       "stack": "FastAPI, NumPy, Pillow, TensorFlow, Inception V3, SMOTE, React TS",
       "link_label": "GitHub: visionforge-inspection",
       "link_url": "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
-      "bullet": "Built VisionForge AOI with 3 pure-NumPy detectors (Sobel, Otsu, MAD), canvas bounding boxes, IoU/ROC-AUC eval, and CSV-safe export (6/6 pytest); paired with Inception V3 + SMOTE + RF lung imaging (>90% accuracy)."
+      "bullet": "Built VisionForge AOI with Sobel/Otsu/MAD + 3-way NMS ensemble, Batch QC, canvas bounding boxes, ROC-AUC (1.0 bench), CSV-safe export (7/7 pytest); paired with Inception V3+SMOTE+RF lung CV (>90%)."
     },
     {
       "title": "DevFlow Real-Time Collaboration & Ziptrrip Platform",
       "stack": "FastAPI, WebSockets, Node 24 SQLite WAL, Express, React 18, TS",
       "link_label": "GitHub: devflow-platform",
       "link_url": "https://github.com/rockingkanthi12345-cell/devflow-platform",
-      "bullet": "Engineered DevFlow org-scoped WebSocket Kanban board with live presence, comments, notifications, and analytics (4/4 pytest); upgraded Ziptrrip with Node SQLite WAL & mass-assignment guards (7/7 node:test)."
+      "bullet": "Engineered DevFlow org WebSocket Kanban (6.42 ms WS fan-out) with subtasks, comments, velocity API & Ctrl+K UI (5/5 pytest); upgraded Ziptrrip with Node SQLite WAL & allowlist guards (7/7 node:test)."
     },
     {
       "title": "Eco-Loop Building Agents (Honeywell_ECO)",
