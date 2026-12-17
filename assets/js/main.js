@@ -1256,8 +1256,32 @@
     }
   }
 
+  function initBackendStatus() {
+    var statusEl = document.querySelector("[data-backend-status]");
+    if (!statusEl || !window.fetch) return;
+    var ctrl = "AbortController" in window ? new window.AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    window.fetch("https://kanthi-kiran-api.onrender.com/health", ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) {
+        return r.ok ? r.json() : Promise.reject(new Error(String(r.status)));
+      })
+      .then(function (d) {
+        if (d && d.status === "ok") {
+          statusEl.textContent = "Live API online";
+          statusEl.classList.remove("is-hidden");
+        }
+      })
+      .catch(function () {
+        /* Fail silently during cold start so static site remains complete */
+      })
+      .finally(function () {
+        if (timer) window.clearTimeout(timer);
+      });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
+    initBackendStatus();
     var heroImg = document.getElementById("heroPortrait");
     if (heroImg) {
       attachImageFallback(heroImg, buildPortraitFallbackSvg());
