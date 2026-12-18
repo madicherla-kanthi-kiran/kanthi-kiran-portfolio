@@ -319,6 +319,39 @@ h1 {
   margin: 10px 0 12px;
 }
 
+.hero-accent {
+  background: linear-gradient(120deg, var(--ink) 10%, var(--blue) 48%, var(--violet) 78%, var(--emerald) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroGradient 8s ease infinite;
+}
+
+@keyframes heroGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-stagger {
+  animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 h2 {
   font-size: clamp(1.65rem, 3.4vw, 2.35rem);
   letter-spacing: -0.03em;
@@ -1520,6 +1553,37 @@ footer {
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   margin: 12px 0;
+}
+
+/* Cyber Midnight Theme Override */
+:root[data-theme="midnight"] {
+  --bg: #030a0c;
+  --bg-elev: #07161b;
+  --glass: rgba(8, 22, 26, 0.78);
+  --glass-strong: rgba(6, 17, 20, 0.94);
+  --line: rgba(45, 212, 191, 0.22);
+  --line-bright: rgba(52, 211, 153, 0.56);
+  --ink: #ecfdf5;
+  --muted: #94b8b4;
+  --blue: #22d3ee;
+  --indigo: #2dd4bf;
+  --violet: #34d399;
+  --emerald: #10b981;
+  --amber: #facc15;
+  --rose: #fb7185;
+  --shadow-card: 0 22px 54px rgba(2, 18, 16, 0.65);
+  color-scheme: dark;
+}
+
+:root[data-theme="midnight"] body {
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(16, 185, 129, 0.22), transparent 70%),
+    radial-gradient(760px 460px at -8% 28%, rgba(6, 182, 212, 0.18), transparent 70%),
+    var(--bg);
+}
+
+:root[data-theme="midnight"] .site-header {
+  background: rgba(3, 10, 12, 0.85);
 }
 
 /* Light Theme Override */

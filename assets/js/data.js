@@ -1,15 +1,15 @@
 (function () {
   "use strict";
 
-  var REPO_TREE = "https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio/tree/main/projects/";
+  var REPO_TREE = "https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio/tree/main/projects/";
 
   window.PORTFOLIO_DATA = {
     email: "rockingkanthi12345@gmail.com",
     academicEmail: "kanthikiran.22mis7234@vitapstudent.ac.in",
     phone: "+91 9347902449",
     whatsappNumber: "919347902449",
-    githubProfile: "https://github.com/rockingkanthi12345-cell",
-    githubRepo: "https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio",
+    githubProfile: "https://github.com/madicherla-kanthi-kiran",
+    githubRepo: "https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio",
     linkedin: "https://www.linkedin.com/in/kanthi-kiran-04a02b25a",
     leetcode: "https://leetcode.com/u/kanthikiran1234/",
     hackerrank: "https://www.hackerrank.com/profile/kanthikiran_22m1",
@@ -54,7 +54,7 @@
           { label: "Retrieval Eval", value: "1.0 MRR / 1.0 NDCG@3" },
           { label: "Latency", value: "0.30 ms Avg Search" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
+        github: "https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace",
         playground: "demo.html#rag"
       },
       {
@@ -79,7 +79,7 @@
           { label: "ROC AUC / F1", value: "1.00 / 1.00 Bench" },
           { label: "Inference", value: "8.6–48.7 ms / frame" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
+        github: "https://github.com/madicherla-kanthi-kiran/visionforge-inspection",
         playground: "demo.html#vision"
       },
       {
@@ -104,7 +104,7 @@
           { label: "WS Fan-Out", value: "6.42 ms Avg Latency" },
           { label: "Frontend Build", value: "Vite + TS Clean" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/devflow-platform",
+        github: "https://github.com/madicherla-kanthi-kiran/devflow-platform",
         playground: null
       },
       {
@@ -129,7 +129,7 @@
           { label: "Test Suite", value: "47 / 47 Passed" },
           { label: "Security", value: "CSP + Path Guard" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/Honeywell_ECO",
+        github: "https://github.com/madicherla-kanthi-kiran/Honeywell_ECO",
         playground: null
       },
       {
@@ -526,7 +526,7 @@
           { label: "Persistence", value: "SQLite WAL Mode" },
           { label: "Repo", value: "Public GitHub" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application",
+        github: "https://github.com/madicherla-kanthi-kiran/Ziptrrip-Todo-Application",
         playground: null
       },
       {
@@ -550,7 +550,7 @@
           { label: "Throughput", value: "678 queries / sec" },
           { label: "MRR Score", value: "1.00 (Labelled)" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/rag-search-engine",
+        github: "https://github.com/madicherla-kanthi-kiran/rag-search-engine",
         playground: "demo.html#rag"
       },
       {
@@ -574,7 +574,7 @@
           { label: "Throughput", value: "82k+ goals / sec" },
           { label: "Guards", value: "Budget + Retries" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/ai-agent-orchestrator",
+        github: "https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator",
         playground: "demo.html#ats-dag"
       },
       {
@@ -599,6 +599,78 @@
           { label: "Formats", value: "CSV & Excel" }
         ],
         github: REPO_TREE + "notes-api",
+        playground: null
+      },
+      {
+        id: "quantum-optimizer-lab",
+        title: "Quantum Optimizer Lab (QUBO, MaxCut, Grover, VQE)",
+        badge: "Quantum & Math",
+        verifiedBadge: "29/29 Pytest · Exact + SA",
+        categories: ["quantum"],
+        featured: false,
+        summary: "Dependency-free Python 3.10+ suite verifying QUBO simulated annealing against exact brute-force search, MaxCut-to-QUBO reduction, exact iteration Grover search, and Ry+CNOT VQE sweeps.",
+        problem: "Heuristic combinatorial solvers and circuit approximations often drift from exact optimums without calibrated small-instance ground-truth verification.",
+        architecture: [
+          "O(n) bit-flip delta QUBO & SA annealer",
+          "Weighted MaxCut-to-QUBO energy reduction",
+          "Statevector simulator (<= 20 qubits) + exact Grover",
+          "Coordinate grid-sweep Ry + CNOT VQE optimizer"
+        ],
+        stack: ["Python", "QUBO", "MaxCut", "Grover", "VQE", "Pytest"],
+        metrics: [
+          { label: "Test Suite", value: "29 / 29 Passed" },
+          { label: "Annealer Rate", value: "50k+ proposals/s" },
+          { label: "12-Qubit Grover", value: "0.9999 Success" }
+        ],
+        github: "https://github.com/madicherla-kanthi-kiran/quantum-optimizer-lab",
+        playground: "demo.html#qubo"
+      },
+      {
+        id: "mlops-drift-gate",
+        title: "MLOps Drift Gate & Model Promotion Registry",
+        badge: "MLOps & Governance",
+        verifiedBadge: "29 Tests · PSI / KS / JS",
+        categories: ["resilience", "fullstack"],
+        featured: false,
+        summary: "Pure-Python data-drift detection and model promotion gate enforcing reference-quantile PSI, two-sample KS statistics, Jensen-Shannon divergence, atomic JSON registry, and HTTP API.",
+        problem: "Shipping models solely on offline validation metrics fails in production when live feature distributions shift away from reference training quantiles.",
+        architecture: [
+          "Reference-quantile PSI, KS & JS drift engine",
+          "Multi-rule metric & drift promotion gate (exit 2)",
+          "Atomic temp-rename JSON registry & audit log",
+          "Stdlib HTTP service (/health, /models, /evaluate)"
+        ],
+        stack: ["Python", "PSI / KS", "Model Registry", "HTTP API", "CI Gate"],
+        metrics: [
+          { label: "Test Suite", value: "29 Tests (CI Green)" },
+          { label: "Runtime Deps", value: "Zero (Pure Stdlib)" },
+          { label: "Safety", value: "Audited Rejections" }
+        ],
+        github: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate",
+        playground: "demo.html#attention"
+      },
+      {
+        id: "cloud-native-platform",
+        title: "Cloud-Native Platform (K8s, Helm, Terraform & FastAPI)",
+        badge: "Cloud & DevOps",
+        verifiedBadge: "12 Tests · Helm + Terraform",
+        categories: ["fullstack", "resilience"],
+        featured: false,
+        summary: "Production-packaged FastAPI platform shipping separate liveness/readiness probes, Prometheus /metrics, Docker Compose PostgreSQL+Redis, Kubernetes HPA/PDB manifests, Helm chart, and AWS Terraform.",
+        problem: "Production microservices require cleanly isolated liveness vs readiness checks, read-only non-root containers, autoscaling bounds, and declarative IaC.",
+        architecture: [
+          "FastAPI /health, /ready & Prometheus /metrics",
+          "Docker Compose (PostgreSQL migrations + Redis)",
+          "Kubernetes HPA (3-12 pods), PDB & non-root",
+          "Parameterized Helm chart & AWS RDS Terraform"
+        ],
+        stack: ["FastAPI", "Kubernetes", "Helm", "Terraform", "Docker", "PostgreSQL"],
+        metrics: [
+          { label: "Suite + Manifests", value: "12 Tests + 13 YAML" },
+          { label: "Non-Root UID", value: "10001 + ReadOnly FS" },
+          { label: "Helm / TF", value: "Lint & Fmt Clean" }
+        ],
+        github: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform",
         playground: null
       }
     ],

@@ -10,7 +10,7 @@
     [
       { "label": "kanthi-kiran.vercel.app", "url": "https://kanthi-kiran.vercel.app" },
       { "label": "kanthi-kiran.vercel.app/demo.html", "url": "https://kanthi-kiran.vercel.app/demo.html" },
-      { "label": "github.com/rockingkanthi12345-cell", "url": "https://github.com/rockingkanthi12345-cell" },
+      { "label": "github.com/madicherla-kanthi-kiran", "url": "https://github.com/madicherla-kanthi-kiran" },
       { "label": "linkedin.com/in/kanthi-kiran-04a02b25a", "url": "https://www.linkedin.com/in/kanthi-kiran-04a02b25a" }
     ],
     [
@@ -42,28 +42,28 @@
       "title": "Nexus AI Workspace — Multi-Tenant Hybrid RAG SaaS",
       "stack": "FastAPI, SQLAlchemy WAL, PyJWT, BM25+RRF, React 18, TypeScript",
       "link_label": "GitHub: nexus-ai-workspace",
-      "link_url": "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
+      "link_url": "https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace",
       "bullet": "Built multi-tenant RAG workspace uniting BM25, 256-d vectors, RRF (k=60), 0.22 gate, SSE streaming chat, PBKDF2/JWT RBAC, X-API-Key gateway, and React/TS UI (9/9 pytest, MRR 1.0, Vite build clean)."
     },
     {
       "title": "VisionForge CV Platform & Early Lung Cancer Detection",
       "stack": "FastAPI, NumPy, Pillow, TensorFlow, Inception V3, SMOTE, React TS",
       "link_label": "GitHub: visionforge-inspection",
-      "link_url": "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
+      "link_url": "https://github.com/madicherla-kanthi-kiran/visionforge-inspection",
       "bullet": "Built VisionForge AOI with Sobel/Otsu/MAD + 3-way NMS ensemble, Batch QC, canvas bounding boxes, ROC-AUC (1.0 bench), CSV-safe export (7/7 pytest); paired with Inception V3+SMOTE+RF lung CV (>90%)."
     },
     {
       "title": "DevFlow Real-Time Collaboration & Ziptrrip Platform",
       "stack": "FastAPI, WebSockets, Node 24 SQLite WAL, Express, React 18, TS",
       "link_label": "GitHub: devflow-platform",
-      "link_url": "https://github.com/rockingkanthi12345-cell/devflow-platform",
+      "link_url": "https://github.com/madicherla-kanthi-kiran/devflow-platform",
       "bullet": "Engineered DevFlow org WebSocket Kanban (6.42 ms WS fan-out) with subtasks, comments, velocity API & Ctrl+K UI (5/5 pytest); upgraded Ziptrrip with Node SQLite WAL & allowlist guards (7/7 node:test)."
     },
     {
       "title": "Eco-Loop Building Agents (Honeywell_ECO)",
       "stack": "Python, FastAPI, WebSockets, EnergyPlus, MCP, Pytest",
       "link_label": "GitHub: Honeywell_ECO",
-      "link_url": "https://github.com/rockingkanthi12345-cell/Honeywell_ECO",
+      "link_url": "https://github.com/madicherla-kanthi-kiran/Honeywell_ECO",
       "bullet": "Paired EnergyPlus thermal simulation with MCP agents, strict Pydantic v2 tool allowlists, WS telemetry, and path-traversal guards to cut HVAC energy demand by 19% with 47/47 passing pytest checks."
     },
     {

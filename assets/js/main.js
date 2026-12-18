@@ -209,7 +209,9 @@
       }
 
       for (var a = 0; a < nodes.length; a++) {
-        var isLightTheme = document.documentElement.dataset.theme === "light";
+        var curTheme = document.documentElement.dataset.theme || "dark";
+        var isLightTheme = curTheme === "light";
+        var isCyberTheme = curTheme === "midnight";
         var na = nodes[a];
         for (var b = a + 1; b < nodes.length; b++) {
           var nb = nodes[b];
@@ -218,7 +220,12 @@
           var dist = Math.hypot(dx, dy);
           if (dist < maxDist) {
             var alpha = (1 - dist / maxDist) * (isLightTheme ? 0.18 : 0.24);
-            ctx.strokeStyle = (isLightTheme ? "rgba(37, 99, 235, " : "rgba(96, 165, 250, ") + alpha.toFixed(3) + ")";
+            var edgeColor = isLightTheme
+              ? "rgba(37, 99, 235, "
+              : isCyberTheme
+                ? "rgba(45, 212, 191, "
+                : "rgba(96, 165, 250, ";
+            ctx.strokeStyle = edgeColor + alpha.toFixed(3) + ")";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);
@@ -232,7 +239,12 @@
           var pdist = Math.hypot(pdx, pdy);
           if (pdist < 175) {
             var palpha = (1 - pdist / 175) * (isLightTheme ? 0.28 : 0.36);
-            ctx.strokeStyle = (isLightTheme ? "rgba(124, 58, 237, " : "rgba(167, 139, 250, ") + palpha.toFixed(3) + ")";
+            var ptrColor = isLightTheme
+              ? "rgba(124, 58, 237, "
+              : isCyberTheme
+                ? "rgba(52, 211, 153, "
+                : "rgba(167, 139, 250, ";
+            ctx.strokeStyle = ptrColor + palpha.toFixed(3) + ")";
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);
@@ -244,8 +256,13 @@
 
       for (var k = 0; k < nodes.length; k++) {
         var pt = nodes[k];
-        var dotLight = document.documentElement.dataset.theme === "light";
-        ctx.fillStyle = dotLight ? "rgba(37, 99, 235, 0.55)" : "rgba(147, 197, 253, 0.72)";
+        var dotTheme = document.documentElement.dataset.theme || "dark";
+        ctx.fillStyle =
+          dotTheme === "light"
+            ? "rgba(37, 99, 235, 0.55)"
+            : dotTheme === "midnight"
+              ? "rgba(52, 211, 153, 0.78)"
+              : "rgba(147, 197, 253, 0.72)";
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
         ctx.fill();
@@ -560,6 +577,21 @@
         ghLink.setAttribute("target", "_blank");
         ghLink.setAttribute("rel", "noopener noreferrer");
         actionsEl.appendChild(ghLink);
+
+        var copyRepoBtn = el("button", "btn ghost", "Copy Link");
+        copyRepoBtn.type = "button";
+        copyRepoBtn.addEventListener("click", function () {
+          var urlToCopy = safeUrl(project.github, false);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(urlToCopy).then(
+              function () { showToast("Copied repository URL"); },
+              function () { showToast(urlToCopy); }
+            );
+          } else {
+            showToast(urlToCopy);
+          }
+        });
+        actionsEl.appendChild(copyRepoBtn);
       } else {
         actionsEl.appendChild(el("span", "code-note", "Case Study / Code on Request"));
       }
@@ -664,8 +696,9 @@
         }
       }
 
-      filtered.forEach(function (proj) {
-        var card = el("article", "card project-card");
+      filtered.forEach(function (proj, idx) {
+        var card = el("article", "card project-card card-stagger");
+        card.style.animationDelay = Math.min(idx * 45, 360) + "ms";
         card.setAttribute("tabindex", "0");
         card.setAttribute("role", "button");
         card.setAttribute("aria-label", "Inspect architecture and case study for " + proj.title);
@@ -1223,20 +1256,23 @@
     var root = document.documentElement;
     var btn = document.getElementById("themeToggle");
     var metaTheme = document.querySelector('meta[name="theme-color"]');
+    var order = ["dark", "midnight", "light"];
+    var labels = { dark: "Theme: Dark", midnight: "Theme: Cyber", light: "Theme: Light" };
+    var metaColors = { dark: "#60a5fa", midnight: "#34d399", light: "#2563eb" };
 
     function applyTheme(theme) {
-      var resolved = theme === "light" ? "light" : "dark";
+      var resolved = order.indexOf(theme) !== -1 ? theme : "dark";
       root.dataset.theme = resolved;
       try {
         localStorage.setItem("kk_theme", resolved);
       } catch (_err) {}
       if (btn) {
-        btn.textContent = resolved === "light" ? "Dark" : "Light";
-        btn.setAttribute("aria-pressed", resolved === "light" ? "true" : "false");
-        btn.setAttribute("aria-label", resolved === "light" ? "Switch to dark theme" : "Switch to light theme");
+        btn.textContent = labels[resolved];
+        btn.setAttribute("aria-pressed", resolved !== "dark" ? "true" : "false");
+        btn.setAttribute("aria-label", "Cycle color theme (current: " + resolved + ")");
       }
       if (metaTheme) {
-        metaTheme.setAttribute("content", resolved === "light" ? "#2563eb" : "#60a5fa");
+        metaTheme.setAttribute("content", metaColors[resolved]);
       }
     }
 
@@ -1251,7 +1287,9 @@
 
     if (btn) {
       btn.addEventListener("click", function () {
-        applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+        var cur = root.dataset.theme || "dark";
+        var next = order[(order.indexOf(cur) + 1) % order.length];
+        applyTheme(next);
       });
     }
   }
