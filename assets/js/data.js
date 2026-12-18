@@ -1,15 +1,15 @@
 (function () {
   "use strict";
 
-  var REPO_TREE = "https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio/tree/main/projects/";
+  var REPO_TREE = "https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio/tree/main/projects/";
 
   window.PORTFOLIO_DATA = {
     email: "rockingkanthi12345@gmail.com",
     academicEmail: "kanthikiran.22mis7234@vitapstudent.ac.in",
     phone: "+91 9347902449",
     whatsappNumber: "919347902449",
-    githubProfile: "https://github.com/rockingkanthi12345-cell",
-    githubRepo: "https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio",
+    githubProfile: "https://github.com/madicherla-kanthi-kiran",
+    githubRepo: "https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio",
     linkedin: "https://www.linkedin.com/in/kanthi-kiran-04a02b25a",
     leetcode: "https://leetcode.com/u/kanthikiran1234/",
     hackerrank: "https://www.hackerrank.com/profile/kanthikiran_22m1",
@@ -54,7 +54,7 @@
           { label: "Retrieval Eval", value: "1.0 MRR / 1.0 NDCG@3" },
           { label: "Latency", value: "0.30 ms Avg Search" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/nexus-ai-workspace",
+        github: "https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace",
         playground: "demo.html#rag"
       },
       {
@@ -79,7 +79,7 @@
           { label: "ROC AUC / F1", value: "1.00 / 1.00 Bench" },
           { label: "Inference", value: "8.6–48.7 ms / frame" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/visionforge-inspection",
+        github: "https://github.com/madicherla-kanthi-kiran/visionforge-inspection",
         playground: "demo.html#vision"
       },
       {
@@ -104,7 +104,7 @@
           { label: "WS Fan-Out", value: "6.42 ms Avg Latency" },
           { label: "Frontend Build", value: "Vite + TS Clean" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/devflow-platform",
+        github: "https://github.com/madicherla-kanthi-kiran/devflow-platform",
         playground: null
       },
       {
@@ -129,7 +129,7 @@
           { label: "Test Suite", value: "47 / 47 Passed" },
           { label: "Security", value: "CSP + Path Guard" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/Honeywell_ECO",
+        github: "https://github.com/madicherla-kanthi-kiran/Honeywell_ECO",
         playground: null
       },
       {
@@ -526,7 +526,7 @@
           { label: "Persistence", value: "SQLite WAL Mode" },
           { label: "Repo", value: "Public GitHub" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application",
+        github: "https://github.com/madicherla-kanthi-kiran/Ziptrrip-Todo-Application",
         playground: null
       },
       {
@@ -550,7 +550,7 @@
           { label: "Throughput", value: "678 queries / sec" },
           { label: "MRR Score", value: "1.00 (Labelled)" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/rag-search-engine",
+        github: "https://github.com/madicherla-kanthi-kiran/rag-search-engine",
         playground: "demo.html#rag"
       },
       {
@@ -574,7 +574,7 @@
           { label: "Throughput", value: "82k+ goals / sec" },
           { label: "Guards", value: "Budget + Retries" }
         ],
-        github: "https://github.com/rockingkanthi12345-cell/ai-agent-orchestrator",
+        github: "https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator",
         playground: "demo.html#ats-dag"
       },
       {

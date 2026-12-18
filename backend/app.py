@@ -122,7 +122,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path in ("/docs", "/api/docs"):
             self._send(200, DOCS_PAGE, "text/html; charset=utf-8", head_only)
         elif path == "/api/links":
-            body = json.dumps({"portfolio": PORTFOLIO, "projects": PORTFOLIO + "/projects.html", "demo": PORTFOLIO + "/demo.html", "resume": PORTFOLIO + "/resume.pdf", "github": "https://github.com/rockingkanthi12345-cell", "linkedin": "https://www.linkedin.com/in/kanthi-kiran-04a02b25a"}).encode()
+            body = json.dumps({"portfolio": PORTFOLIO, "projects": PORTFOLIO + "/projects.html", "demo": PORTFOLIO + "/demo.html", "resume": PORTFOLIO + "/resume.pdf", "github": "https://github.com/madicherla-kanthi-kiran", "linkedin": "https://www.linkedin.com/in/kanthi-kiran-04a02b25a"}).encode()
             self._send(200, body, "application/json", head_only)
         elif path == "/api/profile":
             body = json.dumps({"name": "Madicherla Kanthi Kiran", "role": "AI/ML Engineer", "focus": ["Quantum Computing", "Computer Vision", "GenAI"], "education": "VIT-AP M.Tech CSE 2027", "portfolio": PORTFOLIO}).encode()

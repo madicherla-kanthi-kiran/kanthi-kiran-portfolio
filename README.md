@@ -24,7 +24,7 @@
 | **18-System Catalog** | [kanthi-kiran.vercel.app/projects.html](https://kanthi-kiran.vercel.app/projects.html) |
 | **8-Lab Live Workbench** | [kanthi-kiran.vercel.app/demo.html](https://kanthi-kiran.vercel.app/demo.html) |
 | **ATS-Verified Resume PDF** | [kanthi-kiran.vercel.app/resume.pdf](https://kanthi-kiran.vercel.app/resume.pdf) |
-| **GitHub** | [github.com/rockingkanthi12345-cell](https://github.com/rockingkanthi12345-cell) |
+| **GitHub** | [github.com/madicherla-kanthi-kiran](https://github.com/madicherla-kanthi-kiran) |
 | **LinkedIn** | [linkedin.com/in/kanthi-kiran-04a02b25a](https://www.linkedin.com/in/kanthi-kiran-04a02b25a) |
 | **LeetCode** | [leetcode.com/u/kanthikiran1234](https://leetcode.com/u/kanthikiran1234/) |
 | **HackerRank** | [hackerrank.com/profile/kanthikiran_22m1](https://www.hackerrank.com/profile/kanthikiran_22m1) |
@@ -37,7 +37,7 @@ Core Python modules have **zero mandatory third-party runtime dependencies** (`p
 
 ```powershell
 # 1. Clone and install dev/test dependencies (Python >= 3.11)
-git clone https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio.git
+git clone https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio.git
 cd kanthi-kiran-portfolio
 pip install -r requirements.txt
 
@@ -58,7 +58,7 @@ python projects/appsec-policy-gate/scanner.py projects/ --fail-on high
 
 | System / Milestone | Verified Metric | Evidence |
 |---|---|---|
-| **Honeywell_ECO** (External Flagship) | **19% HVAC energy saving** · **37/37 tests passed** | [Honeywell_ECO Repo](https://github.com/rockingkanthi12345-cell/Honeywell_ECO) |
+| **Honeywell_ECO** (External Flagship) | **19% HVAC energy saving** · **37/37 tests passed** | [Honeywell_ECO Repo](https://github.com/madicherla-kanthi-kiran/Honeywell_ECO) |
 | **Early Lung Cancer Detection** | **>90% accuracy** (Inception V3 + Random Forest + SMOTE) | [Portfolio Catalog](assets/js/data.js#L61-L84) |
 | **Portfolio Verification Suite** | **74 / 74 tests passing** (`python -W error -m pytest`) | [CI Workflow](.github/workflows/ci.yml) · [`tests/`](tests) |
 | **Problem Solving & Credentials** | **250+ DSA problems** · **9 verified certificates** | [Certificates Data](assets/js/data.js#L568-L623) |
@@ -186,8 +186,8 @@ Every lab runs 100% client-side with zero backend calls under strict CSP (`scrip
 
 | Repository | Stack | Verified Impact |
 |---|---|---|
-| [**Honeywell_ECO**](https://github.com/rockingkanthi12345-cell/Honeywell_ECO) | Python · EnergyPlus · MCP · Pytest | Multi-agent HVAC setpoint optimization cutting building energy demand by **19%** (**37/37 tests** passed) |
-| [**Ziptrrip-Todo-Application**](https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application) | React · Node.js · Express · REST API | Full-stack CRUD task management platform with client-side routing and REST validation |
+| [**Honeywell_ECO**](https://github.com/madicherla-kanthi-kiran/Honeywell_ECO) | Python · EnergyPlus · MCP · Pytest | Multi-agent HVAC setpoint optimization cutting building energy demand by **19%** (**37/37 tests** passed) |
+| [**Ziptrrip-Todo-Application**](https://github.com/madicherla-kanthi-kiran/Ziptrrip-Todo-Application) | React · Node.js · Express · REST API | Full-stack CRUD task management platform with client-side routing and REST validation |
 
 ---
 

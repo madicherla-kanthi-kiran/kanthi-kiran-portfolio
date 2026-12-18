@@ -12,9 +12,9 @@
 - **8-Lab Live Workbench:** `https://kanthi-kiran.vercel.app/demo.html`
 - **18-System Catalog:** `https://kanthi-kiran.vercel.app/projects.html`
 - **ATS-Verified Resume PDF:** `https://kanthi-kiran.vercel.app/resume.pdf`
-- **GitHub:** `https://github.com/rockingkanthi12345-cell`
-- **Portfolio Repo:** `https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio`
-- **Flagship External Repo:** `https://github.com/rockingkanthi12345-cell/Honeywell_ECO`
+- **GitHub:** `https://github.com/madicherla-kanthi-kiran`
+- **Portfolio Repo:** `https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio`
+- **Flagship External Repo:** `https://github.com/madicherla-kanthi-kiran/Honeywell_ECO`
 - **LinkedIn:** `https://www.linkedin.com/in/kanthi-kiran-04a02b25a`
 - **LeetCode / HackerRank:** `https://leetcode.com/u/kanthikiran1234/` · `https://www.hackerrank.com/profile/kanthikiran_22m1`
 - **Contact:** `kanthikiran.22mis7234@vitapstudent.ac.in` · `rockingkanthi12345@gmail.com` · `+91 9347902449`
@@ -85,7 +85,7 @@ LINKS:
 • Portfolio: https://kanthi-kiran.vercel.app
 • 8 Live Labs: https://kanthi-kiran.vercel.app/demo.html
 • ATS Resume PDF: https://kanthi-kiran.vercel.app/resume.pdf
-• GitHub: https://github.com/rockingkanthi12345-cell
+• GitHub: https://github.com/madicherla-kanthi-kiran
 • LeetCode: https://leetcode.com/u/kanthikiran1234/
 • Email: kanthikiran.22mis7234@vitapstudent.ac.in
 ```
@@ -100,8 +100,8 @@ Add these 5 links in this exact order so recruiters see your live demos and veri
 |---|---|---|---|---|
 | **1** | Link | `https://kanthi-kiran.vercel.app/demo.html` | `8-Lab Live Engineering Workbench (Zero-Backend, Strict CSP)` | `Try 8 interactive browser labs: Hybrid RAG (BM25+RRF), Sobel/BFS VisionGuard CV, 2-Qubit Bell & Noise Sim, Max-Cut QUBO, AppSec SAST/Entropy Gate, Rate Limiter/Breaker, SmartATS DAG & Attention/Int8 Vector Index.` |
 | **2** | Link | `https://kanthi-kiran.vercel.app/resume.pdf` | `Madicherla Kanthi Kiran — ATS-Verified 1-Page Resume (PDF)` | `M.Tech Integrated CSE @ VIT-AP (8.5 CGPA, 0 backlogs) | 250+ DSA | 19% HVAC saving (37/37 tests), >90% Lung Cancer CV, 74/74 portfolio tests. Available Jul 2026–Jul 2027 (NOC ready).` |
-| **3** | Link | `https://github.com/rockingkanthi12345-cell/Honeywell_ECO` | `Eco-Loop Building Agents (Honeywell_ECO) — 19% Energy Saving` | `EnergyPlus thermal simulation + Model Context Protocol (MCP) multi-agent HVAC setpoint optimizer achieving 19% energy reduction under comfort constraints. Verified by 37/37 automated pytest checks.` |
-| **4** | Link | `https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio` | `kanthi-kiran-portfolio — 25 Pure-Python Systems (74/74 Tests)` | `Standard-library-first AI/ML, RAG, Quantum, AppSec (AST SAST + SARIF v2.1.0), Circuit Breaker & MLOps Drift modules verified by 74/74 pytest tests and 8 deterministic micro-benchmarks.` |
+| **3** | Link | `https://github.com/madicherla-kanthi-kiran/Honeywell_ECO` | `Eco-Loop Building Agents (Honeywell_ECO) — 19% Energy Saving` | `EnergyPlus thermal simulation + Model Context Protocol (MCP) multi-agent HVAC setpoint optimizer achieving 19% energy reduction under comfort constraints. Verified by 37/37 automated pytest checks.` |
+| **4** | Link | `https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio` | `kanthi-kiran-portfolio — 25 Pure-Python Systems (74/74 Tests)` | `Standard-library-first AI/ML, RAG, Quantum, AppSec (AST SAST + SARIF v2.1.0), Circuit Breaker & MLOps Drift modules verified by 74/74 pytest tests and 8 deterministic micro-benchmarks.` |
 | **5** | Link | `https://kanthi-kiran.vercel.app` | `Systems, AI/ML & AppSec Engineering Portfolio (18-System Catalog)` | `Full architectural catalog, 9 verified certificates (Oracle OCI AI, Amaravati Quantum Valley/WISER, Hashgraph), ADRs, threat model, and Ctrl+K command palette.` |
 
 ---
@@ -110,7 +110,7 @@ Add these 5 links in this exact order so recruiters see your live demos and veri
 
 Add each entry to LinkedIn's **Projects** section using exact titles, dates/associations (`Associated with VIT-AP University`), and copy-paste bullets:
 
-1. **Eco-Loop Building Agents (Honeywell_ECO)** (`https://github.com/rockingkanthi12345-cell/Honeywell_ECO`)
+1. **Eco-Loop Building Agents (Honeywell_ECO)** (`https://github.com/madicherla-kanthi-kiran/Honeywell_ECO`)
    - *Accomplished* a **19% reduction in simulated building HVAC energy demand** while preserving occupant comfort constraints, *as measured by* EnergyPlus thermal runs and **37/37 passing automated pytest checks**, *by* bridging EnergyPlus simulation telemetry to Model Context Protocol (MCP) multi-agent setpoint optimizers in Python.
    - *Designed* deterministic comfort-boundary verification and modular tool contracts so setpoint proposals can be audited and regression-tested across shifting occupancy windows.
 
@@ -127,7 +127,7 @@ Add each entry to LinkedIn's **Projects** section using exact titles, dates/asso
 5. **Quantum Circuit & Noise Simulator + QUBO/QAOA Optimization Lab** (`https://kanthi-kiran.vercel.app/demo.html#qubo`)
    - *Built* a transparent quantum simulation and combinatorial optimization suite from scratch in Python, *as measured by* exact Bell-state entanglement (`50% |00⟩ / 50% |11⟩`), ideal expectation `⟨Z⟩ = 0.764842` under depolarizing/bit-flip noise profiling, and exact `2^n` Max-Cut ground-state parity (`-4.0` exact vs `-4.0` Simulated Annealing vs `-3.229816` 1-layer QAOA), *by* implementing complex amplitude unitaries and QUBO energy matrices with zero external quantum SDK dependencies.
 
-6. **Ziptrrip Full-Stack Todo Platform & Air Canvas Touchless Studio** (`https://github.com/rockingkanthi12345-cell/Ziptrrip-Todo-Application`)
+6. **Ziptrrip Full-Stack Todo Platform & Air Canvas Touchless Studio** (`https://github.com/madicherla-kanthi-kiran/Ziptrrip-Todo-Application`)
    - *Built* a full-stack React + Node.js/Express RESTful CRUD task platform (`Ziptrrip-Todo-Application`) with modular state management and endpoint validation, alongside **Air Canvas**, a real-time touchless drawing interface using OpenCV and MediaPipe **21-point hand-landmark** gesture state transitions.
 
 ---
@@ -252,7 +252,7 @@ Pin your top 3–5 matching your current target wave, and keep all 25 active:
   Best regards,
   Madicherla Kanthi Kiran
   +91 9347902449 | kanthikiran.22mis7234@vitapstudent.ac.in
-  GitHub: https://github.com/rockingkanthi12345-cell | LinkedIn: https://www.linkedin.com/in/kanthi-kiran-04a02b25a
+  GitHub: https://github.com/madicherla-kanthi-kiran | LinkedIn: https://www.linkedin.com/in/kanthi-kiran-04a02b25a
   ```
 
 #### Email Variant 2: Big Tech / SDE & Resilient Systems Roles
@@ -266,7 +266,7 @@ Pin your top 3–5 matching your current target wave, and keep all 25 active:
   Best regards,
   Madicherla Kanthi Kiran
   +91 9347902449 | kanthikiran.22mis7234@vitapstudent.ac.in
-  GitHub: https://github.com/rockingkanthi12345-cell | LinkedIn: https://www.linkedin.com/in/kanthi-kiran-04a02b25a
+  GitHub: https://github.com/madicherla-kanthi-kiran | LinkedIn: https://www.linkedin.com/in/kanthi-kiran-04a02b25a
   ```
 
 #### Email Variant 3: Quantum Optimization / Computer Vision Research Engineering
@@ -280,7 +280,7 @@ Pin your top 3–5 matching your current target wave, and keep all 25 active:
   Best regards,
   Madicherla Kanthi Kiran
   +91 9347902449 | kanthikiran.22mis7234@vitapstudent.ac.in
-  GitHub: https://github.com/rockingkanthi12345-cell | LinkedIn: https://www.linkedin.com/in/kanthi-kiran-04a02b25a
+  GitHub: https://github.com/madicherla-kanthi-kiran | LinkedIn: https://www.linkedin.com/in/kanthi-kiran-04a02b25a
   ```
 
 ---
@@ -316,7 +316,7 @@ I am an M.Tech Integrated CSE student (2022–2027, 8.5 CGPA, 0 backlogs, 250+ D
 
 Try the 8 labs live: https://kanthi-kiran.vercel.app/demo.html
 1-page ATS resume: https://kanthi-kiran.vercel.app/resume.pdf
-Source code: https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio
+Source code: https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio
 
 If you’re hiring interns for AI/ML, Computer Vision, GenAI, Backend, or AppSec—or have feedback on any of the 8 labs—I’d love to connect in the comments.
 
@@ -365,7 +365,7 @@ All 8 benchmarks run in ~102–116 ms and the UI enforces script-src 'self' + DO
 
 VIT-AP M.Tech CSE ’27 (8.5 CGPA, 250+ DSA) — open for a 1-yr intern (Jul 2026–2027, NOC ready).
 
-Code: https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio
+Code: https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio
 ```
 
 ---
@@ -380,7 +380,7 @@ Code: https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio
 
   Instead of building a standard React template with project screenshots, I tried a different approach: write 25 small, self-contained systems in pure Python stdlib, gate them with pytest + deterministic benchmarks + a custom AST SAST scanner, and mirror 8 of them into a zero-backend static browser workbench.
 
-  **Repo:** https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio  
+  **Repo:** https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio  
   **Live 8-Lab Workbench:** https://kanthi-kiran.vercel.app/demo.html  
 
   ### 3 Architectural Decisions & Trade-Offs
@@ -395,7 +395,7 @@ Code: https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio
      While testing `asyncio` DAG runners and stdlib `HTTPServer` on restricted Windows environments (`WinError 10013` / `EACCES` on loopback sockets), the test suite hit socket-binding blocks. I added a `_LocalTimerLoop` fallback in `projects/agent-dag-runner/dag_runner.py` and in-memory stream lifecycle verification in `tests/test_secondary_projects.py` so deterministic CI passes even when loopback sockets are restricted.
 
   ### Other Verified Work in the Catalog
-  - **Honeywell_ECO** (separate repo): Bridged EnergyPlus thermal simulation with MCP multi-agent HVAC optimization—achieved **19% energy savings** with **37/37 tests passing** (`github.com/rockingkanthi12345-cell/Honeywell_ECO`).
+  - **Honeywell_ECO** (separate repo): Bridged EnergyPlus thermal simulation with MCP multi-agent HVAC optimization—achieved **19% energy savings** with **37/37 tests passing** (`github.com/madicherla-kanthi-kiran/Honeywell_ECO`).
   - **Early Lung Cancer Detection**: Inception V3 embeddings + SMOTE + Random Forest reaching **>90% accuracy** across Precision/Recall/F1/ROC-AUC.
   - **Pure-Python ATS Resume Generator (`scripts/build_resume.py`)**: Writes a raw PDF 1.4 byte stream with Adobe Helvetica glyph-width tables and verifies single-page bounds + clickable link annotations (`1 page, 12 clickable links, 4,348 extracted chars`).
 
@@ -408,7 +408,7 @@ Code: https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio
   ```markdown
   I put together a pure-Python standard-library reference suite + interactive browser visualizer to strip away framework magic and benchmark core ML/IR/MLOps mechanics end to end.
 
-  - **Code:** https://github.com/rockingkanthi12345-cell/kanthi-kiran-portfolio
+  - **Code:** https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio
   - **Interactive Browser Labs (zero backend):** https://kanthi-kiran.vercel.app/demo.html
 
   ### Implemented & Benchmarked Modules (Zero External ML Runtime Deps)
