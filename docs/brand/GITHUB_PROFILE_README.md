@@ -9,7 +9,7 @@
 > 🎯 **Open to 1-Year Engineering Internship (July 2026 – July 2027)** · College NOC Ready · **Hyderabad · Chennai · Bengaluru · Remote**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-kanthi--kiran.vercel.app-0F2942?style=for-the-badge)](https://kanthi-kiran.vercel.app)
-[![8-Lab Workbench](https://img.shields.io/badge/Live_8--Lab_Workbench-Try_In_Browser-1D4ED8?style=for-the-badge)](https://kanthi-kiran.vercel.app/demo.html)
+[![10-Lab Workbench](https://img.shields.io/badge/Live_10--Lab_Workbench-Try_In_Browser-1D4ED8?style=for-the-badge)](https://kanthi-kiran.vercel.app/demo.html)
 [![Systems Catalog](https://img.shields.io/badge/24--System_Catalog-Architectures-0369A1?style=for-the-badge)](https://kanthi-kiran.vercel.app/projects.html)
 [![ATS Resume](https://img.shields.io/badge/ATS_Resume-PDF-047857?style=for-the-badge)](https://kanthi-kiran.vercel.app/resume.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/kanthi-kiran-04a02b25a)

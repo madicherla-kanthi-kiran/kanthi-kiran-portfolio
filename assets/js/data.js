@@ -647,7 +647,7 @@
           { label: "Safety", value: "Audited Rejections" }
         ],
         github: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate",
-        playground: "demo.html#attention"
+        playground: "demo.html#drift"
       },
       {
         id: "cloud-native-platform",
@@ -671,7 +671,7 @@
           { label: "Helm / TF", value: "Lint & Fmt Clean" }
         ],
         github: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform",
-        playground: null
+        playground: "demo.html#cloud"
       }
     ],
 
@@ -873,6 +873,20 @@
         short: "Softmax Heatmap & Int8 Recall",
         description: "Interactive scaled dot-product attention heatmap paired with live float64 vs int8 quantized cosine recall@K.",
         source: REPO_TREE + "vector-index"
+      },
+      {
+        id: "drift",
+        label: "9. MLOps Drift Gate",
+        short: "PSI, KS & Rollback Audit",
+        description: "Reference-quantile Population Stability Index (PSI), two-sample KS shift, and model promotion gate verifier.",
+        source: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate"
+      },
+      {
+        id: "cloud",
+        label: "10. Cloud-Native K8s HPA",
+        short: "Autoscaler & Probe Simulator",
+        description: "Simulates RPS load scaling (3-12 HPA replicas), separate /health liveness vs /ready readiness, and PDB guarantees.",
+        source: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform"
       }
     ]
   };

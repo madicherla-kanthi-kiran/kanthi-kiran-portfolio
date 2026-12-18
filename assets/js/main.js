@@ -628,7 +628,7 @@
         var msg = el(
           "span",
           "",
-          "Looking for the interactive " + matchedLab.short + " workbench? Labs now live in our dedicated 8-Lab Live Demo Studio."
+          "Looking for the interactive " + matchedLab.short + " workbench? Labs now live in our dedicated 10-Lab Live Demo Studio."
         );
         var cta = el("a", "btn btn-sm", "Launch " + matchedLab.short + " →");
         cta.setAttribute("href", safeUrl("demo.html#" + matchedLab.id, false));
@@ -1041,8 +1041,8 @@
       { label: "Verified Certificates (9)", meta: "Section", keywords: "certificates credentials", run: function () { navigateTarget("index.html#certificates", "#certificates"); } },
       { label: "Education Timeline", meta: "Section", keywords: "education vitap cgpa", run: function () { navigateTarget("index.html#education", "#education"); } },
       { label: "Contact & Availability", meta: "Section", keywords: "contact email whatsapp noc", run: function () { navigateTarget("index.html#contact", "#contact"); } },
-      { label: "Engineering Systems Catalog (18+)", meta: "Page", keywords: "catalog projects explorer", run: function () { closeActiveDialog(true); window.location.href = safeUrl("projects.html", false); } },
-      { label: "Interactive Live Workbench (8 Labs)", meta: "Page", keywords: "demo labs workbench playgrounds", run: function () { closeActiveDialog(true); window.location.href = safeUrl("demo.html", false); } }
+      { label: "Engineering Systems Catalog (24+)", meta: "Page", keywords: "catalog projects explorer", run: function () { closeActiveDialog(true); window.location.href = safeUrl("projects.html", false); } },
+      { label: "Interactive Live Workbench (10 Labs)", meta: "Page", keywords: "demo labs workbench playgrounds", run: function () { closeActiveDialog(true); window.location.href = safeUrl("demo.html", false); } }
     ];
 
     function navigateTarget(crossHref, sameHash) {

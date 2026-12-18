@@ -1679,6 +1679,174 @@
     runVectorBenchmark();
   }
 
+  /* =========================================================
+     9. MLOps Drift Gate & PSI / KS Simulator
+     ========================================================= */
+  function initDriftLab() {
+    var shiftInput = document.getElementById("driftShift");
+    var scaleInput = document.getElementById("driftScale");
+    var shiftVal = document.getElementById("driftShiftVal");
+    var scaleVal = document.getElementById("driftScaleVal");
+    var out = document.getElementById("driftMetricsOut");
+    var canvas = document.getElementById("driftCanvas");
+    var btnStable = document.getElementById("driftPresetStable");
+    var btnWarn = document.getElementById("driftPresetWarn");
+    var btnCritical = document.getElementById("driftPresetCritical");
+    if (!shiftInput || !scaleInput || !out || !canvas || !canvas.getContext) return;
+
+    function normCdf(z) {
+      var t = 1 / (1 + 0.2316419 * Math.abs(z));
+      var d = 0.3989423 * Math.exp((-z * z) / 2);
+      var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+
+    function renderDrift() {
+      var shift = parseFloat(shiftInput.value) || 0;
+      var scale = parseFloat(scaleInput.value) || 1;
+      if (shiftVal) shiftVal.textContent = shift.toFixed(2);
+      if (scaleVal) scaleVal.textContent = scale.toFixed(2);
+
+      // 10 reference-quantile equal-probability bins over [-3, 3]
+      var bins = 10;
+      var refCounts = [];
+      var curCounts = [];
+      var psi = 0;
+      var maxKs = 0;
+      var edges = [-3.0, -1.2816, -0.8416, -0.5244, -0.2533, 0.0, 0.2533, 0.5244, 0.8416, 1.2816, 3.0];
+
+      for (var i = 0; i < bins; i++) {
+        var rMass = 1 / bins;
+        var pLo = normCdf((edges[i] - shift) / scale);
+        var pHi = normCdf((edges[i + 1] - shift) / scale);
+        var cMass = Math.max(0.0005, i === 0 ? pHi : i === bins - 1 ? 1 - pLo : pHi - pLo);
+        refCounts.push(rMass);
+        curCounts.push(cMass);
+        psi += (cMass - rMass) * Math.log(cMass / rMass);
+        var refCdf = (i + 1) / bins;
+        var curCdf = normCdf((edges[i + 1] - shift) / scale);
+        maxKs = Math.max(maxKs, Math.abs(refCdf - curCdf));
+      }
+
+      var status = "PASS (Promote Candidate)";
+      var badgeCls = "badge badge-emerald";
+      if (psi >= 0.25) {
+        status = "REJECT / EXIT 2 (Critical Shift)";
+        badgeCls = "badge badge-rose";
+      } else if (psi >= 0.1) {
+        status = "WARN (Investigate Shift)";
+        badgeCls = "badge badge-amber";
+      }
+
+      clearNode(out);
+      var row = el("div", "inline-row");
+      row.appendChild(el("span", badgeCls, status));
+      row.appendChild(el("span", "chip", "PSI: " + psi.toFixed(3)));
+      row.appendChild(el("span", "chip", "KS Stat: " + maxKs.toFixed(3)));
+      out.appendChild(row);
+
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      var pad = 28;
+      var plotW = w - pad * 2;
+      var plotH = h - 44;
+      var maxMass = Math.max.apply(null, refCounts.concat(curCounts, [0.22]));
+      var slotW = plotW / bins;
+
+      for (var b = 0; b < bins; b++) {
+        var rx = pad + b * slotW + 3;
+        var bw = (slotW - 10) / 2;
+        var rh = (refCounts[b] / maxMass) * plotH;
+        var ch = (curCounts[b] / maxMass) * plotH;
+        ctx.fillStyle = "rgba(96, 165, 250, 0.75)";
+        ctx.fillRect(rx, h - 22 - rh, bw, rh);
+        ctx.fillStyle = psi >= 0.25 ? "rgba(251, 113, 133, 0.85)" : psi >= 0.1 ? "rgba(251, 191, 36, 0.85)" : "rgba(52, 211, 153, 0.85)";
+        ctx.fillRect(rx + bw + 2, h - 22 - ch, bw, ch);
+      }
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px monospace";
+      ctx.fillText("Reference Quantiles (Blue) vs Live Distribution", pad, 14);
+    }
+
+    function applyPreset(s, sc) {
+      shiftInput.value = String(s);
+      scaleInput.value = String(sc);
+      renderDrift();
+    }
+
+    shiftInput.addEventListener("input", renderDrift);
+    scaleInput.addEventListener("input", renderDrift);
+    if (btnStable) btnStable.addEventListener("click", function () { applyPreset(0.15, 1.0); });
+    if (btnWarn) btnWarn.addEventListener("click", function () { applyPreset(0.55, 1.15); });
+    if (btnCritical) btnCritical.addEventListener("click", function () { applyPreset(1.35, 1.4); });
+    renderDrift();
+  }
+
+  /* =========================================================
+     10. Cloud-Native K8s HPA & Probe Simulator
+     ========================================================= */
+  function initCloudLab() {
+    var rpsInput = document.getElementById("cloudRps");
+    var rpsVal = document.getElementById("cloudRpsVal");
+    var dbBtn = document.getElementById("cloudDbToggle");
+    var out = document.getElementById("cloudOut");
+    if (!rpsInput || !out) return;
+
+    var dbBrownout = false;
+
+    function renderCloud() {
+      var rps = parseInt(rpsInput.value, 10) || 450;
+      if (rpsVal) rpsVal.textContent = String(rps);
+
+      var capacityPerPod = 180;
+      var targetUtil = 0.65;
+      var desired = Math.max(3, Math.min(12, Math.ceil(rps / (capacityPerPod * targetUtil))));
+      var cpuPct = Math.min(99, Math.round((rps / (desired * capacityPerPod)) * 100));
+
+      clearNode(out);
+      var badges = el("div", "inline-row");
+      badges.appendChild(el("span", "badge badge-emerald", "/health Liveness: 200 OK"));
+      badges.appendChild(
+        el("span", dbBrownout ? "badge badge-rose" : "badge badge-emerald", dbBrownout ? "/ready Readiness: 503 Hold" : "/ready Readiness: 200 Traffic OK")
+      );
+      badges.appendChild(el("span", "chip", "HPA Pods: " + desired + " / 12 (PDB min=2)"));
+      badges.appendChild(el("span", "chip", "CPU Load: " + cpuPct + "%"));
+      out.appendChild(badges);
+
+      var note = el(
+        "p",
+        "muted",
+        dbBrownout
+          ? "PostgreSQL brownout active: /health stays green so Kubernetes avoids destructive pod restart loops while /ready removes pods from Ingress rotation."
+          : "All " + desired + " non-root pods (uid 10001) pass liveness and readiness probes, serving " + Math.round(rps / desired) + " req/s per replica."
+      );
+      out.appendChild(note);
+
+      var podsGrid = el("div", "quant-compare-grid");
+      for (var p = 1; p <= desired; p++) {
+        var box = el("div", "metric-box");
+        box.appendChild(el("span", "", "pod-api-" + p + " (uid 10001)"));
+        box.appendChild(el("b", "", dbBrownout ? "ALIVE / NOT READY" : "READY · " + cpuPct + "% CPU"));
+        podsGrid.appendChild(box);
+      }
+      out.appendChild(podsGrid);
+    }
+
+    rpsInput.addEventListener("input", renderCloud);
+    if (dbBtn) {
+      dbBtn.addEventListener("click", function () {
+        dbBrownout = !dbBrownout;
+        dbBtn.setAttribute("aria-pressed", dbBrownout ? "true" : "false");
+        dbBtn.classList.toggle("active", dbBrownout);
+        dbBtn.textContent = "Simulate PostgreSQL Brownout: " + (dbBrownout ? "ON" : "OFF");
+        renderCloud();
+      });
+    }
+    renderCloud();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     if (!document.getElementById("labsWorkspace")) return;
     initLabTabs();
@@ -1690,5 +1858,7 @@
     initRateLimitLab();
     initAtsDagLab();
     initAttentionVectorLab();
+    initDriftLab();
+    initCloudLab();
   });
 })();

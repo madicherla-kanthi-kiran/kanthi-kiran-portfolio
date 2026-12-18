@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Engineering Workbench (8 Labs) — Madicherla Kanthi Kiran</title>
-  <meta name="description" content="Eight live client-side engineering labs: Hybrid RAG, Sobel VisionGuard CV, Quantum Bell & Noise, QUBO Max-Cut, AppSec SAST, Rate Limiter & Circuit Breaker, SmartATS DAG, and Attention & Int8 Vector Index.">
+  <title>Live Engineering Workbench (10 Labs) — Madicherla Kanthi Kiran</title>
+  <meta name="description" content="Ten live client-side engineering labs: Hybrid RAG, Sobel VisionGuard CV, Quantum Bell & Noise, QUBO Max-Cut, AppSec SAST, Rate Limiter & Circuit Breaker, SmartATS DAG, Attention & Int8 Vector Index, MLOps Drift Gate, and Cloud-Native K8s HPA.">
   <link rel="canonical" href="https://kanthi-kiran.vercel.app/demo.html">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#60a5fa">
@@ -49,13 +49,13 @@
     <section class="labs-hero">
       <span class="pill">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>8 Live Client-Side Labs · $0 Backend · Strict CSP Safe</span>
+        <span>10 Live Client-Side Labs · $0 Backend · Strict CSP Safe</span>
       </span>
       <p class="eyebrow">Interactive Engineering Workbench</p>
       <h1>Live Algorithms.<br>Zero Black Boxes.</h1>
       <p class="lead">
-        Inspect, tune, and stress-test eight core algorithms directly in your browser—from Hybrid RAG, Sobel Computer Vision,
-        and Quantum Bell States to Max-Cut QUBO, AppSec SAST, Circuit Breakers, SmartATS DAGs, and Transformer Attention.
+        Inspect, tune, and stress-test ten core algorithms directly in your browser—from Hybrid RAG, Sobel Computer Vision,
+        and Quantum Bell States to Max-Cut QUBO, AppSec SAST, Circuit Breakers, SmartATS DAGs, Transformer Attention, MLOps Drift Gates, and K8s Autoscaling.
       </p>
       <div class="btn-group">
         <a class="btn ghost" href="projects.html">← Browse 21+ Systems Catalog</a>
@@ -373,10 +373,67 @@ SmartATS Resume Analyzer performs boundary-safe skill extraction against job des
         </div>
       </div>
     </section>
+    <!-- 9. MLOps Drift Gate & Promotion Audit Lab -->
+    <section id="panel-drift" class="lab-panel" role="tabpanel" aria-label="MLOps Drift Gate Lab">
+      <div class="lab-grid">
+        <div class="lab-subcard">
+          <p class="eyebrow">Lab 09 · MLOps Production Governance</p>
+          <h2>Data Drift &amp; Model Promotion Gate</h2>
+          <p class="muted">Simulates distribution shift between reference training data and live production traffic using reference-quantile PSI bins and two-sample KS statistics.</p>
+
+          <label class="field-label" for="driftShift">
+            Production Mean Shift (<span id="driftShiftVal" class="mono">0.25</span> sigma)
+          </label>
+          <input id="driftShift" type="range" min="0" max="2.5" step="0.05" value="0.25">
+
+          <label class="field-label" for="driftScale">
+            Variance Spread (<span id="driftScaleVal" class="mono">1.00</span>x)
+          </label>
+          <input id="driftScale" type="range" min="0.7" max="1.8" step="0.05" value="1.0">
+
+          <div class="btn-group">
+            <button id="driftPresetStable" class="tab active" type="button">Stable Traffic</button>
+            <button id="driftPresetWarn" class="tab" type="button">Investigate Shift</button>
+            <button id="driftPresetCritical" class="tab" type="button">Critical Drift</button>
+          </div>
+        </div>
+
+        <div class="lab-subcard">
+          <p class="eyebrow">Gate Verdict &amp; Bin Divergence</p>
+          <div id="driftMetricsOut" aria-live="polite"></div>
+          <canvas id="driftCanvas" class="lab-canvas" width="520" height="220" aria-label="Reference vs Production histogram"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Cloud-Native K8s HPA & Probe Simulator -->
+    <section id="panel-cloud" class="lab-panel" role="tabpanel" aria-label="Cloud-Native K8s HPA Simulator">
+      <div class="lab-grid">
+        <div class="lab-subcard">
+          <p class="eyebrow">Lab 10 · Kubernetes Resilience</p>
+          <h2>HPA Autoscaler &amp; Liveness/Readiness Probes</h2>
+          <p class="muted">Models <code>cloud-native-platform</code> scaling bounds (<code>3–12 pods</code>, 65% CPU target, PDB <code>minAvailable=2</code>) and isolated <code>/health</code> vs <code>/ready</code> behavior.</p>
+
+          <label class="field-label" for="cloudRps">
+            Incoming Traffic (<span id="cloudRpsVal" class="mono">450</span> req/s)
+          </label>
+          <input id="cloudRps" type="range" min="50" max="2400" step="50" value="450">
+
+          <div class="btn-group">
+            <button id="cloudDbToggle" class="tab" type="button" aria-pressed="false">Simulate PostgreSQL Brownout: OFF</button>
+          </div>
+        </div>
+
+        <div class="lab-subcard">
+          <p class="eyebrow">Cluster Telemetry &amp; Replica Scaling</p>
+          <div id="cloudOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    © 2026 Madicherla Kanthi Kiran · 8-Lab Interactive Engineering Workbench ·
+    © 2026 Madicherla Kanthi Kiran · 10-Lab Interactive Engineering Workbench ·
     <a href="projects.html">Systems Catalog</a> ·
     <a href="index.html">Portfolio Home</a> ·
     <a href="resume.html">Web Resume</a> ·
@@ -417,6 +474,8 @@ SmartATS Resume Analyzer performs boundary-safe skill extraction against job des
         <a href="demo.html#ratelimit">6. Rate Limiter &amp; Breaker</a>
         <a href="demo.html#ats-dag">7. SmartATS &amp; DAG</a>
         <a href="demo.html#attention">8. Attention &amp; Vector Index</a>
+        <a href="demo.html#drift">9. MLOps Drift Gate</a>
+        <a href="demo.html#cloud">10. Cloud-Native K8s HPA</a>
         <a href="resume.pdf">Download Resume (PDF)</a>
       </div>
     </div>

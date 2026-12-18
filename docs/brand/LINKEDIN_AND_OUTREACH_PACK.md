@@ -83,7 +83,7 @@ College NOC ready | Open to Hyderabad, Chennai, Bengaluru, or Remote (SDE, AI/ML
 
 LINKS:
 • Portfolio: https://kanthi-kiran.vercel.app
-• 8 Live Labs: https://kanthi-kiran.vercel.app/demo.html
+• 10 Live Labs: https://kanthi-kiran.vercel.app/demo.html
 • ATS Resume PDF: https://kanthi-kiran.vercel.app/resume.pdf
 • GitHub: https://github.com/madicherla-kanthi-kiran
 • LeetCode: https://leetcode.com/u/kanthikiran1234/
@@ -98,7 +98,7 @@ Add these 5 links in this exact order so recruiters see your live demos and veri
 
 | Order | Card Type | Exact URL | Copy-Paste Title | Copy-Paste Description |
 |---|---|---|---|---|
-| **1** | Link | `https://kanthi-kiran.vercel.app/demo.html` | `8-Lab Live Engineering Workbench (Zero-Backend, Strict CSP)` | `Try 8 interactive browser labs: Hybrid RAG (BM25+RRF), Sobel/BFS VisionGuard CV, 2-Qubit Bell & Noise Sim, Max-Cut QUBO, AppSec SAST/Entropy Gate, Rate Limiter/Breaker, SmartATS DAG & Attention/Int8 Vector Index.` |
+| **1** | Link | `https://kanthi-kiran.vercel.app/demo.html` | `10-Lab Live Engineering Workbench (Zero-Backend, Strict CSP)` | `Try 10 interactive browser labs: Hybrid RAG, Sobel/BFS VisionGuard CV, 2-Qubit Bell & Noise, Max-Cut QUBO, AppSec SAST/Entropy, Rate Limiter/Breaker, SmartATS DAG, Attention/Int8 Vectors, MLOps Drift Gate & K8s HPA.` |
 | **2** | Link | `https://kanthi-kiran.vercel.app/resume.pdf` | `Madicherla Kanthi Kiran — ATS-Verified 1-Page Resume (PDF)` | `M.Tech Integrated CSE @ VIT-AP (8.5 CGPA, 0 backlogs) | 250+ DSA | 19% HVAC saving (37/37 tests), >90% Lung Cancer CV, 74/74 portfolio tests. Available Jul 2026–Jul 2027 (NOC ready).` |
 | **3** | Link | `https://github.com/madicherla-kanthi-kiran/Honeywell_ECO` | `Eco-Loop Building Agents (Honeywell_ECO) — 19% Energy Saving` | `EnergyPlus thermal simulation + Model Context Protocol (MCP) multi-agent HVAC setpoint optimizer achieving 19% energy reduction under comfort constraints. Verified by 37/37 automated pytest checks.` |
 | **4** | Link | `https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio` | `kanthi-kiran-portfolio — 25 Pure-Python Systems (74/74 Tests)` | `Standard-library-first AI/ML, RAG, Quantum, AppSec (AST SAST + SARIF v2.1.0), Circuit Breaker & MLOps Drift modules verified by 74/74 pytest tests and 8 deterministic micro-benchmarks.` |
@@ -128,7 +128,18 @@ Add each entry to LinkedIn's **Projects** section using exact titles, dates/asso
    - *Built* a transparent quantum simulation and combinatorial optimization suite from scratch in Python, *as measured by* exact Bell-state entanglement (`50% |00⟩ / 50% |11⟩`), ideal expectation `⟨Z⟩ = 0.764842` under depolarizing/bit-flip noise profiling, and exact `2^n` Max-Cut ground-state parity (`-4.0` exact vs `-4.0` Simulated Annealing vs `-3.229816` 1-layer QAOA), *by* implementing complex amplitude unitaries and QUBO energy matrices with zero external quantum SDK dependencies.
 
 6. **Ziptrrip Full-Stack Todo Platform & Air Canvas Touchless Studio** (`https://github.com/madicherla-kanthi-kiran/Ziptrrip-Todo-Application`)
-   - *Built* a full-stack React + Node.js/Express RESTful CRUD task platform (`Ziptrrip-Todo-Application`) with modular state management and endpoint validation, alongside **Air Canvas**, a real-time touchless drawing interface using OpenCV and MediaPipe **21-point hand-landmark** gesture state transitions.
+   - *Built* a full-stack React + Node.js/Express RESTful CRUD task platform (`Ziptrrip-Todo-Application`) with native `node:sqlite` WAL storage and allowlist guards (`7/7 node:test`), alongside **Air Canvas**, a real-time touchless drawing interface using OpenCV and MediaPipe **21-point hand-landmark** gesture state transitions.
+
+7. **Nexus AI Workspace, VisionForge Inspection & DevFlow Real-Time Platform** (`https://github.com/madicherla-kanthi-kiran`)
+   - **Nexus AI Workspace** (`https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace`): Multi-tenant Hybrid RAG SaaS (BM25 + 256-d NumPy vectors + RRF `k=60`, SSE token streaming, PBKDF2/JWT RBAC, `X-API-Key` gateway, React 18 + TS, `9/9 pytest`, `MRR 1.0`).
+   - **VisionForge Inspection** (`https://github.com/madicherla-kanthi-kiran/visionforge-inspection`): Industrial AOI CV workbench (`Sobel`, `Otsu`, `MAD` + 3-way NMS `ensemble`, Batch QC, Canvas bounding boxes, ROC AUC `1.0`, `7/7 pytest`).
+   - **DevFlow Platform** (`https://github.com/madicherla-kanthi-kiran/devflow-platform`): Organization-scoped Starlette WebSocket Kanban hub (`6.42 ms` fan-out, subtasks, comments, `Ctrl+K`, sprint velocity API, `5/5 pytest`).
+
+8. **Cloud-Native Platform, MLOps Drift Gate, Quantum Optimizer Lab, RAG Search Engine & AI Agent Orchestrator**
+   - **Cloud-Native Platform** (`https://github.com/madicherla-kanthi-kiran/cloud-native-platform`): FastAPI + PostgreSQL/Redis Compose + K8s HPA (`3-12 pods`) & PDB + Helm chart + AWS Terraform (`12/12 pytest`).
+   - **MLOps Drift Gate** (`https://github.com/madicherla-kanthi-kiran/mlops-drift-gate`): Reference-quantile PSI, two-sample KS & JS divergence + atomic JSON registry & CI exit-code gate (`29/29 pytest`).
+   - **Quantum Optimizer Lab** (`https://github.com/madicherla-kanthi-kiran/quantum-optimizer-lab`): QUBO SA vs exact brute-force, MaxCut mapping, exact Grover iterations & VQE sweep (`29/29 pytest`).
+   - **RAG Search Engine** (`https://github.com/madicherla-kanthi-kiran/rag-search-engine`) & **AI Agent Orchestrator** (`https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator`): Dependency-light IR (`23/23 pytest`, `678 q/s`) and `SafetyGate` + `ProviderRouter` cooldown agent engine (`14/14 pytest`).
 
 ---
 
