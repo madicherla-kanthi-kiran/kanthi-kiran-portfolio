@@ -677,14 +677,14 @@
         id: "dsa-practice",
         title: "DSA Practice",
         badge: "DSA Practice",
-        verifiedBadge: "50 Tests · Standalone Repo",
+        verifiedBadge: "60 Tests · Standalone Repo",
         categories: ["tools"],
         featured: false,
-        summary: "Tested data-structures and algorithms practice organised by pattern: 50 problems in Python across arrays, strings, hash maps, two pointers, sliding window, stack, binary search, trees, graphs and DP, with 12 also in C++.",
+        summary: "Tested data-structures and algorithms practice organised by pattern: 60 problems in Python across arrays, strings, hash maps, two pointers, sliding window, stack, binary search, trees, graphs, DP, heap and linked list, with 12 also in C++.",
         problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
-        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (50 tests)"],
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (60 tests)"],
         stack: ["Python", "C++", "Data Structures", "Algorithms"],
-        metrics: [{ label: "Test Suite", value: "50 tests" }, { label: "Repository", value: "Standalone" }],
+        metrics: [{ label: "Test Suite", value: "60 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/dsa-practice",
         playground: null
       }
@@ -733,7 +733,7 @@
         bars: [
           { name: "React / Next.js / TypeScript", pct: 84 },
           { name: "Node.js / Express / Python APIs", pct: 84 },
-          { name: "DSA & Problem Solving (50 tested problems)", pct: 86 }
+          { name: "DSA & Problem Solving (60 tested problems)", pct: 86 }
         ],
         chips: ["Java", "C++", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Express", "MongoDB", "SQL"]
       },
