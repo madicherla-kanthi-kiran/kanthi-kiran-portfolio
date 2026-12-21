@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/jarvis.webmanifest"><link rel="icon" href="/jarvis-192.png"><meta name="theme-color" content="#050811"><title>Kiran Jarvis Voice</title>
+<link rel="stylesheet" href="assets/css/voice.css"></head><body>
+<h1>Kiran Jarvis</h1>
+<p>Tap and speak — no wake word. Try: open GitHub · search jobs in Hyderabad · search python on YouTube · timer 5 minutes · note buy milk · calculate 12*8 · what is the time</p>
+<button id="mic">🎤 Tap and Speak</button><button id="stop">Stop</button>
+<p><label><input type="checkbox" id="dry"> Dry run (preview only)</label></p>
+<p id="out" aria-live="polite"></p><p id="alt"></p>
+<p><input id="text" placeholder="Or type a command" aria-label="Type a command"><button id="runBtn">Run</button></p>
+<h2>Notes (this page only)</h2><ul id="notes"></ul>
+
+<script defer src="assets/js/voice-parser.js"></script><script defer src="assets/js/voice.js"></script></body></html>

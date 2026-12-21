@@ -32,7 +32,7 @@
   </script>
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/main.js"></script>
-  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
 </head>
 <body>
   <a class="skip-link" href="#home">Skip to content</a>
@@ -598,24 +598,5 @@
       </div>
     </div>
   </div>
-<script>// Live backend status for the Vercel frontend.
-// Fetches the Render API health endpoint; fails silently so the
-// portfolio never looks broken during a Render cold start.
-(function () {
-  var el = document.querySelector('[data-backend-status]');
-  if (!el || !window.fetch) return;
-  var ctrl = ('AbortController' in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
-  fetch('https://kanthi-kiran-api.onrender.com/health', ctrl ? { signal: ctrl.signal } : {})
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
-    .then(function (d) {
-      if (d && d.status === 'ok') {
-        el.textContent = '● Live API online';
-        el.hidden = false;
-      }
-    })
-    .catch(function () { /* stay hidden; static site remains complete */ })
-    .finally(function () { if (timer) clearTimeout(timer); });
-})();
-</script></body>
+<script defer src="assets/js/backend-status.js"></script></body>
 </html>
