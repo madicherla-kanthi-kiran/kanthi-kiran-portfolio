@@ -16,8 +16,11 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 11229 >>
+<< /Length 11576 >>
 stream
+q 0 0 0 RG 1.6 w 14.00 14.00 584.00 766.00 re S Q
+q 0 0 0 RG 3.2 w 21.00 14.00 m 21.00 780.00 l S Q
+q 0 0 0 RG 3.2 w 591.00 14.00 m 591.00 780.00 l S Q
 BT /F2 18.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 760.00 Tm (MADICHERLA KANTHI KIRAN) Tj ET
 BT /F2 10.20 Tf 0.114 0.306 0.847 rg 1 0 0 1 36.00 739.00 Tm (AI/ML, Computer Vision, GenAI & Full-Stack Engineer) Tj ET
 BT /F1 7.90 Tf 0.114 0.306 0.847 rg 1 0 0 1 36.00 724.50 Tm (kanthikiran.22mis7234@vitapstudent.ac.in) Tj ET
@@ -39,83 +42,84 @@ BT /F1 7.90 Tf 0.320 0.365 0.435 rg 1 0 0 1 302.81 700.50 Tm (  |  ) Tj ET
 BT /F1 7.90 Tf 0.118 0.145 0.188 rg 1 0 0 1 313.65 700.50 Tm (Bhopal \(Open to Hyderabad, Chennai, Bengaluru, Remote\)) Tj ET
 q 0.059 0.161 0.259 RG 1.10 w 36.00 689.50 m 576.00 689.50 l S Q
 BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 673.50 Tm (SUMMARY) Tj ET
-q 0.059 0.161 0.259 RG 0.80 w 36.00 669.50 m 576.00 669.50 l S Q
-BT /F1 8.60 Tf 0.118 0.145 0.188 rg 1 0 0 1 36.00 656.00 Tm (M.Tech Integrated CSE student at VIT-AP University \(2022-2027, CGPA 8.5/10, 0 backlogs\) with 250+ DSA problems solved and) Tj ET
-BT /F1 8.60 Tf 0.118 0.145 0.188 rg 1 0 0 1 36.00 644.00 Tm (end-to-end engineering across Full-Stack AI SaaS, Computer Vision, Hybrid RAG/MCP Agents, AppSec, and Quantum Optimization.) Tj ET
-BT /F1 8.60 Tf 0.118 0.145 0.188 rg 1 0 0 1 36.00 632.00 Tm (Available for a 1-year internship \(Jul 2026 - Jul 2027, college NOC ready\).) Tj ET
-BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 613.00 Tm (EDUCATION) Tj ET
-q 0.059 0.161 0.259 RG 0.80 w 36.00 609.00 m 576.00 609.00 l S Q
-BT /F2 8.70 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 595.50 Tm (VIT-AP University) Tj ET
-BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 115.00 595.50 Tm (- M.Tech Integrated in Computer Science & Engineering  |  CGPA: 8.5 / 10 \(0 backlogs\)) Tj ET
-BT /F2 8.40 Tf 0.320 0.365 0.435 rg 1 0 0 1 531.17 595.50 Tm (2022 - 2027) Tj ET
-BT /F2 8.70 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 582.90 Tm (Tirumala Junior College) Tj ET
-BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 141.11 582.90 Tm (- Class XII \(MPC\)  |  91.6%) Tj ET
-BT /F2 8.40 Tf 0.320 0.365 0.435 rg 1 0 0 1 557.32 582.90 Tm (2022) Tj ET
-BT /F2 8.70 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 570.30 Tm (Narayana Olympiad School) Tj ET
-BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 154.66 570.30 Tm (- Class X  |  100%) Tj ET
-BT /F2 8.40 Tf 0.320 0.365 0.435 rg 1 0 0 1 557.32 570.30 Tm (2020) Tj ET
-BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 550.70 Tm (KEY ENGINEERING PROJECTS) Tj ET
-q 0.059 0.161 0.259 RG 0.80 w 36.00 546.70 m 576.00 546.70 l S Q
-BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 533.20 Tm (Nexus AI Workspace \227 Multi-Tenant Hybrid RAG SaaS) Tj ET
-BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 479.92 533.20 Tm (GitHub: nexus-ai-workspace) Tj ET
-BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 522.70 Tm (FastAPI, SQLAlchemy WAL, PyJWT, BM25+RRF, React 18, TypeScript) Tj ET
-BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 511.20 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 511.20 Tm (Built multi-tenant RAG workspace uniting BM25, 256-d vectors, RRF \(k=60\), 0.22 gate, SSE streaming chat, PBKDF2/JWT RBAC, X-API-Key) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 499.80 Tm (gateway, and React/TS UI \(9/9 pytest, MRR 1.0, Vite build clean\).) Tj ET
-BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 486.40 Tm (VisionForge CV Platform & Early Lung Cancer Detection) Tj ET
-BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 473.96 486.40 Tm (GitHub: visionforge-inspection) Tj ET
-BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 475.90 Tm (FastAPI, NumPy, Pillow, TensorFlow, Inception V3, SMOTE, React TS) Tj ET
-BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 464.40 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 464.40 Tm (Built VisionForge AOI with Sobel/Otsu/MAD + 3-way NMS ensemble, Batch QC, canvas bounding boxes, ROC-AUC \(1.0 bench\), CSV-safe) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 453.00 Tm (export \(7/7 pytest\); paired with Inception V3+SMOTE+RF lung CV \(>90%\).) Tj ET
-BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 439.60 Tm (DevFlow Real-Time Collaboration & Ziptrrip Platform) Tj ET
-BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 491.83 439.60 Tm (GitHub: devflow-platform) Tj ET
-BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 429.10 Tm (FastAPI, WebSockets, Node 24 SQLite WAL, Express, React 18, TS) Tj ET
-BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 417.60 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 417.60 Tm (Engineered DevFlow org WebSocket Kanban \(6.42 ms WS fan-out\) with subtasks, comments, velocity API & Ctrl+K UI \(5/5 pytest\); upgraded) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 406.20 Tm (Ziptrrip with Node SQLite WAL & allowlist guards \(7/7 node:test\).) Tj ET
-BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 392.80 Tm (Eco-Loop Building Agents \(Honeywell_ECO\)) Tj ET
-BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 224.11 392.80 Tm (|  Python, FastAPI, WebSockets, EnergyPlus, MCP, Pytest) Tj ET
-BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 491.83 392.80 Tm (GitHub: Honeywell_ECO) Tj ET
-BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 380.80 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 380.80 Tm (Paired EnergyPlus thermal simulation with MCP agents, strict Pydantic v2 tool allowlists, WS telemetry, and path-traversal guards to cut) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 369.40 Tm (HVAC energy demand by 19% with 47/47 passing pytest checks.) Tj ET
-BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 356.00 Tm (Async Agent DAG Runner, AppSec Gate & Portfolio Suite) Tj ET
-BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 506.70 356.00 Tm (8 Live Browser Labs) Tj ET
-BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 345.50 Tm (Python, Asyncio, AST SAST, SARIF v2.1.0, Int8 Vectors, Strict CSP) Tj ET
-BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 334.00 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 334.00 Tm (Shipped topological Kahn DAG execution \(bounded concurrency & retries\), AST SAST + secret-entropy SARIF scanner, Int8 vector index) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 322.60 Tm (\(6.4x RAM cut, 1.00 Recall@10\), and CI-verified portfolio \(74/74 pytest\).) Tj ET
-BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 309.20 Tm (Quantum QUBO/QAOA Lab & Circuit Noise Simulator) Tj ET
-BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 260.17 309.20 Tm (|  Python, QUBO, QAOA, Simulated Annealing, Statevector Gates) Tj ET
-BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 514.78 309.20 Tm (Live QUBO Demo) Tj ET
-BT /F2 8.35 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 297.20 Tm (-) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 297.20 Tm (Implemented exact 2^n Max-Cut solvers, Simulated Annealing, 1-layer QAOA grid search, and H/X/Z/CNOT Bell-state simulation modeling) Tj ET
-BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 285.80 Tm (depolarizing and bit-flip quantum noise channels.) Tj ET
-BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 265.40 Tm (TECHNICAL SKILLS) Tj ET
-q 0.059 0.161 0.259 RG 0.80 w 36.00 261.40 m 576.00 261.40 l S Q
-BT /F2 8.30 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 247.90 Tm (Languages & Core:) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 114.40 247.90 Tm (Python, TypeScript, JavaScript, Java, C++, SQL, Data Structures & Algorithms \(250+ problems\)) Tj ET
-BT /F2 8.30 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 236.30 Tm (AI / ML & Vision:) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 103.79 236.30 Tm (PyTorch, TensorFlow, OpenCV, YOLO, Inception V3, MediaPipe, Scikit-learn, SMOTE, Sobel, Otsu, MAD, IoU & ROC-AUC) Tj ET
-BT /F2 8.30 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 224.70 Tm (GenAI & Agents:) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 104.25 224.70 Tm (Hybrid RAG \(Okapi BM25, TF-IDF, RRF\), MCP Protocol, Transformer Attention, Int8 Vector Index, Async Agent DAGs) Tj ET
-BT /F2 8.30 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 213.10 Tm (Full-Stack & APIs:) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 109.80 213.10 Tm (FastAPI, SQLAlchemy 2.x, React 18, Vite, Next.js, Node.js, Express, WebSockets, SQLite WAL, PostgreSQL, Circuit) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 201.50 Tm (Breakers) Tj ET
-BT /F2 8.30 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 189.90 Tm (Security & Quantum:) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 120.86 189.90 Tm (PyJWT, PBKDF2-SHA256, RBAC, AST SAST, SARIF v2.1.0, Strict CSP/HSTS, Rate Limiters, QUBO, QAOA, Bell States) Tj ET
-BT /F2 8.30 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 178.30 Tm (Tools & Testing:) Tj ET
-BT /F1 8.30 Tf 0.118 0.145 0.188 rg 1 0 0 1 103.33 178.30 Tm (Git, GitHub Actions CI, Pytest, node:test, Docker \(non-root\), Pandas, Vercel) Tj ET
-BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 159.70 Tm (VERIFIED CERTIFICATES, ACHIEVEMENTS & LANGUAGES) Tj ET
-q 0.059 0.161 0.259 RG 0.80 w 36.00 155.70 m 576.00 155.70 l S Q
-BT /F2 8.15 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 142.20 Tm (Certificates \(9\):) Tj ET
-BT /F1 8.15 Tf 0.118 0.145 0.188 rg 1 0 0 1 97.59 142.20 Tm (Quantum Fundamentals 2025-2026 \(Amaravati Quantum Valley / Qubitech / WISER\); WISER Insider - BQPhy \(2026\); Oracle OCI) Tj ET
-BT /F1 8.15 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 130.80 Tm (AI Foundations \(2026\); Hashgraph Developer Course \(2026\); Wix Academy Optimization \(Classical + AI + Quantum\); CSI VIT-AP Web) Tj ET
-BT /F1 8.15 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 119.40 Tm (Development \(2022-2023\); Entrepreneurship Development \(5-Day\); Email Advantage - Next Nexus \(VIT-AP, 2024\); IGL Participation.) Tj ET
-BT /F2 8.15 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 108.00 Tm (Achievements & Languages:) Tj ET
-BT /F1 8.15 Tf 0.118 0.145 0.188 rg 1 0 0 1 149.68 108.00 Tm (250+ DSA problems solved across LeetCode & HackerRank | 100% Class X, 91.6% Class XII, 8.5/10 CGPA \(0) Tj ET
-BT /F1 8.15 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 96.60 Tm (backlogs\) | Languages: English, Telugu | Internship Availability: July 2026 - July 2027 \(VIT-AP NOC ready\).) Tj ET
+q 0.000 0.000 0.000 RG 1.00 w 36.00 669.50 m 576.00 669.50 l S Q
+BT /F1 8.80 Tf 0.118 0.145 0.188 rg 1 0 0 1 36.00 656.00 Tm (M.Tech Integrated CSE student at VIT-AP University \(2022-2027, CGPA 8.5/10, 0 backlogs\) building tested AI systems: 668 automated) Tj ET
+BT /F1 8.80 Tf 0.118 0.145 0.188 rg 1 0 0 1 36.00 642.80 Tm (tests across 17 public GitHub repositories, spanning hybrid RAG/MCP agents, computer vision, full-stack SaaS, CI/CD and quantum) Tj ET
+BT /F1 8.80 Tf 0.118 0.145 0.188 rg 1 0 0 1 36.00 629.60 Tm (optimization. Available for a 1-year internship \(Jul 2026 - Jul 2027, college NOC ready\).) Tj ET
+BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 609.40 Tm (EDUCATION) Tj ET
+q 0.000 0.000 0.000 RG 1.00 w 36.00 605.40 m 576.00 605.40 l S Q
+BT /F2 8.70 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 591.90 Tm (VIT-AP University) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 115.00 591.90 Tm (- M.Tech Integrated in Computer Science & Engineering  |  CGPA: 8.5 / 10 \(0 backlogs\)) Tj ET
+BT /F2 8.40 Tf 0.320 0.365 0.435 rg 1 0 0 1 531.17 591.90 Tm (2022 - 2027) Tj ET
+BT /F2 8.70 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 579.30 Tm (Tirumala Junior College) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 141.11 579.30 Tm (- Class XII \(MPC\)  |  91.6%) Tj ET
+BT /F2 8.40 Tf 0.320 0.365 0.435 rg 1 0 0 1 557.32 579.30 Tm (2022) Tj ET
+BT /F2 8.70 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 566.70 Tm (Narayana Olympiad School) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 154.66 566.70 Tm (- Class X  |  100%) Tj ET
+BT /F2 8.40 Tf 0.320 0.365 0.435 rg 1 0 0 1 557.32 566.70 Tm (2020) Tj ET
+BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 547.10 Tm (KEY ENGINEERING PROJECTS) Tj ET
+q 0.000 0.000 0.000 RG 1.00 w 36.00 543.10 m 576.00 543.10 l S Q
+BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 529.60 Tm (Nexus AI Workspace \227 Multi-Tenant Hybrid RAG SaaS) Tj ET
+BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 479.92 529.60 Tm (GitHub: nexus-ai-workspace) Tj ET
+BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 519.10 Tm (FastAPI, SQLAlchemy WAL, PyJWT, BM25+RRF, React 18, TypeScript) Tj ET
+BT /F2 8.50 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 507.60 Tm (-) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 507.60 Tm (Built multi-tenant RAG workspace uniting BM25, 256-d vectors, RRF \(k=60\), 0.22 gate, SSE streaming chat, PBKDF2/JWT RBAC,) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 495.40 Tm (X-API-Key gateway, and React/TS UI \(9/9 pytest, MRR 1.0, Vite build clean\).) Tj ET
+BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 479.20 Tm (VisionForge CV Platform & Early Lung Cancer Detection) Tj ET
+BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 473.96 479.20 Tm (GitHub: visionforge-inspection) Tj ET
+BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 468.70 Tm (FastAPI, NumPy, Pillow, TensorFlow, Inception V3, SMOTE, React TS) Tj ET
+BT /F2 8.50 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 457.20 Tm (-) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 457.20 Tm (Built VisionForge AOI with Sobel/Otsu/MAD + 3-way NMS ensemble, Batch QC, canvas bounding boxes, ROC-AUC evaluation, CSV-safe) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 445.00 Tm (export \(7/7 pytest\); paired with Inception V3+SMOTE+RF lung-image classification pipeline.) Tj ET
+BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 428.80 Tm (DevFlow Real-Time Collaboration & Ziptrrip Platform) Tj ET
+BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 491.83 428.80 Tm (GitHub: devflow-platform) Tj ET
+BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 418.30 Tm (FastAPI, WebSockets, Node 24 SQLite WAL, Express, React 18, TS) Tj ET
+BT /F2 8.50 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 406.80 Tm (-) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 406.80 Tm (Engineered DevFlow org WebSocket Kanban with presence, comments, notifications, calendar and dependency scheduling with) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 394.60 Tm (critical-path/Monte Carlo forecasts \(32 tests\); upgraded Ziptrrip with Node SQLite WAL & allowlist guards \(7/7 node:test\).) Tj ET
+BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 378.40 Tm (Eco-Loop Building Agents \(Honeywell_ECO\)) Tj ET
+BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 224.11 378.40 Tm (|  Python, FastAPI, WebSockets, EnergyPlus, MCP, Pytest) Tj ET
+BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 491.83 378.40 Tm (GitHub: Honeywell_ECO) Tj ET
+BT /F2 8.50 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 366.40 Tm (-) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 366.40 Tm (Paired EnergyPlus thermal simulation with MCP agents, strict Pydantic v2 tool allowlists, WS telemetry, and path-traversal guards to cut) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 354.20 Tm (HVAC energy demand by 19% with 47/47 passing pytest checks.) Tj ET
+BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 338.00 Tm (AI Agent Orchestrator, Elite Agent Lab & Portfolio Suite) Tj ET
+BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 502.45 338.00 Tm (10 Live Browser Labs) Tj ET
+BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 36.00 327.50 Tm (Python, Asyncio, AST SAST, SARIF v2.1.0, Int8 Vectors, Strict CSP) Tj ET
+BT /F2 8.50 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 316.00 Tm (-) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 316.00 Tm (Shipped planner/router/guardrails/approval/audit agent framework \(132 tests\), planner-executor-critic lab with RAG evaluation \(28 tests\),) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 303.80 Tm (and CI-verified portfolio with 10 live browser labs.) Tj ET
+BT /F2 8.65 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 287.60 Tm (Quantum QUBO/QAOA Lab & Circuit Noise Simulator) Tj ET
+BT /F1 7.65 Tf 0.320 0.365 0.435 rg 1 0 0 1 260.17 287.60 Tm (|  Python, QUBO, QAOA, Simulated Annealing, Statevector Gates) Tj ET
+BT /F1 7.65 Tf 0.114 0.306 0.847 rg 1 0 0 1 514.78 287.60 Tm (Live QUBO Demo) Tj ET
+BT /F2 8.50 Tf 0.114 0.306 0.847 rg 1 0 0 1 40.00 275.60 Tm (-) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 275.60 Tm (Implemented QUBO/MaxCut solvers checked against brute force, Grover search and VQE simulation with exact small-instance checks \(35) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 49.00 263.40 Tm (tests\), plus 1-layer QAOA grid search and Bell-state noise simulation.) Tj ET
+BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 240.20 Tm (TECHNICAL SKILLS) Tj ET
+q 0.000 0.000 0.000 RG 1.00 w 36.00 236.20 m 576.00 236.20 l S Q
+BT /F2 8.50 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 222.70 Tm (Languages & Core:) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 116.29 222.70 Tm (Python, TypeScript, JavaScript, Java, C++, SQL, Data Structures & Algorithms \(50 tested problems in Python, 12 in C++\)) Tj ET
+BT /F2 8.50 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 209.90 Tm (AI / ML & Vision:) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 105.43 209.90 Tm (PyTorch, TensorFlow, OpenCV, YOLO, Inception V3, MediaPipe, Scikit-learn, SMOTE, Sobel, Otsu, MAD, IoU & ROC-AUC) Tj ET
+BT /F2 8.50 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 197.10 Tm (GenAI & Agents:) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 105.90 197.10 Tm (Hybrid RAG \(Okapi BM25, TF-IDF, RRF\), MCP Protocol, Transformer Attention, Int8 Vector Index, Async Agent DAGs) Tj ET
+BT /F2 8.50 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 184.30 Tm (Full-Stack & APIs:) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 111.57 184.30 Tm (FastAPI, SQLAlchemy 2.x, React 18, Vite, Next.js, Node.js, Express, WebSockets, SQLite WAL, PostgreSQL, Circuit) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 171.50 Tm (Breakers) Tj ET
+BT /F2 8.50 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 158.70 Tm (Security & Quantum:) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 122.90 158.70 Tm (PyJWT, PBKDF2-SHA256, RBAC, AST SAST, SARIF v2.1.0, Strict CSP/HSTS, Rate Limiters, QUBO, QAOA, Bell) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 145.90 Tm (States) Tj ET
+BT /F2 8.50 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 133.10 Tm (Tools & Testing:) Tj ET
+BT /F1 8.50 Tf 0.118 0.145 0.188 rg 1 0 0 1 104.95 133.10 Tm (Git, GitHub Actions CI, Pytest, node:test, Docker \(non-root\), Pandas, Vercel) Tj ET
+BT /F2 10.00 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 113.30 Tm (VERIFIED CERTIFICATES, ACHIEVEMENTS & LANGUAGES) Tj ET
+q 0.000 0.000 0.000 RG 1.00 w 36.00 109.30 m 576.00 109.30 l S Q
+BT /F2 8.35 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 95.80 Tm (Certificates \(9\):) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 99.10 95.80 Tm (Quantum Fundamentals 2025-2026 \(Amaravati Quantum Valley / Qubitech / WISER\); WISER Insider - BQPhy \(2026\); Oracle) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 83.60 Tm (OCI AI Foundations \(2026\); Hashgraph Developer Course \(2026\); WISER Summer Program 2026 - Optimization; CSI VIT-AP Web) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 71.40 Tm (Development \(2022-2023\); Entrepreneurship Development \(5-Day\); Email Advantage - Next Nexus \(VIT-AP, 2024\); IGL Participation.) Tj ET
+BT /F2 8.35 Tf 0.059 0.161 0.259 rg 1 0 0 1 36.00 59.20 Tm (Achievements & Languages:) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 152.47 59.20 Tm (668 automated tests across 17 public repositories | 50 tested DSA problems \(Python\) + 12 C++ | 100% Class X,) Tj ET
+BT /F1 8.35 Tf 0.118 0.145 0.188 rg 1 0 0 1 46.00 47.00 Tm (91.6% Class XII, 8.5/10 CGPA \(0 backlogs\) | Languages: English, Telugu | Internship: July 2026 - July 2027 \(VIT-AP NOC ready\).) Tj ET
 endstream
 endobj
 7 0 obj
@@ -146,22 +150,22 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [158.37 698.50 302.81 707.61] /Border [0 0 0] /A << /S /URI /URI (https://www.hackerrank.com/profile/kanthikiran_22m1) >> >>
 endobj
 16 0 obj
-<< /Type /Annot /Subtype /Link /Rect [479.92 531.20 576.00 540.08] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace) >> >>
+<< /Type /Annot /Subtype /Link /Rect [479.92 527.60 576.00 536.48] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace) >> >>
 endobj
 17 0 obj
-<< /Type /Annot /Subtype /Link /Rect [473.96 484.40 576.00 493.28] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/visionforge-inspection) >> >>
+<< /Type /Annot /Subtype /Link /Rect [473.96 477.20 576.00 486.08] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/visionforge-inspection) >> >>
 endobj
 18 0 obj
-<< /Type /Annot /Subtype /Link /Rect [491.83 437.60 576.00 446.49] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/devflow-platform) >> >>
+<< /Type /Annot /Subtype /Link /Rect [491.83 426.80 576.00 435.68] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/devflow-platform) >> >>
 endobj
 19 0 obj
-<< /Type /Annot /Subtype /Link /Rect [491.83 390.80 576.00 399.69] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/Honeywell_ECO) >> >>
+<< /Type /Annot /Subtype /Link /Rect [491.83 376.40 576.00 385.28] /Border [0 0 0] /A << /S /URI /URI (https://github.com/madicherla-kanthi-kiran/Honeywell_ECO) >> >>
 endobj
 20 0 obj
-<< /Type /Annot /Subtype /Link /Rect [506.70 354.00 576.00 362.89] /Border [0 0 0] /A << /S /URI /URI (https://kanthi-kiran.vercel.app/demo.html) >> >>
+<< /Type /Annot /Subtype /Link /Rect [502.45 336.00 576.00 344.88] /Border [0 0 0] /A << /S /URI /URI (https://kanthi-kiran.vercel.app/demo.html) >> >>
 endobj
 21 0 obj
-<< /Type /Annot /Subtype /Link /Rect [514.78 307.20 576.00 316.09] /Border [0 0 0] /A << /S /URI /URI (https://kanthi-kiran.vercel.app/demo.html#qubo) >> >>
+<< /Type /Annot /Subtype /Link /Rect [514.78 285.60 576.00 294.48] /Border [0 0 0] /A << /S /URI /URI (https://kanthi-kiran.vercel.app/demo.html#qubo) >> >>
 endobj
 xref
 0 22
@@ -172,23 +176,23 @@ xref
 0000000363 00000 n 
 0000000460 00000 n 
 0000000562 00000 n 
-0000011843 00000 n 
-0000012045 00000 n 
-0000012217 00000 n 
-0000012378 00000 n 
-0000012535 00000 n 
-0000012703 00000 n 
-0000012872 00000 n 
-0000013049 00000 n 
-0000013214 00000 n 
-0000013392 00000 n 
-0000013580 00000 n 
-0000013772 00000 n 
-0000013958 00000 n 
-0000014141 00000 n 
-0000014309 00000 n 
+0000012190 00000 n 
+0000012392 00000 n 
+0000012564 00000 n 
+0000012725 00000 n 
+0000012882 00000 n 
+0000013050 00000 n 
+0000013219 00000 n 
+0000013396 00000 n 
+0000013561 00000 n 
+0000013739 00000 n 
+0000013927 00000 n 
+0000014119 00000 n 
+0000014305 00000 n 
+0000014488 00000 n 
+0000014656 00000 n 
 trailer
 << /Size 22 /Root 1 0 R /Info 7 0 R >>
 startxref
-14482
+14829
 %%EOF
