@@ -629,6 +629,21 @@
         playground: null
       },
       {
+        id: "elite-agent-lab",
+        title: "Elite Agent Lab",
+        badge: "Elite Agent Lab",
+        verifiedBadge: "22 Tests · Standalone Repo",
+        categories: ["genai"],
+        featured: false,
+        summary: "Planner/executor/critic orchestration with budgets and loop detection, RAG retrieval evaluation (recall@k, MRR, nDCG), episodic memory and guardrails. Standard library only, deterministic.",
+        problem: "Standalone flagship repository with its own README, architecture notes and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "Automated test suite (22 tests)"],
+        stack: ["Python stdlib", "AI Agents", "RAG Evaluation", "Guardrails"],
+        metrics: [{ label: "Test Suite", value: "22 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/elite-agent-lab",
+        playground: null
+      },
+      {
         id: "dsa-practice",
         title: "DSA Practice",
         badge: "DSA Practice",
