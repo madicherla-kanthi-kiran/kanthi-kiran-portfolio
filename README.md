@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Zero-backend, strict-CSP static engineering workbench paired with 25 pure-Python AI/ML, RAG, Computer Vision, Quantum Optimization, Distributed Resilience, and AppSec systems — verified by **74 automated tests** and **8 deterministic micro-benchmarks**.
+> Zero-backend, strict-CSP static engineering workbench paired with pure-Python AI/ML, RAG, Computer Vision, Quantum Optimization, Distributed Resilience, and AppSec systems — verified by **74 automated tests** and **8 deterministic micro-benchmarks**.
 
 [![Portfolio](https://img.shields.io/badge/Live_Portfolio-kanthi--kiran.vercel.app-0F2942?style=flat-square)](https://kanthi-kiran.vercel.app)
 [![8-Lab Workbench](https://img.shields.io/badge/Live_Workbench-8_Interactive_Labs-1D4ED8?style=flat-square)](https://kanthi-kiran.vercel.app/demo.html)
-[![Systems Catalog](https://img.shields.io/badge/Systems_Catalog-18_Architectures-0369A1?style=flat-square)](https://kanthi-kiran.vercel.app/projects.html)
+[![Systems Catalog](https://img.shields.io/badge/Systems_Catalog-29_Systems-0369A1?style=flat-square)](https://kanthi-kiran.vercel.app/projects.html)
 [![ATS Resume](https://img.shields.io/badge/Resume-ATS_PDF-047857?style=flat-square)](https://kanthi-kiran.vercel.app/resume.pdf)
 [![Tests](https://img.shields.io/badge/Pytest-74%2F74_Passing-16A34A?style=flat-square)](#3-step-quickstart)
 
@@ -61,9 +61,9 @@ python projects/appsec-policy-gate/scanner.py projects/ --fail-on high
 | System / Milestone | Verified Metric | Evidence |
 |---|---|---|
 | **Honeywell_ECO** (External Flagship) | **19% HVAC energy saving** · **47/47 tests passed** | [Honeywell_ECO Repo](https://github.com/madicherla-kanthi-kiran/Honeywell_ECO) |
-| **Early Lung Cancer Detection** | **>90% accuracy** (Inception V3 + Random Forest + SMOTE) | [Portfolio Catalog](assets/js/data.js#L61-L84) |
+| **Early Lung Cancer Detection** | Inception V3 + Random Forest + SMOTE (methods project) | [Portfolio Catalog](assets/js/data.js#L61-L84) |
 | **Portfolio Verification Suite** | **74 / 74 tests passing** (`python -W error -m pytest`) | [CI Workflow](.github/workflows/ci.yml) · [`tests/`](tests) |
-| **Problem Solving & Credentials** | **250+ DSA problems** · **9 verified certificates** | [Certificates Data](assets/js/data.js#L568-L623) |
+| **Problem Solving & Credentials** | **50 tested DSA problems** (dsa-practice repo) · **9 verified certificates** | [Certificates Data](assets/js/data.js#L568-L623) |
 | **ATS Resume Generator** | **1 page · 12 clickable links · 4,348 extracted chars** | [`scripts/build_resume.py`](scripts/build_resume.py) |
 
 ### Deterministic Micro-Benchmarks (`scripts/run_benchmarks.py`)
@@ -91,7 +91,7 @@ flowchart LR
     Site --> Labs[8 client-side labs]
     Site --> Catalog[18-system catalog from data.js]
     Backend[FastAPI backend on Render] --> Site
-    Modules[25 Python project modules] --> Tests[pytest suites + link audit in CI]
+    Modules[Python project modules] --> Tests[pytest suites + link audit in CI]
     Scripts[Benchmark + resume scripts] --> Tests
 ```
 
@@ -153,7 +153,7 @@ Every lab runs 100% client-side with zero backend calls under strict CSP (`scrip
 | System | Path / Reference | Key Capabilities |
 |---|---|---|
 | **VisionGuard Defect Detector** | [`projects/defect-detector/detect.py`](projects/defect-detector/detect.py) | Pure-Python 3×3 Sobel edge gradients, Otsu thresholding, iterative BFS bounding boxes, A/B/Reject grading |
-| **Early Lung Cancer Detection** | [Catalog Entry](assets/js/data.js#L61-L84) | Inception V3 embeddings + SMOTE class balancing + Random Forest (`>90%` accuracy, ROC-AUC/F1) |
+| **Early Lung Cancer Detection** | [Catalog Entry](assets/js/data.js#L61-L84) | Inception V3 embeddings + SMOTE class balancing + Random Forest (methods project, ROC-AUC/F1) |
 | **Cloth Defect & Textile Marketplace** | [Catalog Entry](assets/js/data.js#L86-L109) | CNN fabric defect & fiber classifier (Cotton/Silk/Wool) integrated with listing quality grades |
 | **Air Canvas Touchless Drawing** | [Catalog Entry](assets/js/data.js#L410-L432) | Real-time OpenCV + MediaPipe 21-point hand-landmark gesture tracking |
 
