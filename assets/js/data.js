@@ -888,6 +888,20 @@
         short: "Softmax Heatmap & Int8 Recall",
         description: "Interactive scaled dot-product attention heatmap paired with live float64 vs int8 quantized cosine recall@K.",
         source: REPO_TREE + "vector-index"
+      },
+      {
+        id: "drift",
+        label: "9. MLOps Drift Gate",
+        short: "PSI + KS Promotion Gate",
+        description: "Distribution-shift simulator with reference-quantile PSI bins, two-sample KS statistics, and a promote/investigate/block gate verdict.",
+        source: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate"
+      },
+      {
+        id: "cloud",
+        label: "10. Cloud-Native K8s HPA",
+        short: "Autoscaler + Probes Simulator",
+        description: "HPA replica scaling (3-12 pods, 65% CPU target) with isolated liveness/readiness probe behavior during a database brownout.",
+        source: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform"
       }
     ]
   };

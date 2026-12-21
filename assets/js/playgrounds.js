@@ -60,6 +60,7 @@
         var active = btn.dataset.lab === targetId;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.tabIndex = active ? 0 : -1;
       });
 
       panels.forEach(function (panel) {
@@ -91,7 +92,11 @@
       var btn = el("button", "tab", lab.label);
       btn.type = "button";
       btn.dataset.lab = lab.id;
+      btn.id = "tab-" + lab.id;
       btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-controls", "panel-" + lab.id);
+      var panel = document.getElementById("panel-" + lab.id);
+      if (panel) panel.setAttribute("aria-labelledby", btn.id);
       btn.addEventListener("click", function () {
         activateTab(lab.id);
       });
@@ -104,6 +109,17 @@
     window.addEventListener("hashchange", function () {
       var next = window.location.hash.replace(/^#/, "");
       if (next) activateTab(next);
+    });
+    tabsWrap.addEventListener("keydown", function (e) {
+      if (["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(e.key) === -1) return;
+      var btns = Array.prototype.slice.call(tabsWrap.querySelectorAll(".tab"));
+      var i = btns.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      var next = e.key === "Home" ? 0 : e.key === "End" ? btns.length - 1
+        : (i + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length;
+      btns[next].focus();
+      activateTab(btns[next].dataset.lab);
     });
   }
 

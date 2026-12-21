@@ -9,11 +9,13 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#60a5fa">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/main.js"></script>
   <script defer src="assets/js/playgrounds.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#labsWorkspace">Skip to content</a>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div id="spot" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
@@ -34,7 +36,6 @@
         <a class="nav-link active" href="demo.html">Live Demos</a>
       </div>
       <div class="nav-actions">
-        <button id="themeToggle" class="theme-toggle btn btn-sm ghost" type="button" aria-label="Cycle color theme" aria-pressed="false">Theme: Dark</button>
         <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open Command Palette">
           <span>Search</span>
           <span class="kbd-badge">Ctrl+K</span>
@@ -45,7 +46,7 @@
     </nav>
   </header>
 
-  <main class="wrap" id="labsWorkspace">
+  <main class="wrap" id="labsWorkspace" tabindex="-1">
     <section class="labs-hero">
       <span class="pill">
         <span class="status-dot" aria-hidden="true"></span>
@@ -58,7 +59,7 @@
         and Quantum Bell States to Max-Cut QUBO, AppSec SAST, Circuit Breakers, SmartATS DAGs, Transformer Attention, MLOps Drift Gates, and K8s Autoscaling.
       </p>
       <div class="btn-group">
-        <a class="btn ghost" href="projects.html">← Browse 21+ Systems Catalog</a>
+        <a class="btn ghost" href="projects.html">← Browse 32 Systems Catalog</a>
         <a class="btn ghost" href="index.html#work">Portfolio Home</a>
         <a class="btn ghost" href="https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio" target="_blank" rel="noopener noreferrer">Source Repository →</a>
       </div>
@@ -436,8 +437,7 @@ SmartATS Resume Analyzer performs boundary-safe skill extraction against job des
     © 2026 Madicherla Kanthi Kiran · 10-Lab Interactive Engineering Workbench ·
     <a href="projects.html">Systems Catalog</a> ·
     <a href="index.html">Portfolio Home</a> ·
-    <a href="resume.html">Web Resume</a> ·
-    <a href="resume.pdf">PDF</a>
+    <a href="resume.pdf">Resume</a>
   </footer>
 
   <button id="topBtn" type="button" aria-label="Back to top">↑</button>
@@ -448,7 +448,7 @@ SmartATS Resume Analyzer performs boundary-safe skill extraction against job des
     <div class="modal-panel cmd-panel">
       <div class="cmd-search-row">
         <span id="cmdLabel" class="sr-only">Command Palette</span>
-        <input id="cmdInput" class="cmd-input" type="text" placeholder="Switch live lab, jump to system, or run action...">
+        <input id="cmdInput" class="cmd-input" type="text" aria-label="Command palette search" autocomplete="off" placeholder="Switch live lab, jump to system, or run action...">
         <button class="close-btn" type="button" data-close-dialog aria-label="Close command palette">✕</button>
       </div>
       <ul id="cmdList" class="cmd-list" aria-label="Command results"></ul>
@@ -465,7 +465,7 @@ SmartATS Resume Analyzer performs boundary-safe skill extraction against job des
       </div>
       <div class="drawer-links">
         <a href="index.html#home">Portfolio Home</a>
-        <a href="projects.html">18+ Systems Catalog</a>
+        <a href="projects.html">32 Systems Catalog</a>
         <a href="demo.html#rag">1. Hybrid RAG Lab</a>
         <a href="demo.html#vision">2. VisionGuard CV</a>
         <a href="demo.html#quantum">3. Quantum Bell &amp; Noise</a>
