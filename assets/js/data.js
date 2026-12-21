@@ -644,6 +644,21 @@
         playground: null
       },
       {
+        id: "multi-cloud-lab",
+        title: "Multi-Cloud Lab",
+        badge: "Multi-Cloud",
+        verifiedBadge: "32 Tests · Standalone Repo",
+        categories: ["devsecops"],
+        featured: false,
+        summary: "AWS, Azure and GCP compared side by side: 24-service catalog, architecture planner with cost/risk and lock-in notes, and Terraform + Kubernetes concept templates. Local only, no credentials.",
+        problem: "Standalone flagship repository with its own README, architecture notes and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "Automated test suite (32 tests)"],
+        stack: ["Python stdlib", "AWS", "Azure", "GCP", "Terraform", "Kubernetes"],
+        metrics: [{ label: "Test Suite", value: "32 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/multi-cloud-lab",
+        playground: null
+      },
+      {
         id: "dsa-practice",
         title: "DSA Practice",
         badge: "DSA Practice",
