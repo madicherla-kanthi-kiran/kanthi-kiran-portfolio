@@ -61,7 +61,7 @@
         id: "lung-cancer",
         title: "Early Lung Cancer Detection",
         badge: "Medical Imaging",
-        verifiedBadge: ">90% Accuracy · SMOTE",
+        verifiedBadge: "Methods Project · SMOTE",
         categories: ["cv"],
         featured: true,
         summary: "Hybrid Inception V3 feature extractor paired with Random Forest classification on histopathology slides using SMOTE class balancing.",
@@ -75,7 +75,7 @@
         ],
         stack: ["TensorFlow", "Inception V3", "Random Forest", "SMOTE", "Scikit-learn"],
         metrics: [
-          { label: "Model Accuracy", value: ">90%" },
+          { label: "Approach", value: "Inception V3 + RF" },
           { label: "Imbalance Fix", value: "SMOTE" },
           { label: "Validation", value: "ROC-AUC + F1" }
         ],
@@ -587,14 +587,14 @@
         id: "devflow-platform",
         title: "DevFlow Platform",
         badge: "Realtime Full-Stack",
-        verifiedBadge: "5 Tests · Standalone Repo",
+        verifiedBadge: "32 Tests · Standalone Repo",
         categories: ["fullstack", "resilience"],
         featured: false,
-        summary: "Real-time engineering collaboration platform: FastAPI + WebSocket Kanban sync, live presence, subtask checklists, RBAC and sprint velocity analytics.",
+        summary: "Real-time engineering collaboration platform: FastAPI + WebSocket Kanban sync, live presence, subtask checklists, RBAC, sprint velocity analytics, and dependency scheduling with critical-path and Monte Carlo forecasts.",
         problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
-        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (5 tests)"],
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (32 tests)"],
         stack: ["FastAPI", "WebSockets", "React 18", "TypeScript", "RBAC"],
-        metrics: [{ label: "Test Suite", value: "5 tests" }, { label: "Repository", value: "Standalone" }],
+        metrics: [{ label: "Test Suite", value: "32 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/devflow-platform",
         playground: null
       },
@@ -626,6 +626,21 @@
         stack: ["Python stdlib", "MCP", "RAG Evaluation", "Kubernetes", "Quantum"],
         metrics: [{ label: "Test Suite", value: "19 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/trending-lab-2026",
+        playground: null
+      },
+      {
+        id: "dsa-practice",
+        title: "DSA Practice",
+        badge: "DSA Practice",
+        verifiedBadge: "50 Tests · Standalone Repo",
+        categories: ["tools"],
+        featured: false,
+        summary: "Tested data-structures and algorithms practice organised by pattern: 50 problems in Python across arrays, strings, hash maps, two pointers, sliding window, stack, binary search, trees, graphs and DP, with 12 also in C++.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (50 tests)"],
+        stack: ["Python", "C++", "Data Structures", "Algorithms"],
+        metrics: [{ label: "Test Suite", value: "50 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/dsa-practice",
         playground: null
       }
     ],
@@ -669,11 +684,11 @@
         id: "skill-fullstack",
         category: "fullstack",
         title: "Full-Stack Web & Systems",
-        subtitle: "Responsive frontends, resilient REST APIs, circuit breakers, rate limiters, and 250+ DSA solutions.",
+        subtitle: "Responsive frontends, resilient REST APIs, circuit breakers, rate limiters, and tested DSA practice.",
         bars: [
           { name: "React / Next.js / TypeScript", pct: 84 },
           { name: "Node.js / Express / Python APIs", pct: 84 },
-          { name: "DSA & Problem Solving (250+)", pct: 86 }
+          { name: "DSA & Problem Solving (50 tested problems)", pct: 86 }
         ],
         chips: ["Java", "C++", "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Express", "MongoDB", "SQL"]
       },
@@ -730,9 +745,9 @@
       },
       {
         file: "certificate-3.jpg",
-        title: "Wix Academy — Optimization",
-        issuer: "Classical + AI + Quantum",
-        code: "WIX-OPT"
+        title: "WISER Summer Program 2026 — Optimization",
+        issuer: "WISER · Classical + AI + Quantum",
+        code: "WISER-OPT"
       },
       {
         file: "certificate-4.jpg",
