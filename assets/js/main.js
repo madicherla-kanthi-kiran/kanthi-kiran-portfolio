@@ -797,6 +797,8 @@
 
     renderTabs();
     renderProjects();
+    var staticCatalog = document.getElementById("staticCatalog");
+    if (staticCatalog && grid.children.length > 0) staticCatalog.hidden = true;
     handleCatalogHash();
     window.addEventListener("hashchange", handleCatalogHash);
   }

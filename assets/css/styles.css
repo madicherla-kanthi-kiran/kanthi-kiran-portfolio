@@ -1749,3 +1749,18 @@ footer {
     transform: none;
   }
 }
+
+/* Flagship repositories + static catalog fallback (calm, no marquee) */
+.flagship-lead { max-width: 72ch; }
+.flagship-card h3, .flagship-card p { overflow-wrap: break-word; }
+.flagship-card .card-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+.static-catalog { margin-top: 28px; }
+.static-catalog-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px 28px; padding-left: 20px; line-height: 1.55; }
+.static-catalog-list li { overflow-wrap: break-word; }
+.static-catalog-list a { text-underline-offset: 3px; }
+.static-tests { white-space: nowrap; opacity: 0.85; }
+@media (max-width: 640px) {
+  .flagship-grid, .static-catalog-list { grid-template-columns: 1fr; }
+  .flagship-card .btn { width: 100%; justify-content: center; }
+  .section-head { flex-wrap: wrap; gap: 12px; }
+}
