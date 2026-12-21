@@ -487,9 +487,9 @@
         featured: false,
         summary: "Dependency-free Python agent framework: planner, tool router, guardrails, human approval gate and tamper-evident audit log.",
         problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
-        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (115 tests)"],
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (126 tests)"],
         stack: ["Python", "Planner", "Guardrails", "Audit Log"],
-        metrics: [{ label: "Test Suite", value: "115 tests" }, { label: "Repository", value: "Standalone" }],
+        metrics: [{ label: "Test Suite", value: "126 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator",
         playground: null
       },
@@ -502,9 +502,9 @@
         featured: false,
         summary: "Hybrid document search in Python + NumPy: overlapping chunking, TF-IDF, dense vector index, reciprocal rank fusion and recall@k evaluation.",
         problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
-        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (32 tests)"],
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (41 tests)"],
         stack: ["Python", "NumPy", "TF-IDF", "RRF"],
-        metrics: [{ label: "Test Suite", value: "32 tests" }, { label: "Repository", value: "Standalone" }],
+        metrics: [{ label: "Test Suite", value: "41 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/rag-search-engine",
         playground: null
       },
@@ -517,9 +517,9 @@
         featured: false,
         summary: "FastAPI service packaged for production: Docker, PostgreSQL, Redis, Kubernetes manifests, Helm chart, Terraform, migrations and Prometheus-style metrics.",
         problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
-        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (20 tests)"],
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (27 tests)"],
         stack: ["FastAPI", "Docker", "Kubernetes", "Helm", "Terraform"],
-        metrics: [{ label: "Test Suite", value: "20 tests" }, { label: "Repository", value: "Standalone" }],
+        metrics: [{ label: "Test Suite", value: "27 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform",
         playground: null
       },
@@ -596,6 +596,21 @@
         stack: ["FastAPI", "WebSockets", "React 18", "TypeScript", "RBAC"],
         metrics: [{ label: "Test Suite", value: "5 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/devflow-platform",
+        playground: null
+      },
+      {
+        id: "career-intelligence",
+        title: "Career Intelligence",
+        badge: "Career Automation",
+        verifiedBadge: "11 Tests · Standalone Repo",
+        categories: ["tools"],
+        featured: false,
+        summary: "Local read-only dashboard and ranked next-action engine for applications, assessments and deadlines, with personal data kept out of version control.",
+        problem: "Standalone flagship repository with its own README, architecture notes and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (11 tests)"],
+        stack: ["Python stdlib", "Dashboard", "Automation", "Privacy"],
+        metrics: [{ label: "Test Suite", value: "11 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/career-intelligence",
         playground: null
       },
       {
