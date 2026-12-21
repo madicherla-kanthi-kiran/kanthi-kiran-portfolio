@@ -659,6 +659,21 @@
         playground: null
       },
       {
+        id: "cicd-lab",
+        title: "CI/CD Lab",
+        badge: "CI/CD",
+        verifiedBadge: "52 Tests · Standalone Repo",
+        categories: ["devsecops"],
+        featured: false,
+        summary: "Eight-stage pipeline simulator, GitHub Actions workflow generator/validator, Docker/Kubernetes/Terraform/ArgoCD concept manifests, quality gates, rollback planning and DORA-style delivery metrics. Local only, no credentials.",
+        problem: "Standalone flagship repository with its own README, architecture notes and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "Automated test suite (52 tests)"],
+        stack: ["Python stdlib", "GitHub Actions", "Docker", "Kubernetes", "Terraform", "ArgoCD"],
+        metrics: [{ label: "Test Suite", value: "52 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/cicd-lab",
+        playground: null
+      },
+      {
         id: "dsa-practice",
         title: "DSA Practice",
         badge: "DSA Practice",
