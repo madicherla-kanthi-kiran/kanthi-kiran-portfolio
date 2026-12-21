@@ -1,5 +1,7 @@
 # Madicherla Kanthi Kiran — Systems, AI/ML & AppSec Engineering Portfolio
 
+[![CI](https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > Zero-backend, strict-CSP static engineering workbench paired with 25 pure-Python AI/ML, RAG, Computer Vision, Quantum Optimization, Distributed Resilience, and AppSec systems — verified by **74 automated tests** and **8 deterministic micro-benchmarks**.
 
 [![Portfolio](https://img.shields.io/badge/Live_Portfolio-kanthi--kiran.vercel.app-0F2942?style=flat-square)](https://kanthi-kiran.vercel.app)
@@ -82,6 +84,16 @@ Measured across all 8 core modules in [`scripts/run_benchmarks.py`](scripts/run_
 ---
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    Visitor --> Site[Static site on Vercel: index / projects / demo]
+    Site --> Labs[8 client-side labs]
+    Site --> Catalog[18-system catalog from data.js]
+    Backend[FastAPI backend on Render] --> Site
+    Modules[25 Python project modules] --> Tests[pytest suites + link audit in CI]
+    Scripts[Benchmark + resume scripts] --> Tests
+```
 
 ```text
 kanthi-kiran-portfolio/
