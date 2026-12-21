@@ -487,9 +487,9 @@
         featured: false,
         summary: "Dependency-free Python agent framework: planner, tool router, guardrails, human approval gate and tamper-evident audit log.",
         problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
-        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (132 tests)"],
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (144 tests)"],
         stack: ["Python", "Planner", "Guardrails", "Audit Log"],
-        metrics: [{ label: "Test Suite", value: "132 tests" }, { label: "Repository", value: "Standalone" }],
+        metrics: [{ label: "Test Suite", value: "144 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator",
         playground: null
       },
