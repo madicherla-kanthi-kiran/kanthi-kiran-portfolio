@@ -11,8 +11,10 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#catalogWorkspace">Skip to content</a>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div id="spot" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
@@ -33,7 +35,6 @@
         <a class="nav-link" href="demo.html">Live Demos</a>
       </div>
       <div class="nav-actions">
-        <button id="themeToggle" class="theme-toggle btn btn-sm ghost" type="button" aria-label="Cycle color theme" aria-pressed="false">Theme: Dark</button>
         <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open Command Palette">
           <span>Search</span>
           <span class="kbd-badge">Ctrl+K</span>
@@ -44,11 +45,11 @@
     </nav>
   </header>
 
-  <main class="wrap" id="catalogWorkspace">
+  <main class="wrap" id="catalogWorkspace" tabindex="-1">
     <section class="labs-hero">
       <span class="pill">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>25+ Repo Modules · Verified Benchmarks &amp; Unit Tests</span>
+        <span>26 Catalogued Systems · Verified Benchmarks &amp; Unit Tests</span>
       </span>
       <p class="eyebrow">Engineering Systems Catalog</p>
       <h1>Architecture.<br>Built &amp; Verified.</h1>
@@ -57,9 +58,9 @@
         systems—complete with architecture pipelines, verified benchmarks, GitHub sources, and live browser labs.
       </p>
       <div class="btn-group">
-        <a class="btn magnetic" href="demo.html">Launch 10-Lab Live Workbench →</a>
+        <a class="btn magnetic" href="demo.html">Launch 8-Lab Live Workbench →</a>
         <a class="btn ghost" href="index.html#work">← Back to Portfolio</a>
-        <a class="btn ghost" href="https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio" target="_blank" rel="noopener noreferrer">Monorepo Source →</a>
+        <a class="btn ghost" href="https://github.com/madicherla-kanthi-kiran/kanthi-kiran-portfolio" target="_blank" rel="noopener noreferrer">Portfolio Source →</a>
       </div>
     </section>
 
@@ -71,16 +72,17 @@
         <div id="projectCount" class="catalog-count" aria-live="polite"></div>
       </div>
 
-      <div class="tabs" id="projectTabs" role="tablist" aria-label="Filter systems by category"></div>
+      <div class="tabs" id="projectTabs" role="group" aria-label="Filter systems by category"></div>
 
       <div class="grid" id="projects"></div>
 
       <section id="staticCatalog" class="static-catalog" aria-label="Complete projects catalog">
-        <h2>Complete catalog — 27 systems</h2>
-        <p class="muted">Flagship standalone repositories first (399 tests across the public GitHub profile), then the full systems catalog. This list is plain HTML, so it works without JavaScript.</p>
+        <h2>Complete catalog — 28 systems</h2>
+        <p class="muted">Flagship standalone repositories first (418 tests across the public GitHub profile), then the full systems catalog. This list is plain HTML, so it works without JavaScript.</p>
         <ul class="static-catalog-list">
         <li><a href="https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator" target="_blank" rel="noopener noreferrer"><strong>AI Agent Orchestrator</strong></a> — Dependency-free Python agent framework: planner, tool router, guardrails, human approval gate and tamper-evident audit log. <span class="static-tests">115 tests</span></li>
         <li><a href="https://github.com/madicherla-kanthi-kiran/career-intelligence" target="_blank" rel="noopener noreferrer"><strong>Career Intelligence</strong></a> — Local read-only dashboard and ranked next-action engine for applications, assessments and deadlines. <span class="static-tests">11 tests</span></li>
+        <li><a href="https://github.com/madicherla-kanthi-kiran/trending-lab-2026" target="_blank" rel="noopener noreferrer"><strong>Trending Lab 2026</strong></a> — MCP-style tool calling, agentic RAG evaluation, edge vision profiling, Kubernetes risk scanning, data drift and quantum-classical hybrid. <span class="static-tests">19 tests</span></li>
         <li><a href="https://github.com/madicherla-kanthi-kiran/rag-search-engine" target="_blank" rel="noopener noreferrer"><strong>RAG Search Engine</strong></a> — Hybrid document search in Python + NumPy: overlapping chunking, TF-IDF, dense vector index, reciprocal rank fusion and recall@k evaluation. <span class="static-tests">32 tests</span></li>
         <li><a href="https://github.com/madicherla-kanthi-kiran/cloud-native-platform" target="_blank" rel="noopener noreferrer"><strong>Cloud-Native Platform</strong></a> — FastAPI service packaged for production: Docker, PostgreSQL, Redis, Kubernetes manifests, Helm chart, Terraform, migrations and Prometheus-style metrics. <span class="static-tests">20 tests</span></li>
         <li><a href="https://github.com/madicherla-kanthi-kiran/mlops-drift-gate" target="_blank" rel="noopener noreferrer"><strong>MLOps Drift Gate</strong></a> — Pure-Python drift detection (PSI, KS, Jensen-Shannon) with a model promotion gate that checks metrics, champion comparison and live-data drift. <span class="static-tests">37 tests</span></li>
@@ -119,10 +121,9 @@
 
   <footer>
     © 2026 Madicherla Kanthi Kiran · Engineering Systems Catalog ·
-    <a href="demo.html">10 Live Demos</a> ·
+    <a href="demo.html">8 Live Demos</a> ·
     <a href="index.html">Portfolio Home</a> ·
-    <a href="resume.html">Web Resume</a> ·
-    <a href="resume.pdf">PDF</a>
+    <a href="resume.pdf">Resume</a>
   </footer>
 
   <button id="topBtn" type="button" aria-label="Back to top">↑</button>
@@ -156,7 +157,7 @@
     <div class="modal-panel cmd-panel">
       <div class="cmd-search-row">
         <span id="cmdLabel" class="sr-only">Command Palette</span>
-        <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to project, live demo lab, or action...">
+        <input id="cmdInput" class="cmd-input" type="text" aria-label="Command palette search" autocomplete="off" placeholder="Jump to project, live demo lab, or action...">
         <button class="close-btn" type="button" data-close-dialog aria-label="Close command palette">✕</button>
       </div>
       <ul id="cmdList" class="cmd-list" aria-label="Command results"></ul>
@@ -175,7 +176,7 @@
         <a href="index.html#home">Portfolio Home</a>
         <a href="index.html#work">Selected Work</a>
         <a href="index.html#skills">Skills Matrix</a>
-        <a href="projects.html">Engineering Catalog (18+ Systems)</a>
+        <a href="projects.html">Engineering Catalog (26 Systems)</a>
         <a href="demo.html">Live Workbench (8 Labs)</a>
         <a href="index.html#contact">Contact &amp; Availability</a>
         <a href="resume.pdf">Download Resume (PDF)</a>

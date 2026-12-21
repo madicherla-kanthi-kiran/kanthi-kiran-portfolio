@@ -32,8 +32,10 @@
   </script>
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#home">Skip to content</a>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div id="spot" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
@@ -54,7 +56,6 @@
         <a class="nav-link" href="demo.html">Live Demos</a>
       </div>
       <div class="nav-actions">
-        <button id="themeToggle" class="theme-toggle btn btn-sm ghost" type="button" aria-label="Cycle color theme" aria-pressed="false">Theme: Dark</button>
         <button id="cmdTrigger" class="cmd-trigger" type="button" aria-label="Open Command Palette">
           <span>Search</span>
           <span class="kbd-badge">Ctrl+K</span>
@@ -65,7 +66,7 @@
     </nav>
   </header>
 
-  <main class="wrap" id="home">
+  <main class="wrap" id="home" tabindex="-1">
     <section class="hero">
       <div>
         <div class="hero-meta-row">
@@ -76,21 +77,20 @@
           <span class="pill">
             <span>Bhopal · Hyderabad / Chennai / Bengaluru / Remote</span>
           </span>
-          <span data-backend-status class="pill is-hidden" aria-live="polite"></span>
+          <span class="pill" data-backend-status hidden></span>
         </div>
         <p class="eyebrow">AI / ML &amp; Full-Stack Systems Portfolio</p>
-        <h1>Madicherla<br><span class="hero-accent">Kanthi Kiran.</span></h1>
-        <div class="role" id="role" aria-live="polite">AI / ML &amp; Computer Vision Engineer</div>
+        <h1>Madicherla<br>Kanthi Kiran.</h1>
+        <div class="role" id="role">AI / ML &amp; Computer Vision Engineer</div>
         <p class="lead">
           Engineered end to end: from model weights and thermal MCP agents to strict-CSP cloud deploys.
           Computer Vision inspection, Hybrid RAG, Quantum QUBO &amp; Noise simulation, resilient backends, and full-stack products—built, benchmarked, and tested.
         </p>
         <div class="btn-group">
           <a class="btn magnetic" href="#work">View Work</a>
-          <a class="btn ghost magnetic" href="demo.html">10 Live Demos</a>
-          <a class="btn ghost" href="projects.html">24+ Systems</a>
-          <a class="btn ghost" href="resume.html">Web Resume</a>
-          <a class="btn ghost" href="resume.pdf">ATS PDF</a>
+          <a class="btn ghost magnetic" href="demo.html">8 Live Demos</a>
+          <a class="btn ghost" href="projects.html">26 Systems</a>
+          <a class="btn ghost" href="resume.pdf">ATS Resume</a>
         </div>
         <div class="hero-links">
           <a href="https://github.com/madicherla-kanthi-kiran" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -101,7 +101,7 @@
         </div>
       </div>
       <div class="hero-portrait-wrap">
-        <img id="heroPortrait" class="hero-portrait" src="photo.jpg" alt="Madicherla Kanthi Kiran">
+        <img id="heroPortrait" class="hero-portrait" src="photo.jpg" alt="Madicherla Kanthi Kiran" width="560" height="720" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -152,11 +152,11 @@
           <h2>Built, measured, shipped.</h2>
         </div>
         <div class="btn-group">
-          <a class="btn btn-sm ghost" href="demo.html">Open 10 Live Demos →</a>
-          <a class="btn btn-sm" href="projects.html">Full Systems Catalog →</a>
+          <a class="btn btn-sm ghost" href="demo.html">Open 8 Live Demos →</a>
+          <a class="btn btn-sm" href="projects.html">Full 26-System Catalog →</a>
         </div>
       </div>
-      <div class="tabs" id="projectTabs" role="tablist" aria-label="Filter projects by category"></div>
+      <div class="tabs" id="projectTabs" role="group" aria-label="Filter projects by category"></div>
       <div class="grid" id="projects" data-featured-only="true"></div>
       <div id="projectsEmpty" class="status-banner is-empty is-hidden" role="status">
         No projects match this filter yet. Select "All" or browse the full catalog.
@@ -172,7 +172,7 @@
         </div>
         <a class="btn btn-sm ghost" href="https://github.com/madicherla-kanthi-kiran/" target="_blank" rel="noopener noreferrer">All Repositories →</a>
       </div>
-      <p class="lead flagship-lead">Nine standalone repositories with CI and automated tests — part of 399 tests across the public GitHub profile. Each card links to the full source, architecture notes and test suite.</p>
+      <p class="lead flagship-lead">Ten standalone repositories with CI and automated tests — part of 418 tests across the public GitHub profile. Each card links to the full source, architecture notes and test suite.</p>
       <div class="grid flagship-grid">
         <article class="card flagship-card">
           <div class="card-top"><span class="badge">Agents &amp; Safety</span><span class="badge badge-violet">115 tests</span></div>
@@ -237,6 +237,13 @@
           <div class="chip-row"><span class="chip">Python stdlib</span><span class="chip">Offline</span><span class="chip">Dashboard</span></div>
           <div class="card-actions"><a class="btn btn-sm ghost" href="https://github.com/madicherla-kanthi-kiran/career-intelligence" target="_blank" rel="noopener noreferrer">View Repository →</a></div>
         </article>
+        <article class="card flagship-card">
+          <div class="card-top"><span class="badge">Trending 2026</span><span class="badge badge-violet">19 tests</span></div>
+          <h3>Trending Lab 2026</h3>
+          <p>Six stdlib mini-systems: MCP-style tool calling, agentic RAG evaluation, edge vision profiling, Kubernetes risk scanning, data drift, and quantum-classical hybrid.</p>
+          <div class="chip-row"><span class="chip">Python stdlib</span><span class="chip">MCP</span><span class="chip">Edge AI</span></div>
+          <div class="card-actions"><a class="btn btn-sm ghost" href="https://github.com/madicherla-kanthi-kiran/trending-lab-2026" target="_blank" rel="noopener noreferrer">View Repository →</a></div>
+        </article>
       </div>
     </section>
 
@@ -253,7 +260,7 @@
           <span class="badge badge-emerald">Honeywell_ECO</span>
           <div class="bench-kpi">19% Saved</div>
           <h3>Eco-Loop MCP Building Agents</h3>
-          <p class="muted">EnergyPlus HVAC simulation paired with hardened FastAPI &amp; WebSocket MCP agents, verified with 47/47 passing automated tests.</p>
+          <p class="muted">EnergyPlus HVAC simulation paired with MCP agents, verified with 47/47 passing automated tests.</p>
         </div>
         <div class="bench-card">
           <span class="badge">vector-index</span>
@@ -279,7 +286,7 @@
     <section id="skills" class="reveal">
       <p class="eyebrow">Skills &amp; Tools Matrix</p>
       <h2>Depth where it counts.</h2>
-      <div class="tabs" id="skillTabs" role="tablist" aria-label="Filter skills by domain"></div>
+      <div class="tabs" id="skillTabs" role="group" aria-label="Filter skills by domain"></div>
       <div class="grid" id="skillsGrid"></div>
     </section>
 
@@ -393,7 +400,7 @@
         </div>
         <div class="card">
           <h3>GitHub</h3>
-          <p>25+ portfolio modules, Honeywell_ECO, Ziptrrip, and automated tests.</p>
+          <p>28 catalogued systems, 10 flagship standalone repositories, and 418 tests across the public profile.</p>
           <div class="card-actions">
             <a href="https://github.com/madicherla-kanthi-kiran" target="_blank" rel="noopener noreferrer">View Repositories →</a>
           </div>
@@ -482,10 +489,9 @@
 
   <footer>
     © 2026 Madicherla Kanthi Kiran · Strict CSP &amp; Security Headers Enabled ·
-    <a href="projects.html">Systems Catalog</a> ·
-    <a href="demo.html">10 Live Demos</a> ·
-    <a href="resume.html">Web Resume</a> ·
-    <a href="resume.pdf">PDF</a>
+    <a href="projects.html">26 Systems Catalog</a> ·
+    <a href="demo.html">8 Live Demos</a> ·
+    <a href="resume.pdf">Resume</a>
   </footer>
 
   <button id="topBtn" type="button" aria-label="Back to top">↑</button>
@@ -533,7 +539,7 @@
     <div class="modal-panel cmd-panel">
       <div class="cmd-search-row">
         <span id="cmdLabel" class="sr-only">Command Palette</span>
-        <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to project, live demo, skill, certificate, or action...">
+        <input id="cmdInput" class="cmd-input" type="text" aria-label="Command palette search" autocomplete="off" placeholder="Jump to project, live demo, skill, certificate, or action...">
         <button class="close-btn" type="button" data-close-dialog aria-label="Close command palette">✕</button>
       </div>
       <ul id="cmdList" class="cmd-list" aria-label="Command results"></ul>
@@ -552,17 +558,36 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#work">Flagship Systems</a>
+        <a href="#flagship-repos">Flagship Repositories</a>
         <a href="#benchmarks">Verified Benchmarks</a>
         <a href="#skills">Skills Matrix</a>
         <a href="#certificates">Certificates</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
-        <a href="projects.html">Systems Catalog (24+ Systems)</a>
-        <a href="demo.html">Live Workbench (10 Labs)</a>
-        <a href="resume.html">Web Resume (Print-Ready)</a>
+        <a href="projects.html">Systems Catalog (26 Systems)</a>
+        <a href="demo.html">Live Workbench (8 Labs)</a>
         <a href="resume.pdf">Download Resume (PDF)</a>
       </div>
     </div>
   </div>
-</body>
+<script>// Live backend status for the Vercel frontend.
+// Fetches the Render API health endpoint; fails silently so the
+// portfolio never looks broken during a Render cold start.
+(function () {
+  var el = document.querySelector('[data-backend-status]');
+  if (!el || !window.fetch) return;
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+  fetch('https://kanthi-kiran-api.onrender.com/health', ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
+    .then(function (d) {
+      if (d && d.status === 'ok') {
+        el.textContent = '● Live API online';
+        el.hidden = false;
+      }
+    })
+    .catch(function () { /* stay hidden; static site remains complete */ })
+    .finally(function () { if (timer) clearTimeout(timer); });
+})();
+</script></body>
 </html>

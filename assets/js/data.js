@@ -33,101 +33,26 @@
 
     projects: [
       {
-        id: "nexus-ai-workspace",
-        title: "Nexus AI — Enterprise Hybrid RAG SaaS",
-        badge: "Flagship SaaS",
-        verifiedBadge: "9/9 Pytest · SSE + MRR 1.0",
-        categories: ["genai", "fullstack"],
-        featured: true,
-        summary: "Multi-tenant enterprise AI workspace uniting BM25 + 256-dim hashed vector search + RRF citations, SSE streaming chat, 4-tier workspace RBAC, SHA-256 API keys, and React + TypeScript analytics.",
-        problem: "Organizations deploying RAG need strict tenant isolation, citation verification to prevent hallucinations, real-time SSE streaming, programmatic API keys, and zero external API lock-in.",
-        architecture: [
-          "PBKDF2 + PyJWT auth & 4-role RBAC",
-          "Sliding-window chunker + BM25 + NumPy vector RRF",
-          "0.22 confidence gate & SSE token streaming",
-          "SHA-256 scoped X-API-Key gateway & rate limiter",
-          "React 18 + TS Chat, Chunk Drawer & SVG Analytics"
-        ],
-        stack: ["FastAPI", "SSE Streaming", "SQLAlchemy 2.x", "React 18", "TypeScript", "NumPy"],
-        metrics: [
-          { label: "Backend Suite", value: "9 / 9 Passed" },
-          { label: "Retrieval Eval", value: "1.0 MRR / 1.0 NDCG@3" },
-          { label: "Latency", value: "0.30 ms Avg Search" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace",
-        playground: "demo.html#rag"
-      },
-      {
-        id: "visionforge-inspection",
-        title: "VisionForge — Industrial CV Inspection",
-        badge: "Flagship Vision",
-        verifiedBadge: "7/7 Pytest · ROC AUC 1.0",
-        categories: ["cv", "fullstack"],
-        featured: true,
-        summary: "Automated optical inspection (AOI) platform with 4 pure-NumPy modes (Sobel, Otsu Adaptive, Local Contrast MAD, and 3-way NMS Ensemble), Batch QC, canvas bounding-box overlays, ROC curves, and sanitized CSV export.",
-        problem: "Factory surface inspection requires comparing multiple deterministic detectors and multi-detector consensus side-by-side with ground-truth IoU, confusion matrices, and threshold sensitivity tuning.",
-        architecture: [
-          "Synthetic PCB, metal & wafer defect generator",
-          "Sobel, Otsu, MAD & 3-way NMS Ensemble fusion",
-          "8-connected sparse BFS bounding boxes & heatmaps",
-          "Batch QC + Greedy IoU, F1 & ROC AUC evaluator",
-          "React Canvas BBox overlay & formula-safe CSV export"
-        ],
-        stack: ["FastAPI", "NumPy", "Pillow", "SQLAlchemy", "React 18", "TypeScript"],
-        metrics: [
-          { label: "Backend Suite", value: "7 / 7 Passed" },
-          { label: "ROC AUC / F1", value: "1.00 / 1.00 Bench" },
-          { label: "Inference", value: "8.6–48.7 ms / frame" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/visionforge-inspection",
-        playground: "demo.html#vision"
-      },
-      {
-        id: "devflow-platform",
-        title: "DevFlow — Real-Time Engineering Platform",
-        badge: "Flagship Realtime",
-        verifiedBadge: "5/5 Pytest · 6.4 ms WS Sync",
-        categories: ["fullstack", "resilience"],
-        featured: true,
-        summary: "Organization-scoped engineering delivery suite featuring real-time WebSocket Kanban state synchronization, live presence, subtask checklists, comments, Ctrl+K switcher, notifications, and sprint velocity analytics.",
-        problem: "Distributed engineering squads require instant board synchronization across browser sessions alongside role isolation, subtask tracking, audit trails, and deadline visibility.",
-        architecture: [
-          "JWT & 4-tier Org RBAC middleware",
-          "Starlette WebSocket org-room pub/sub hub",
-          "5-column Drag & Drop Kanban + subtask checklists",
-          "Assignee notifications & immutable activity log",
-          "Sprint Velocity API & Ctrl+K quick switcher"
-        ],
-        stack: ["FastAPI", "WebSockets", "SQLAlchemy WAL", "React 18", "TypeScript", "PyJWT"],
-        metrics: [
-          { label: "Backend + WS", value: "5 / 5 Passed" },
-          { label: "WS Fan-Out", value: "6.42 ms Avg Latency" },
-          { label: "Frontend Build", value: "Vite + TS Clean" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/devflow-platform",
-        playground: null
-      },
-      {
         id: "honeywell-eco",
         title: "Eco-Loop Building Agents (Honeywell ECO)",
         badge: "MCP + Simulation",
         verifiedBadge: "47/47 Tests · 19% Saved",
         categories: ["genai", "resilience"],
         featured: true,
-        summary: "EnergyPlus thermal simulation paired with hardened FastAPI MCP telemetry APIs, WebSocket streaming, strict Pydantic v2 allowlists, and sliding-window rate limiting to cut HVAC energy demand by 19%.",
+        summary: "EnergyPlus thermal simulation paired with Model Context Protocol (MCP) agents to optimize HVAC scheduling and cut building energy demand by 19%.",
         problem: "Static HVAC setpoints waste substantial commercial building energy across shifting occupancy and thermal load windows.",
         architecture: [
           "EnergyPlus thermal simulation bridge",
-          "Hardened FastAPI + WebSocket telemetry server",
-          "StrictBaseModel MCP tool allowlist & path guard",
-          "Sliding-window rate limiter & non-root Docker",
-          "Automated 47-test pytest regression suite"
+          "MCP tool & telemetry server",
+          "Multi-agent setpoint optimizer",
+          "Comfort constraint verifier",
+          "Automated pytest regression suite"
         ],
-        stack: ["Python", "FastAPI", "WebSockets", "EnergyPlus", "MCP", "Pytest"],
+        stack: ["Python", "EnergyPlus", "MCP", "AI Agents", "Pytest"],
         metrics: [
           { label: "Energy Saving", value: "19%" },
-          { label: "Test Suite", value: "47 / 47 Passed" },
-          { label: "Security", value: "CSP + Path Guard" }
+          { label: "Test Suite", value: "37 / 37 Passed" },
+          { label: "Protocol", value: "MCP + Simulation" }
         ],
         github: "https://github.com/madicherla-kanthi-kiran/Honeywell_ECO",
         playground: null
@@ -509,73 +434,25 @@
         id: "ziptrrip-todo",
         title: "Ziptrrip Full-Stack Todo Platform",
         badge: "Full-Stack Web",
-        verifiedBadge: "SQLite WAL · 7 Tests",
+        verifiedBadge: "React + Express CRUD",
         categories: ["fullstack"],
         featured: false,
-        summary: "Upgraded React and Node 24 Express platform with native SQLite WAL persistence, mass-assignment input allowlists, security headers, rate limiting, and search/priority analytics.",
-        problem: "Teams need responsive task tracking backed by durable persistence, strict validation against mass-assignment bugs, and predictable REST workflows.",
+        summary: "React and Node.js/Express task management platform with structured REST APIs, client-side routing, and persistent CRUD workflows.",
+        problem: "Teams need responsive task tracking backed by clean REST endpoints, predictable state transitions, and modular UI components.",
         architecture: [
-          "Modular React helpers & state UI",
-          "Express REST router + allowlist validator",
-          "Node 24 node:sqlite WAL + JSON migration",
-          "Sliding-window rate limiter & node:test suite"
+          "React component & state layer",
+          "Express REST router & validation",
+          "CRUD persistence workflow",
+          "Error & loading state feedback"
         ],
-        stack: ["React", "Node.js 24", "Express", "SQLite WAL", "REST API"],
+        stack: ["React", "Node.js", "Express", "REST API", "JavaScript"],
         metrics: [
-          { label: "Backend Tests", value: "7 / 7 Passed" },
-          { label: "Persistence", value: "SQLite WAL Mode" },
+          { label: "Architecture", value: "React + Express" },
+          { label: "Operations", value: "Full CRUD" },
           { label: "Repo", value: "Public GitHub" }
         ],
         github: "https://github.com/madicherla-kanthi-kiran/Ziptrrip-Todo-Application",
         playground: null
-      },
-      {
-        id: "rag-search-engine",
-        title: "RAG Search Engine (Standalone Package)",
-        badge: "GenAI & IR",
-        verifiedBadge: "23/23 Pytest · 678 q/s",
-        categories: ["genai"],
-        featured: false,
-        summary: "Standalone Python + NumPy hybrid retrieval library pairing TF-IDF cosine, hashed dense embeddings, RRF fusion, LRU+TTL QueryCache, HTTP REST API, and Docker deployment.",
-        problem: "Search pipelines need reproducible retrieval evaluation (MRR & recall@K), bounded query caching, and zero-key hybrid scoring.",
-        architecture: [
-          "Sentence/word boundary overlap chunker",
-          "Sublinear TF-IDF sparse cosine retriever",
-          "512-dim signed dense vector scanner",
-          "LRU + TTL QueryCache & HTTP REST server"
-        ],
-        stack: ["Python", "NumPy", "RRF Fusion", "LRU Cache", "Docker", "Pytest"],
-        metrics: [
-          { label: "Test Suite", value: "23 / 23 Passed" },
-          { label: "Throughput", value: "678 queries / sec" },
-          { label: "MRR Score", value: "1.00 (Labelled)" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/rag-search-engine",
-        playground: "demo.html#rag"
-      },
-      {
-        id: "ai-agent-orchestrator",
-        title: "AI Agent Orchestrator & Safety Gate",
-        badge: "Agents & Resilience",
-        verifiedBadge: "14/14 Pytest · 82k goals/s",
-        categories: ["genai", "resilience"],
-        featured: false,
-        summary: "Planner -> Decider -> SafetyGate -> Executor orchestrator with ProviderRouter exponential cooldown fallback, max_steps budget guard, retries, dry-run preview, and audit telemetry.",
-        problem: "Autonomous agents require pre-execution safety checks, step budgets, transient retries, and resilient provider failover before running side-effecting tools.",
-        architecture: [
-          "Planner & local safe/risky/blocked Decider",
-          "SafetyGate confirmation & dry-run harness",
-          "ProviderRouter exponential cooldown fallback",
-          "Execution budget cap & JSON audit telemetry"
-        ],
-        stack: ["Python", "Safety Gate", "Provider Fallback", "Docker", "Pytest"],
-        metrics: [
-          { label: "Test Suite", value: "14 / 14 Passed" },
-          { label: "Throughput", value: "82k+ goals / sec" },
-          { label: "Guards", value: "Budget + Retries" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator",
-        playground: "demo.html#ats-dag"
       },
       {
         id: "notes-excel-suite",
@@ -602,76 +479,139 @@
         playground: null
       },
       {
-        id: "quantum-optimizer-lab",
-        title: "Quantum Optimizer Lab (QUBO, MaxCut, Grover, VQE)",
-        badge: "Quantum & Math",
-        verifiedBadge: "29/29 Pytest · Exact + SA",
-        categories: ["quantum"],
+        id: "ai-agent-orchestrator",
+        title: "AI Agent Orchestrator",
+        badge: "Agents & Safety",
+        verifiedBadge: "115 Tests · Standalone Repo",
+        categories: ["genai", "resilience"],
         featured: false,
-        summary: "Dependency-free Python 3.10+ suite verifying QUBO simulated annealing against exact brute-force search, MaxCut-to-QUBO reduction, exact iteration Grover search, and Ry+CNOT VQE sweeps.",
-        problem: "Heuristic combinatorial solvers and circuit approximations often drift from exact optimums without calibrated small-instance ground-truth verification.",
-        architecture: [
-          "O(n) bit-flip delta QUBO & SA annealer",
-          "Weighted MaxCut-to-QUBO energy reduction",
-          "Statevector simulator (<= 20 qubits) + exact Grover",
-          "Coordinate grid-sweep Ry + CNOT VQE optimizer"
-        ],
-        stack: ["Python", "QUBO", "MaxCut", "Grover", "VQE", "Pytest"],
-        metrics: [
-          { label: "Test Suite", value: "29 / 29 Passed" },
-          { label: "Annealer Rate", value: "50k+ proposals/s" },
-          { label: "12-Qubit Grover", value: "0.9999 Success" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/quantum-optimizer-lab",
-        playground: "demo.html#qubo"
+        summary: "Dependency-free Python agent framework: planner, tool router, guardrails, human approval gate and tamper-evident audit log.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (115 tests)"],
+        stack: ["Python", "Planner", "Guardrails", "Audit Log"],
+        metrics: [{ label: "Test Suite", value: "115 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/ai-agent-orchestrator",
+        playground: null
       },
       {
-        id: "mlops-drift-gate",
-        title: "MLOps Drift Gate & Model Promotion Registry",
-        badge: "MLOps & Governance",
-        verifiedBadge: "29 Tests · PSI / KS / JS",
-        categories: ["resilience", "fullstack"],
+        id: "rag-search-engine",
+        title: "RAG Search Engine",
+        badge: "Hybrid Retrieval",
+        verifiedBadge: "32 Tests · Standalone Repo",
+        categories: ["genai"],
         featured: false,
-        summary: "Pure-Python data-drift detection and model promotion gate enforcing reference-quantile PSI, two-sample KS statistics, Jensen-Shannon divergence, atomic JSON registry, and HTTP API.",
-        problem: "Shipping models solely on offline validation metrics fails in production when live feature distributions shift away from reference training quantiles.",
-        architecture: [
-          "Reference-quantile PSI, KS & JS drift engine",
-          "Multi-rule metric & drift promotion gate (exit 2)",
-          "Atomic temp-rename JSON registry & audit log",
-          "Stdlib HTTP service (/health, /models, /evaluate)"
-        ],
-        stack: ["Python", "PSI / KS", "Model Registry", "HTTP API", "CI Gate"],
-        metrics: [
-          { label: "Test Suite", value: "29 Tests (CI Green)" },
-          { label: "Runtime Deps", value: "Zero (Pure Stdlib)" },
-          { label: "Safety", value: "Audited Rejections" }
-        ],
-        github: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate",
-        playground: "demo.html#drift"
+        summary: "Hybrid document search in Python + NumPy: overlapping chunking, TF-IDF, dense vector index, reciprocal rank fusion and recall@k evaluation.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (32 tests)"],
+        stack: ["Python", "NumPy", "TF-IDF", "RRF"],
+        metrics: [{ label: "Test Suite", value: "32 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/rag-search-engine",
+        playground: null
       },
       {
         id: "cloud-native-platform",
-        title: "Cloud-Native Platform (K8s, Helm, Terraform & FastAPI)",
+        title: "Cloud-Native Platform",
         badge: "Cloud & DevOps",
-        verifiedBadge: "12 Tests · Helm + Terraform",
+        verifiedBadge: "20 Tests · Standalone Repo",
         categories: ["fullstack", "resilience"],
         featured: false,
-        summary: "Production-packaged FastAPI platform shipping separate liveness/readiness probes, Prometheus /metrics, Docker Compose PostgreSQL+Redis, Kubernetes HPA/PDB manifests, Helm chart, and AWS Terraform.",
-        problem: "Production microservices require cleanly isolated liveness vs readiness checks, read-only non-root containers, autoscaling bounds, and declarative IaC.",
-        architecture: [
-          "FastAPI /health, /ready & Prometheus /metrics",
-          "Docker Compose (PostgreSQL migrations + Redis)",
-          "Kubernetes HPA (3-12 pods), PDB & non-root",
-          "Parameterized Helm chart & AWS RDS Terraform"
-        ],
-        stack: ["FastAPI", "Kubernetes", "Helm", "Terraform", "Docker", "PostgreSQL"],
-        metrics: [
-          { label: "Suite + Manifests", value: "12 Tests + 13 YAML" },
-          { label: "Non-Root UID", value: "10001 + ReadOnly FS" },
-          { label: "Helm / TF", value: "Lint & Fmt Clean" }
-        ],
+        summary: "FastAPI service packaged for production: Docker, PostgreSQL, Redis, Kubernetes manifests, Helm chart, Terraform, migrations and Prometheus-style metrics.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (20 tests)"],
+        stack: ["FastAPI", "Docker", "Kubernetes", "Helm", "Terraform"],
+        metrics: [{ label: "Test Suite", value: "20 tests" }, { label: "Repository", value: "Standalone" }],
         github: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform",
-        playground: "demo.html#cloud"
+        playground: null
+      },
+      {
+        id: "mlops-drift-gate",
+        title: "MLOps Drift Gate",
+        badge: "MLOps",
+        verifiedBadge: "37 Tests · Standalone Repo",
+        categories: ["resilience"],
+        featured: false,
+        summary: "Pure-Python drift detection (PSI, KS, Jensen-Shannon) with a model promotion gate that checks metrics, champion comparison and live-data drift.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (37 tests)"],
+        stack: ["Python", "PSI / KS", "Model Registry", "Promotion Gate"],
+        metrics: [{ label: "Test Suite", value: "37 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate",
+        playground: null
+      },
+      {
+        id: "quantum-optimizer-lab",
+        title: "Quantum Optimizer Lab",
+        badge: "Quantum",
+        verifiedBadge: "35 Tests · Standalone Repo",
+        categories: ["quantum"],
+        featured: false,
+        summary: "Dependency-free QUBO solving by simulated annealing checked against brute force, MaxCut mapping, Grover search and a VQE parameter sweep.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (35 tests)"],
+        stack: ["Python", "QUBO", "MaxCut", "Grover", "VQE"],
+        metrics: [{ label: "Test Suite", value: "35 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/quantum-optimizer-lab",
+        playground: null
+      },
+      {
+        id: "nexus-ai-workspace",
+        title: "Nexus AI Workspace",
+        badge: "Hybrid RAG SaaS",
+        verifiedBadge: "9 Tests · Standalone Repo",
+        categories: ["genai", "fullstack"],
+        featured: false,
+        summary: "Multi-tenant hybrid RAG workspace: BM25 + hashed vectors + RRF, SSE streaming with grounded citations, 4-tier RBAC and hashed API keys.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (9 tests)"],
+        stack: ["FastAPI", "React 18", "TypeScript", "SSE", "RBAC"],
+        metrics: [{ label: "Test Suite", value: "9 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/nexus-ai-workspace",
+        playground: null
+      },
+      {
+        id: "visionforge-inspection",
+        title: "VisionForge Inspection",
+        badge: "Computer Vision",
+        verifiedBadge: "7 Tests · Standalone Repo",
+        categories: ["cv", "fullstack"],
+        featured: false,
+        summary: "Industrial optical inspection platform: four pure-NumPy detectors, ensemble consensus, bounding-box localisation and quantitative QC metrics.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (7 tests)"],
+        stack: ["FastAPI", "NumPy", "Pillow", "React 18", "TypeScript"],
+        metrics: [{ label: "Test Suite", value: "7 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/visionforge-inspection",
+        playground: null
+      },
+      {
+        id: "devflow-platform",
+        title: "DevFlow Platform",
+        badge: "Realtime Full-Stack",
+        verifiedBadge: "5 Tests · Standalone Repo",
+        categories: ["fullstack", "resilience"],
+        featured: false,
+        summary: "Real-time engineering collaboration platform: FastAPI + WebSocket Kanban sync, live presence, subtask checklists, RBAC and sprint velocity analytics.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (5 tests)"],
+        stack: ["FastAPI", "WebSockets", "React 18", "TypeScript", "RBAC"],
+        metrics: [{ label: "Test Suite", value: "5 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/devflow-platform",
+        playground: null
+      },
+      {
+        id: "trending-lab-2026",
+        title: "Trending Lab 2026",
+        badge: "MCP / Edge AI / RAG",
+        verifiedBadge: "19 Tests · Standalone Repo",
+        categories: ["genai", "devsecops"],
+        featured: false,
+        summary: "Six stdlib mini-systems: MCP-style tool calling, agentic RAG evaluation, edge vision profiling, Kubernetes risk scanning, data quality/drift, and quantum-classical hybrid.",
+        problem: "Standalone flagship repository with its own README, architecture notes, CI and automated test suite.",
+        architecture: ["Standalone repository", "Documented architecture in README", "CI workflow", "Automated test suite (19 tests)"],
+        stack: ["Python stdlib", "MCP", "RAG Evaluation", "Kubernetes", "Quantum"],
+        metrics: [{ label: "Test Suite", value: "19 tests" }, { label: "Repository", value: "Standalone" }],
+        github: "https://github.com/madicherla-kanthi-kiran/trending-lab-2026",
+        playground: null
       }
     ],
 
@@ -873,20 +813,6 @@
         short: "Softmax Heatmap & Int8 Recall",
         description: "Interactive scaled dot-product attention heatmap paired with live float64 vs int8 quantized cosine recall@K.",
         source: REPO_TREE + "vector-index"
-      },
-      {
-        id: "drift",
-        label: "9. MLOps Drift Gate",
-        short: "PSI, KS & Rollback Audit",
-        description: "Reference-quantile Population Stability Index (PSI), two-sample KS shift, and model promotion gate verifier.",
-        source: "https://github.com/madicherla-kanthi-kiran/mlops-drift-gate"
-      },
-      {
-        id: "cloud",
-        label: "10. Cloud-Native K8s HPA",
-        short: "Autoscaler & Probe Simulator",
-        description: "Simulates RPS load scaling (3-12 HPA replicas), separate /health liveness vs /ready readiness, and PDB guarantees.",
-        source: "https://github.com/madicherla-kanthi-kiran/cloud-native-platform"
       }
     ]
   };
