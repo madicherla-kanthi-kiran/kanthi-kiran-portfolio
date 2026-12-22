@@ -63,7 +63,7 @@ python projects/appsec-policy-gate/scanner.py projects/ --fail-on high
 | **Honeywell_ECO** (External Flagship) | **19% HVAC energy saving** · **47/47 tests passed** | [Honeywell_ECO Repo](https://github.com/madicherla-kanthi-kiran/Honeywell_ECO) |
 | **Early Lung Cancer Detection** | Inception V3 + Random Forest + SMOTE (methods project) | [Portfolio Catalog](assets/js/data.js#L61-L84) |
 | **Portfolio Verification Suite** | **74 / 74 tests passing** (`python -W error -m pytest`) | [CI Workflow](.github/workflows/ci.yml) · [`tests/`](tests) |
-| **Problem Solving & Credentials** | **50 tested DSA problems** (dsa-practice repo) · **9 verified certificates** | [Certificates Data](assets/js/data.js#L568-L623) |
+| **Problem Solving & Credentials** | **60 tested DSA problems** (dsa-practice repo) · **690 tests across the public GitHub profile** · **9 verified certificates** | [Certificates Data](assets/js/data.js#L568-L623) |
 | **ATS Resume Generator** | **1 page · 12 clickable links · 4,348 extracted chars** | [`scripts/build_resume.py`](scripts/build_resume.py) |
 
 ### Deterministic Micro-Benchmarks (`scripts/run_benchmarks.py`)

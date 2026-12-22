@@ -5,7 +5,7 @@
 
 **AI/ML & Computer Vision Engineer · GenAI, Hybrid RAG & Agent Builder · Cloud-Native, Quantum & Full-Stack Developer**
 
-> M.Tech Integrated CSE @ VIT-AP University (2022–2027) · **CGPA: 8.5/10** · **0 Backlogs** · **250+ DSA Problems**  
+> M.Tech Integrated CSE @ VIT-AP University (2022–2027) · **CGPA: 8.5/10** · **0 Backlogs** · **60 Tested DSA Problems** · **690 Tests Across Public GitHub Profile**  
 > 🎯 **Open to 1-Year Engineering Internship (July 2026 – July 2027)** · College NOC Ready · **Hyderabad · Chennai · Bengaluru · Remote**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-kanthi--kiran.vercel.app-0F2942?style=for-the-badge)](https://kanthi-kiran.vercel.app)
