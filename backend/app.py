@@ -9,6 +9,14 @@ import json
 import os
 from urllib.parse import urlparse
 
+try:
+    import brain
+except ImportError:  # when run as backend.app
+    from backend import brain
+
+_cache = brain.AnswerCache()
+_limiter = brain.RateLimiter(limit=20, window=60)
+
 SERVICE = "kanthi-kiran-api"
 PORTFOLIO = "https://kanthi-kiran.vercel.app"
 
@@ -69,6 +77,10 @@ ENDPOINTS = [
     ("GET", "/api/skills", "Core skills"),
     ("GET", "/api/links", "Portfolio, projects, demo, resume, GitHub, LinkedIn"),
     ("GET", "/api/status", "Service status"),
+    ("GET", "/api/deadlines", "Jarvis deadlines snapshot (device token if configured)"),
+    ("GET", "/api/jobs/status", "Jarvis job-search status"),
+    ("GET", "/api/github/status", "Jarvis GitHub/portfolio status"),
+    ("POST", "/api/ask", "Jarvis brain: {question} -> {answer, provider} (device token)"),
 ]
 
 _rows = "".join(
@@ -130,6 +142,21 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/projects":
             body = json.dumps({"projects": ["Vector Index", "MLOps Drift Gate", "Webhook Gateway", "Quantum Noise Lab", "Telemetry Anomaly", "Circuit Breaker"]}).encode()
             self._send(200, body, "application/json", head_only)
+        elif path == "/api/deadlines":
+            if not brain.device_token_ok(self.headers.get("Authorization")):
+                self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json", head_only)
+            else:
+                self._send(200, json.dumps(brain.DEADLINES).encode(), "application/json", head_only)
+        elif path in ("/api/jobs", "/api/jobs/status"):
+            if not brain.device_token_ok(self.headers.get("Authorization")):
+                self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json", head_only)
+            else:
+                self._send(200, json.dumps(brain.JOBS_STATUS).encode(), "application/json", head_only)
+        elif path in ("/api/github", "/api/github/status"):
+            if not brain.device_token_ok(self.headers.get("Authorization")):
+                self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json", head_only)
+            else:
+                self._send(200, json.dumps(brain.GITHUB_STATUS).encode(), "application/json", head_only)
         elif path == "/api/skills":
             body = json.dumps({"skills": ["Python", "Machine Learning", "Quantum Computing", "Computer Vision", "GenAI", "React", "Node.js"]}).encode()
             self._send(200, body, "application/json", head_only)
@@ -141,6 +168,30 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self._handle()
+
+    def do_POST(self):
+        path = urlparse(self.path).path.rstrip("/") or "/"
+        if path != "/api/ask":
+            self._send(404, json.dumps({"status": "not_found"}).encode(), "application/json")
+            return
+        if brain.ask_requires_token() and not brain.device_token_ok(self.headers.get("Authorization")):
+            self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json")
+            return
+        client = self.headers.get("Authorization", "")[-8:] or self.client_address[0]
+        if not _limiter.allow(client):
+            self._send(429, json.dumps({"error": "rate limited, try again in a minute"}).encode(), "application/json")
+            return
+        try:
+            length = min(int(self.headers.get("Content-Length", "0")), 8192)
+            payload = json.loads(self.rfile.read(length) or b"{}")
+            answer, provider, cached = brain.ask(str(payload.get("question", "")), cache=_cache)
+            self._send(200, json.dumps({"answer": answer, "provider": provider, "cached": cached}).encode(), "application/json")
+        except ValueError as e:
+            self._send(400, json.dumps({"error": str(e)}).encode(), "application/json")
+        except RuntimeError as e:
+            self._send(503, json.dumps({"error": str(e)}).encode(), "application/json")
+        except Exception:
+            self._send(400, json.dumps({"error": "bad request"}).encode(), "application/json")
 
     def do_HEAD(self):
         self._handle(head_only=True)
