@@ -123,5 +123,26 @@ class BrainTest(unittest.TestCase):
         self.assertNotIn("784", str(brain.GITHUB_STATUS))
 
 
+
+class V6Test(unittest.TestCase):
+    def test_status_booleans_no_keys(self):
+        st = brain.status(env={"GROQ_API_KEY": "secret-x", "TAVILY_API_KEY": "secret-y"})
+        self.assertTrue(st["providers"]["groq"]["configured"])
+        self.assertFalse(st["providers"]["gemini"]["configured"])
+        self.assertTrue(st["chat_ready"] and st["search_ready"])
+        self.assertFalse(st["embeddings_ready"])
+        self.assertNotIn("secret-x", str(st)); self.assertNotIn("secret-y", str(st))
+    def test_search_tavily_shape_and_unset(self):
+        post = fake_post_factory({"tavily": {"results": [{"title": "T", "url": "https://e.com", "content": "c"}]}})
+        out = brain.search("jobs", env={"TAVILY_API_KEY": "k"}, post=post)
+        self.assertEqual(out["results"][0]["url"], "https://e.com")
+        with self.assertRaises(RuntimeError):
+            brain.search("jobs", env={}, post=post)
+        with self.assertRaises(ValueError):
+            brain.search(" ", env={"TAVILY_API_KEY": "k"}, post=post)
+    def test_embeddings_status(self):
+        self.assertFalse(brain.embeddings_status(env={})["configured"])
+        self.assertTrue(brain.embeddings_status(env={"JINA_API_KEY": "k"})["configured"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

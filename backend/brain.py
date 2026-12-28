@@ -257,3 +257,62 @@ def translate(text, target, env=None, post=_post_json):
               "translation, no explanation:\n\n%s" % (lang, text))
     answer, provider, _ = ask(prompt, env=env, post=post, cache=None)
     return answer, provider
+
+
+# ---- Jarvis v6: status aggregation + Tavily search + Jina embeddings ----
+# Booleans only: whether each env key is configured. Values never leave server.
+EXTRA_LANES = [
+    ("tavily", "TAVILY_API_KEY", "web search"),
+    ("jina", "JINA_API_KEY", "embeddings (jina-embeddings-v3)"),
+    ("huggingface", "HUGGINGFACE_API_KEY", "models (whoami verified in vault)"),
+]
+
+def status(env=None):
+    env = os.environ if env is None else env
+    providers = {}
+    for name, key_env, model_env, default_model, kind, url in PROVIDERS:
+        providers[name] = {"configured": bool(env.get(key_env, "")),
+                           "model": env.get(model_env, default_model), "kind": "chat"}
+    for name, key_env, kind in EXTRA_LANES:
+        providers[name] = {"configured": bool(env.get(key_env, "")), "kind": kind}
+    return {
+        "status": "ok", "service": "kanthi-kiran-api",
+        "device_token_configured": bool(env.get("JARVIS_DEVICE_TOKEN", "")),
+        "providers": providers,
+        "chat_ready": any(providers[n]["configured"] for n, *_ in PROVIDERS),
+        "search_ready": providers["tavily"]["configured"],
+        "embeddings_ready": providers["jina"]["configured"],
+        "endpoints": ["/health", "/api/status", "/api/deadlines", "/api/jobs/status",
+                      "/api/github/status", "/api/ask", "/api/translate",
+                      "/api/search", "/api/drive/backup"],
+        "note": "configured = env key present on server. Keys are never returned.",
+    }
+
+def search(query, env=None, post=_post_json, max_results=5):
+    """Tavily web search via TAVILY_API_KEY env. Honest error if unset."""
+    env = os.environ if env is None else env
+    query = (query or "").strip()
+    if not query:
+        raise ValueError("query is empty")
+    if len(query) > 400:
+        raise ValueError("query too long (max 400 chars)")
+    key = env.get("TAVILY_API_KEY", "")
+    if not key:
+        raise RuntimeError("tavily not configured on server (TAVILY_API_KEY)")
+    try:
+        data = post("https://api.tavily.com/search",
+                    {"query": query, "max_results": max(1, min(int(max_results), 10)),
+                     "search_depth": "basic"},
+                    {"Authorization": "Bearer " + key})
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("tavily HTTP %s" % e.code)
+    results = [{"title": r.get("title", ""), "url": r.get("url", ""),
+                "snippet": (r.get("content", "") or "")[:300]}
+               for r in data.get("results", [])]
+    return {"query": query, "results": results, "provider": "tavily"}
+
+def embeddings_status(env=None):
+    env = os.environ if env is None else env
+    return {"provider": "jina", "model": env.get("JINA_MODEL", "jina-embeddings-v3"),
+            "configured": bool(env.get("JINA_API_KEY", "")), "dimensions": 1024,
+            "note": "status only; embedding calls run server-side when configured"}

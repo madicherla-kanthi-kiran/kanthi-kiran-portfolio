@@ -76,7 +76,9 @@ ENDPOINTS = [
     ("GET", "/api/projects", "Featured projects"),
     ("GET", "/api/skills", "Core skills"),
     ("GET", "/api/links", "Portfolio, projects, demo, resume, GitHub, LinkedIn"),
-    ("GET", "/api/status", "Service status"),
+    ("GET", "/api/status", "Service + provider configured booleans (no keys)"),
+    ("POST", "/api/search", "Jarvis web search via Tavily env key: {query} -> {results} (device token)"),
+    ("GET", "/api/embeddings/status", "Jina embeddings configured status"),
     ("GET", "/api/deadlines", "Jarvis deadlines snapshot (device token if configured)"),
     ("GET", "/api/jobs/status", "Jarvis job-search status"),
     ("GET", "/api/github/status", "Jarvis GitHub/portfolio status"),
@@ -127,8 +129,11 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path.rstrip("/") or "/"
         if path == "/":
             self._send(200, HOME_PAGE, "text/html; charset=utf-8", head_only)
-        elif path in ("/health", "/api/status"):
+        elif path == "/health":
             body = json.dumps({"status": "ok", "service": SERVICE}).encode()
+            self._send(200, body, "application/json", head_only)
+        elif path == "/api/status":
+            body = json.dumps(brain.status()).encode()
             self._send(200, body, "application/json", head_only)
         elif path == "/api":
             body = json.dumps({"service": SERVICE, "docs": "/docs",
@@ -169,6 +174,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(404, json.dumps({"error": "no backup saved since server restart"}).encode(), "application/json", head_only)
                 else:
                     self._send(200, json.dumps(saved).encode(), "application/json", head_only)
+        elif path == "/api/embeddings/status":
+            self._send(200, json.dumps(brain.embeddings_status()).encode(), "application/json", head_only)
         elif path == "/api/skills":
             body = json.dumps({"skills": ["Python", "Machine Learning", "Quantum Computing", "Computer Vision", "GenAI", "React", "Node.js"]}).encode()
             self._send(200, body, "application/json", head_only)
@@ -183,7 +190,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path.rstrip("/") or "/"
-        if path in ("/api/translate", "/api/drive/backup"):
+        if path in ("/api/translate", "/api/drive/backup", "/api/search"):
             self._handle_v3_post(path)
             return
         if path != "/api/ask":
@@ -209,7 +216,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, json.dumps({"error": "bad request"}).encode(), "application/json")
 
     def _handle_v3_post(self, path):
-        if not brain.drive_token_ok(self.headers.get("Authorization")):
+        if path == "/api/search":
+            if brain.ask_requires_token() and not brain.device_token_ok(self.headers.get("Authorization")):
+                self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json")
+                return
+        elif not brain.drive_token_ok(self.headers.get("Authorization")):
             self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json")
             return
         client = self.headers.get("Authorization", "")[-8:] or self.client_address[0]
@@ -223,6 +234,10 @@ class Handler(BaseHTTPRequestHandler):
                 saved = brain.drive_save(payload)
                 self._send(200, json.dumps({"saved": True, "saved_at": saved["saved_at"],
                     "note": "server-memory copy; lost on restart. Local export is durable."}).encode(),
+                    "application/json")
+            elif path == "/api/search":
+                self._send(200, json.dumps(brain.search(
+                    str(payload.get("query", "")), max_results=payload.get("max_results", 5))).encode(),
                     "application/json")
             else:
                 translation, provider = brain.translate(
