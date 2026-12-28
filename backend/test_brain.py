@@ -82,6 +82,42 @@ class BrainTest(unittest.TestCase):
             del os.environ["JARVIS_DEVICE_TOKEN"]
         self.assertTrue(brain.device_token_ok(None))  # unconfigured = open read
 
+    def test_drive_requires_configured_token(self):
+        os.environ.pop("JARVIS_DEVICE_TOKEN", None)
+        self.assertFalse(brain.drive_token_ok("Bearer " + "test" + "-token"))  # unconfigured = closed
+        self.assertFalse(brain.drive_token_ok(None))
+        os.environ["JARVIS_DEVICE_TOKEN"] = "test-token"
+        try:
+            self.assertTrue(brain.drive_token_ok("Bearer " + "test" + "-token"))
+            self.assertFalse(brain.drive_token_ok("Bearer " + "wrong"))
+        finally:
+            del os.environ["JARVIS_DEVICE_TOKEN"]
+
+    def test_drive_save_load_roundtrip(self):
+        brain._drive_store.clear()
+        self.assertIsNone(brain.drive_load())
+        saved = brain.drive_save({"notes": "buy milk", "history": "open youtube",
+                                  "favourites": "weather", "evil": "dropped"})
+        self.assertEqual(saved["notes"], "buy milk")
+        self.assertNotIn("evil", saved)
+        self.assertEqual(brain.drive_load()["history"], "open youtube")
+        with self.assertRaises(ValueError):
+            brain.drive_save({"notes": 123})
+        with self.assertRaises(ValueError):
+            brain.drive_save({"notes": "x" * 70000})
+        with self.assertRaises(ValueError):
+            brain.drive_save("not a dict")
+        brain._drive_store.clear()
+
+    def test_translate_via_provider_lane(self):
+        post = fake_post_factory({"groq": {"choices": [{"message": {"content": "namaste"}}]}})
+        text, prov = brain.translate("hello", "hindi", env={"GROQ_API_KEY": "x"}, post=post)
+        self.assertEqual((text, prov), ("namaste", "groq"))
+        with self.assertRaises(ValueError):
+            brain.translate("hello", "klingon", env={"GROQ_API_KEY": "x"}, post=post)
+        with self.assertRaises(RuntimeError):  # no keys = honest 503 upstream
+            brain.translate("hello", "te", env={}, post=fake_post_factory({}))
+
     def test_status_data_honest(self):
         self.assertIn("Global Groupware", str(brain.DEADLINES))
         self.assertNotIn("784", str(brain.GITHUB_STATUS))

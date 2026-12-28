@@ -190,3 +190,70 @@ def ask(question, env=None, post=_post_json, cache=None):
     if not errors:
         raise RuntimeError("no provider key configured on server")
     raise RuntimeError("all providers failed: " + "; ".join(errors))
+
+
+# ---- Jarvis v3: cloud drive backup + translate ---------------------------
+# Drive backup is ONE slot in server memory (Render free tier: lost on
+# restart/redeploy). It is a convenience copy, NOT durable storage; the app
+# also offers local JSON export/import which is the durable copy. Access
+# requires JARVIS_DEVICE_TOKEN to be configured AND matched -- unlike the
+# read-only status endpoints, an unconfigured token never opens the drive.
+
+DRIVE_MAX_BYTES = 65536
+DRIVE_FIELDS = ("notes", "history", "favourites")
+_drive_store = {}
+
+
+def drive_token_ok(header_value):
+    """Strict: token must be configured on the server and match exactly."""
+    expected = os.environ.get("JARVIS_DEVICE_TOKEN", "")
+    if not expected:
+        return False
+    supplied = ""
+    if header_value and header_value.startswith("Bearer "):
+        supplied = header_value[7:].strip()
+    return bool(supplied) and hmac.compare_digest(supplied, expected)
+
+
+def drive_save(payload):
+    """Validate + store backup dict. Returns stored dict. ValueError if bad."""
+    if not isinstance(payload, dict):
+        raise ValueError("backup must be a JSON object")
+    clean = {}
+    for field in DRIVE_FIELDS:
+        value = payload.get(field, "")
+        if not isinstance(value, str):
+            raise ValueError(field + " must be text")
+        clean[field] = value
+    if len(json.dumps(clean).encode()) > DRIVE_MAX_BYTES:
+        raise ValueError("backup too large (max 64 KB)")
+    clean["saved_at"] = int(time.time())
+    _drive_store.clear()
+    _drive_store.update(clean)
+    return dict(clean)
+
+
+def drive_load():
+    """Return stored backup dict, or None if nothing saved since restart."""
+    return dict(_drive_store) if _drive_store else None
+
+
+TRANSLATE_TARGETS = {"hi": "Hindi", "te": "Telugu", "en": "English",
+                     "hindi": "Hindi", "telugu": "Telugu", "english": "English"}
+
+
+def translate(text, target, env=None, post=_post_json):
+    """Translate via the same provider lanes as ask(). Honest RuntimeError
+    when no provider key is configured (app then tries its free fallback)."""
+    text = (text or "").strip()
+    if not text:
+        raise ValueError("text is empty")
+    if len(text) > 1000:
+        raise ValueError("text too long (max 1000 chars)")
+    lang = TRANSLATE_TARGETS.get((target or "").strip().lower())
+    if not lang:
+        raise ValueError("target must be hindi, telugu or english")
+    prompt = ("Translate the following text to %s. Reply with ONLY the "
+              "translation, no explanation:\n\n%s" % (lang, text))
+    answer, provider, _ = ask(prompt, env=env, post=post, cache=None)
+    return answer, provider

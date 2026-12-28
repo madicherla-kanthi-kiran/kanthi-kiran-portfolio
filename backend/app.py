@@ -81,6 +81,9 @@ ENDPOINTS = [
     ("GET", "/api/jobs/status", "Jarvis job-search status"),
     ("GET", "/api/github/status", "Jarvis GitHub/portfolio status"),
     ("POST", "/api/ask", "Jarvis brain: {question} -> {answer, provider} (device token)"),
+    ("POST", "/api/translate", "Jarvis translate: {text, target} -> {translation} (device token)"),
+    ("POST", "/api/drive/backup", "Jarvis drive: save notes/history backup (device token)"),
+    ("GET", "/api/drive/backup", "Jarvis drive: load backup (device token, server-memory copy)"),
 ]
 
 _rows = "".join(
@@ -157,6 +160,15 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json", head_only)
             else:
                 self._send(200, json.dumps(brain.GITHUB_STATUS).encode(), "application/json", head_only)
+        elif path == "/api/drive/backup":
+            if not brain.drive_token_ok(self.headers.get("Authorization")):
+                self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json", head_only)
+            else:
+                saved = brain.drive_load()
+                if saved is None:
+                    self._send(404, json.dumps({"error": "no backup saved since server restart"}).encode(), "application/json", head_only)
+                else:
+                    self._send(200, json.dumps(saved).encode(), "application/json", head_only)
         elif path == "/api/skills":
             body = json.dumps({"skills": ["Python", "Machine Learning", "Quantum Computing", "Computer Vision", "GenAI", "React", "Node.js"]}).encode()
             self._send(200, body, "application/json", head_only)
@@ -171,6 +183,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path.rstrip("/") or "/"
+        if path in ("/api/translate", "/api/drive/backup"):
+            self._handle_v3_post(path)
+            return
         if path != "/api/ask":
             self._send(404, json.dumps({"status": "not_found"}).encode(), "application/json")
             return
@@ -186,6 +201,34 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length) or b"{}")
             answer, provider, cached = brain.ask(str(payload.get("question", "")), cache=_cache)
             self._send(200, json.dumps({"answer": answer, "provider": provider, "cached": cached}).encode(), "application/json")
+        except ValueError as e:
+            self._send(400, json.dumps({"error": str(e)}).encode(), "application/json")
+        except RuntimeError as e:
+            self._send(503, json.dumps({"error": str(e)}).encode(), "application/json")
+        except Exception:
+            self._send(400, json.dumps({"error": "bad request"}).encode(), "application/json")
+
+    def _handle_v3_post(self, path):
+        if not brain.drive_token_ok(self.headers.get("Authorization")):
+            self._send(401, json.dumps({"error": "device token required"}).encode(), "application/json")
+            return
+        client = self.headers.get("Authorization", "")[-8:] or self.client_address[0]
+        if not _limiter.allow(client):
+            self._send(429, json.dumps({"error": "rate limited, try again in a minute"}).encode(), "application/json")
+            return
+        try:
+            length = min(int(self.headers.get("Content-Length", "0")), 131072)
+            payload = json.loads(self.rfile.read(length) or b"{}")
+            if path == "/api/drive/backup":
+                saved = brain.drive_save(payload)
+                self._send(200, json.dumps({"saved": True, "saved_at": saved["saved_at"],
+                    "note": "server-memory copy; lost on restart. Local export is durable."}).encode(),
+                    "application/json")
+            else:
+                translation, provider = brain.translate(
+                    str(payload.get("text", "")), str(payload.get("target", "")))
+                self._send(200, json.dumps({"translation": translation,
+                    "provider": provider}).encode(), "application/json")
         except ValueError as e:
             self._send(400, json.dumps({"error": str(e)}).encode(), "application/json")
         except RuntimeError as e:
