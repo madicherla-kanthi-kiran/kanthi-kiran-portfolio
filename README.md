@@ -14,7 +14,7 @@
 
 ## Executive Summary
 
-- **Engineer:** **Madicherla Kanthi Kiran** — M.Tech Integrated CSE, VIT-AP University (2022–2027) · **CGPA: 8.5/10** · **0 backlogs**
+- **Engineer:** **Madicherla Kanthi Kiran** — M.Tech Integrated CSE, VIT-AP University (2022–2027) · **CGPA: 8.52/10** · **0 backlogs**
 - **Availability:** **1-Year Internship (July 2026 – July 2027)** · College NOC ready · **Hyderabad, Chennai, Bengaluru, or Remote**
 - **Engineering Philosophy:** Standard-library-first systems ([ADR-001](docs/adr/001-pure-python-core.md)), strict CSP static web delivery ([ADR-002](docs/adr/002-strict-csp-static-workbench.md)), and deterministic sandbox/resilience boundaries ([ADR-003](docs/adr/003-windows-sandbox-and-resilience-boundaries.md)).
 
